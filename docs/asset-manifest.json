@@ -1,0 +1,102 @@
+{
+  "generatedAt": "2026-12-12",
+  "sources": {
+    "cosmos": "https://www.cosmos.so/zyncsocials",
+    "canva": "https://www.canva.com/design/DAHKgo24Q-o/avHBh_LRgec73xlkligwSQ/view?utlId=h11c9ca331a#13",
+    "instagram": "https://www.instagram.com/zyncsocials/",
+    "figma": "https://www.figma.com/design/lyBqPoTrIxqVHwZTdck5XQ?node-id=29-41"
+  },
+  "assets": [
+    {
+      "id": "work-01",
+      "project": "Flavour Trails",
+      "collection": "Flavour Trails Brandkit",
+      "source": "https://cdn.cosmos.so/bc4dd464-bdf8-4ea3-87b4-b570a8b626ef?format=webp&w=800",
+      "localPath": "/assets/works/work-01.webp",
+      "mediaType": "image",
+      "altText": "Flavour Trails brand identity visual uploaded by Zync Socials on Cosmos",
+      "authorizationStatus": "verified",
+      "integrationStatus": "ready"
+    },
+    {
+      "id": "work-02",
+      "project": "The Wolf Reserve",
+      "collection": "Zync Originals",
+      "source": "https://cdn.cosmos.so/fe639065-8a49-4871-8f64-808649ee4c3d?format=webp&w=800",
+      "localPath": "/assets/works/work-02.webp",
+      "mediaType": "image",
+      "altText": "The Wolf Reserve editorial campaign graphic by Zync Socials",
+      "authorizationStatus": "verified",
+      "integrationStatus": "ready"
+    },
+    {
+      "id": "work-03",
+      "project": "J.K. Shah Classes",
+      "collection": "JK Shah Brand Kit",
+      "source": "https://cdn.cosmos.so/cf3935d1-3e90-410f-8061-26865f783f94?format=webp&w=800",
+      "localPath": "/assets/works/work-03.webp",
+      "mediaType": "image",
+      "altText": "J.K. Shah Classes brand kit graphic uploaded by Zync Socials",
+      "authorizationStatus": "verified",
+      "integrationStatus": "ready"
+    },
+    {
+      "id": "work-04",
+      "project": "Zync Socials",
+      "collection": "Zync Originals",
+      "source": "https://cdn.cosmos.so/ed5fad09-9aea-4473-a6d9-2771cb7c8363?format=webp&w=800",
+      "localPath": "/assets/works/work-04.webp",
+      "mediaType": "image",
+      "altText": "Featured creative campaign visual from Zync Socials Cosmos archive",
+      "authorizationStatus": "verified",
+      "integrationStatus": "ready"
+    },
+    {
+      "id": "work-05",
+      "project": "Flavour Trails",
+      "collection": "Flavour Trails Brandkit",
+      "source": "https://cdn.cosmos.so/2948c00e-2853-4806-b651-5c2b4bbe364d?format=webp&w=800",
+      "localPath": "/assets/works/work-05.webp",
+      "mediaType": "image",
+      "altText": "Flavour Trails packaging and print layout by Zync Socials",
+      "authorizationStatus": "verified",
+      "integrationStatus": "ready"
+    },
+    {
+      "id": "work-06",
+      "project": "J.K. Shah Classes",
+      "collection": "JK Shah Brand Kit",
+      "source": "https://cdn.cosmos.so/f9370803-180d-4f02-8da5-56cbdd3e924c?format=webp&w=800",
+      "localPath": "/assets/works/work-06.webp",
+      "mediaType": "image",
+      "altText": "J.K. Shah Classes social media graphic by Zync Socials",
+      "authorizationStatus": "verified",
+      "integrationStatus": "ready"
+    },
+    {
+      "id": "work-07",
+      "project": "The Wolf Reserve",
+      "collection": "Zync Originals",
+      "source": "https://cdn.cosmos.so/c49cfe7f-0370-4412-85a8-3976ceacc426?format=webp&w=800",
+      "localPath": "/assets/works/work-07.webp",
+      "mediaType": "image",
+      "altText": "Lifestyle campaign visual from Zync Socials Cosmos profile",
+      "authorizationStatus": "verified",
+      "integrationStatus": "ready"
+    }
+  ],
+  "missingOrPendingAssets": [
+    {
+      "id": "team-portraits",
+      "description": "Authorized standalone studio portraits for Hasti Rupareliya, Mridul Khandelia, and Parishi Mehta",
+      "fallbackUsed": "Approved editorial initials-based presentation",
+      "authorizationStatus": "pending"
+    },
+    {
+      "id": "brand-svgs-43",
+      "description": "Official SVG brand marks for the 43 creator-collaboration brands",
+      "fallbackUsed": "Neutral typographic pill wordmarks per specification",
+      "authorizationStatus": "pending"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+import { Suspense, lazy } from 'react'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { MotionConfig } from 'motion/react'
+import { Navbar } from './components/navigation/Navbar'
+import { HomePage } from './pages/Home/HomePage'
+
+const ProjectDetailPage = lazy(() =>
+  import('./pages/ProjectDetail/ProjectDetailPage').then((m) => ({
+    default: m.ProjectDetailPage,
+  })),
+)
+
+const CreativeArchivePage = lazy(() =>
+  import('./pages/CreativeArchive/CreativeArchivePage').then((m) => ({
+    default: m.CreativeArchivePage,
+  })),
+)
+
+const ContactPage = lazy(() =>
+  import('./pages/Contact/ContactPage').then((m) => ({
+    default: m.ContactPage,
+  })),
+)
+
+function RouteFallback() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-white text-sm font-semibold text-[#2347D9]">
+      Loading…
+    </div>
+  )
+}
+
+export function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <div className="min-h-screen bg-white text-[#171717]">
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#2347D9] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          >
+            Skip to main content
+          </a>
+
+          <Navbar />
+
+          <Suspense fallback={<RouteFallback />}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/portfolio/:slug" element={<ProjectDetailPage />} />
+              <Route path="/archive" element={<CreativeArchivePage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
+        </div>
+      </BrowserRouter>
+    </MotionConfig>
+  )
+}
+
+export default App
