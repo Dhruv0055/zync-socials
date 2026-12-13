@@ -128,8 +128,6 @@ export function PersistentCinematicCanvas({
     window.addEventListener('resize',update)
     return()=>{window.removeEventListener('scroll',update);window.removeEventListener('resize',update)}
   }, [])
-  return () => observer.disconnect()
-  }, [])
   return (
     <div
       data-testid="persistent-cinematic-canvas"
