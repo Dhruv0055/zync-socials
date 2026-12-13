@@ -42,14 +42,12 @@ export function ProjectDetailPage() {
         <div className="mb-8 flex items-center justify-between">
           <Link
             to="/#selected-portfolio"
-            className="inline-flex items-center gap-2 rounded-full border border-[#E1E3EB] bg-white px-4 py-2 text-xs font-semibold text-[#171717] transition-colors hover:border-[#2347D9] hover:text-[#2347D9]"
+            className="inline-flex items-center gap-2 underline underline-offset-4 py-2 text-xs font-semibold text-[#171717] transition-colors hover:border-[#2347D9] hover:text-[#2347D9]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Back to Selected Portfolio
           </Link>
-          <span className="text-xs font-bold tracking-[0.16em] text-[#2347D9] uppercase">
-            PROJECT {study.number} / 06
-          </span>
+
         </div>
 
         {/* Project Header */}
@@ -74,8 +72,7 @@ export function ProjectDetailPage() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            style={{ backgroundColor: study.palette.surface }}
-            className="rounded-3xl border border-[#E1E3EB] p-6 lg:col-span-5"
+            className="py-4 lg:col-span-5"
           >
             <p className="text-xs font-bold tracking-wider text-[#2347D9] uppercase">
               Original Brief &amp; Objective
@@ -90,7 +87,7 @@ export function ProjectDetailPage() {
             initial={heroImageInitial}
             animate={{ opacity: 1, scale: 1, clipPath: 'inset(0% 0 0 0)', x: 0, y: 0, rotate: 0 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden rounded-3xl border border-[#E1E3EB] bg-[#F3F5FF] lg:col-span-7"
+            className="lg:col-span-7"
           >
             <img
               src={study.coverImage}
@@ -100,7 +97,7 @@ export function ProjectDetailPage() {
           </motion.div>
 
           <div className="flex flex-col justify-between gap-6 lg:col-span-5">
-            <div className="rounded-3xl border border-[#E1E3EB] bg-white p-6 md:p-7">
+            <div className="py-4">
               <p className="text-xs font-bold tracking-wider text-[#62636C] uppercase">
                 Visual Direction
               </p>
@@ -115,7 +112,7 @@ export function ProjectDetailPage() {
                 {study.personality.map((trait) => (
                   <span
                     key={trait}
-                    className="rounded-full border border-[#E1E3EB] bg-[#F3F5FF] px-3.5 py-1 text-xs font-semibold text-[#171717]"
+                    className="text-xs font-semibold text-[#171717]"
                   >
                     {trait}
                   </span>
@@ -129,7 +126,7 @@ export function ProjectDetailPage() {
                 {study.deliverables.map((item) => (
                   <span
                     key={item}
-                    className="rounded-full border border-[#E1E3EB] bg-white px-3.5 py-1 text-xs font-medium text-[#62636C]"
+                    className="text-xs font-medium text-[#62636C]"
                   >
                     {item}
                   </span>
@@ -139,10 +136,10 @@ export function ProjectDetailPage() {
 
             <Link
               to="/contact"
-              className="inline-flex items-center justify-between rounded-3xl bg-[#2347D9] p-6 text-white transition-colors hover:bg-[#1B38B3]"
+              className="inline-flex items-center justify-between py-4 text-[#2347D9] transition-colors hover:text-[#1B38B3]"
             >
               <div>
-                <p className="text-xs font-bold tracking-wider text-[#B4C1FF] uppercase">
+                <p className="text-xs font-bold tracking-wider text-[#62636C] uppercase">
                   Start a similar project
                 </p>
                 <p className="mt-1 text-lg font-bold">Work with Zync Socials</p>
@@ -158,16 +155,16 @@ export function ProjectDetailPage() {
             Campaign Artwork &amp; Social Grid
           </h2>
           <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {study.galleryImages.map((img, i) => (
+            {study.galleryImages.filter(img=>img.url!==study.coverImage).map((img, i) => (
               <motion.figure
                 key={img.url}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.45, delay: i * 0.08 }}
-                className="overflow-hidden rounded-3xl border border-[#E1E3EB] bg-white"
+                className=""
               >
-                <div className="aspect-[4/5] w-full overflow-hidden bg-[#F3F5FF]">
+                <div className="aspect-[4/5] w-full">
                   <img
                     src={img.url}
                     alt={`${study.name} — ${img.caption}`}
@@ -175,7 +172,7 @@ export function ProjectDetailPage() {
                     className="h-full w-full object-contain"
                   />
                 </div>
-                <figcaption className="p-4 text-xs font-semibold text-[#171717]">
+                <figcaption className="py-3 text-xs font-semibold text-[#171717]">
                   {img.caption}
                 </figcaption>
               </motion.figure>
@@ -190,7 +187,7 @@ export function ProjectDetailPage() {
         >
           <Link
             to={`/portfolio/${prevStudy.slug}`}
-            className="group flex items-center gap-3 rounded-2xl border border-[#E1E3EB] bg-white p-5 transition-colors hover:border-[#2347D9]"
+            className="group flex items-center gap-3 py-4 transition-colors hover:text-[#2347D9]"
           >
             <ArrowLeft className="h-5 w-5 text-[#62636C] group-hover:text-[#2347D9]" />
             <div>

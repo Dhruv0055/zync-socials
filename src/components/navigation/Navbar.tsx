@@ -99,7 +99,7 @@ export function Navbar() {
         <div className="flex items-center gap-2.5">
           <Link
             to="/contact"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#171717] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2347D9] md:px-5 md:py-2.5 md:text-sm"
+            className="inline-flex items-center gap-1.5 py-2 text-xs font-semibold text-[#171717] transition-colors hover:text-[#2347D9] md:py-2.5 md:text-sm"
           >
             Start a Project
             <ArrowUpRight className="h-3.5 w-3.5 md:h-4 md:w-4" aria-hidden="true" />
@@ -111,7 +111,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-menu"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E1E3EB] bg-white text-[#171717] md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center text-[#171717] md:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -134,7 +134,7 @@ export function Navbar() {
                   <button
                     type="button"
                     onClick={() => handleSectionLink(link.hash)}
-                    className="block w-full rounded-xl px-3 py-2.5 text-left text-base font-semibold text-[#171717] hover:bg-[#F3F5FF] hover:text-[#2347D9]"
+                    className="block w-full py-2.5 text-left text-base font-semibold text-[#171717] hover:bg-[#F3F5FF] hover:text-[#2347D9]"
                   >
                     {link.label}
                   </button>

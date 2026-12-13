@@ -77,7 +77,7 @@ export function ArtworkLightbox({
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
             onClick={(e) => e.stopPropagation()}
-            className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-[#E1E3EB] bg-white shadow-2xl md:flex-row"
+            className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden bg-white md:flex-row"
           >
             {/* Top-right controls */}
             <div className="absolute right-4 top-4 z-10 flex items-center gap-2">
@@ -85,7 +85,7 @@ export function ArtworkLightbox({
                 type="button"
                 onClick={() => setZoomed((z) => !z)}
                 aria-label={zoomed ? 'Zoom out' : 'Zoom in'}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E1E3EB] bg-white/90 text-[#171717] transition-colors hover:border-[#2347D9] hover:text-[#2347D9]"
+                className="inline-flex h-10 w-10 items-center justify-center bg-white/90 text-[#171717] transition-colors hover:border-[#2347D9] hover:text-[#2347D9]"
               >
                 {zoomed ? <ZoomOut className="h-4 w-4" /> : <ZoomIn className="h-4 w-4" />}
               </button>
@@ -93,18 +93,18 @@ export function ArtworkLightbox({
                 type="button"
                 onClick={onClose}
                 aria-label="Close artwork viewer"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E1E3EB] bg-white/90 text-[#171717] transition-colors hover:bg-[#171717] hover:text-white"
+                className="inline-flex h-10 w-10 items-center justify-center bg-white/90 text-[#171717] transition-colors hover:bg-[#171717] hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             {/* Image viewport */}
-            <div className="relative flex flex-1 items-center justify-center overflow-auto bg-[#F3F5FF] p-6 md:p-10">
+            <div className="relative flex flex-1 items-center justify-center overflow-auto p-6 md:p-10">
               <img
                 src={selectedItem.imageUrl}
                 alt={selectedItem.altText}
-                className={`max-h-[68vh] w-auto rounded-2xl object-contain shadow-lg transition-transform duration-300 ${
+                className={`max-h-[68vh] w-auto object-contain transition-transform duration-300 ${
                   zoomed ? 'scale-125 cursor-zoom-out' : 'scale-100 cursor-zoom-in'
                 }`}
                 onClick={() => setZoomed((z) => !z)}
@@ -115,7 +115,7 @@ export function ArtworkLightbox({
                 type="button"
                 onClick={goPrev}
                 aria-label="Previous artwork"
-                className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E1E3EB] bg-white/90 text-[#171717] shadow-sm transition-colors hover:border-[#2347D9] hover:text-[#2347D9]"
+                className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center bg-white/90 text-[#171717] transition-colors hover:border-[#2347D9] hover:text-[#2347D9]"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -123,7 +123,7 @@ export function ArtworkLightbox({
                 type="button"
                 onClick={goNext}
                 aria-label="Next artwork"
-                className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E1E3EB] bg-white/90 text-[#171717] shadow-sm transition-colors hover:border-[#2347D9] hover:text-[#2347D9]"
+                className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center bg-white/90 text-[#171717] transition-colors hover:border-[#2347D9] hover:text-[#2347D9]"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -132,7 +132,7 @@ export function ArtworkLightbox({
             {/* Details sidebar */}
             <div className="flex w-full flex-col justify-between border-t border-[#E1E3EB] p-6 md:w-80 md:border-l md:border-t-0 md:p-8">
               <div>
-                <span className="inline-block rounded-full bg-[#F3F5FF] px-3 py-1 text-xs font-semibold text-[#2347D9]">
+                <span className="inline-block text-xs font-semibold text-[#2347D9]">
                   {selectedItem.collection}
                 </span>
                 <h3 className="mt-4 text-xl font-bold tracking-tight text-[#171717]">

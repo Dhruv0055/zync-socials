@@ -3,7 +3,7 @@ import { motion } from 'motion/react'
 
 export function FooterSection() {
   return (
-    <footer className="border-t border-[#E1E3EB]/80 bg-[#F3F5FF]/65 pt-16 pb-10 md:pt-24">
+    <footer className="bg-transparent pt-16 pb-10 md:pt-24">
       <div className="mx-auto max-w-[1440px] px-5 md:px-12">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-4">
