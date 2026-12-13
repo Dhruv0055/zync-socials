@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://zync-socials.vercel.app/</loc></url>
+  <url><loc>https://zync-socials.vercel.app/archive</loc></url>
+  <url><loc>https://zync-socials.vercel.app/contact</loc></url>
+  <url><loc>https://zync-socials.vercel.app/portfolio/zync-socials</loc></url>
+  <url><loc>https://zync-socials.vercel.app/portfolio/the-artisans-table</loc></url>
+  <url><loc>https://zync-socials.vercel.app/portfolio/nuno-clothing</loc></url>
+  <url><loc>https://zync-socials.vercel.app/portfolio/hazelwolf</loc></url>
+  <url><loc>https://zync-socials.vercel.app/portfolio/solevo</loc></url>
+  <url><loc>https://zync-socials.vercel.app/portfolio/jk-shah-classes</loc></url>
 </urlset>
