@@ -19,7 +19,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'Creative and Brand Direction',
     instagram: '@hasti_rupareliya_',
     instagramUrl: 'https://www.instagram.com/hasti_rupareliya_/',
-    bio: 'I am the mastermind of Zync Socials. I will be the one handling your account and managing the overall communication, specializing in branding, design, and digital content. My work focuses on combining creativity with strategy to create compelling visual experiences that communicate clearly and effectively.\n\nI have 4 years of experience in marketing. I engage in a wide range of activities, including modeling, talent management, influencer marketing and management, brand management, social media marketing, offline events marketing, and content production. Additionally, I coordinate shoots, manage editorial shoots, and offer creative direction.',
+    bio: 'Hasti leads creative and brand direction, combining four years of marketing experience with strategic design and digital content. She oversees brand communication, influencer marketing, creative campaigns, editorial shoots and content production, translating ideas into cohesive visual experiences.',
     expertise: [
       'Branding',
       'Creative direction',
@@ -38,7 +38,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'Operations and Client Relations',
     instagram: '@mridul_khandelia',
     instagramUrl: 'https://www.instagram.com/mridul_khandelia/',
-    bio: 'As the Operations & Client Relations lead at Zync Socials, he manages client communication, CRM, and business development. His responsibilities include focusing on client acquisition, managing meetings, and converting potential leads into long-term clients.\n\nAdditionally, he oversees market research and finances, ensuring smooth coordination between clients and team members to maintain efficient operations and consistent agency growth.',
+    bio: 'Mridul leads operations and client relations, overseeing communication, CRM, business development, market research and finances. He coordinates clients and the creative team to keep projects running smoothly and support lasting business relationships.',
     expertise: [
       'Client communication',
       'CRM',
@@ -57,7 +57,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'Graphic Designer',
     instagram: '@parishi.creates',
     instagramUrl: 'https://www.instagram.com/parishi.creates/',
-    bio: 'She is a graphic designer offering an array of services, including social media post design, Instagram carousel design, and YouTube thumbnail design. Her expertise extends to branding, logo design, and packaging design. She specializes in creating menus, brochures, flyers, and posters, as well as business cards and stationery.\n\nAdditionally, she provides presentation design, invitation and event creatives, motion graphics, and video editing. She creates promotional videos, save-the-date animation videos, and content design for brands. Skilled in digital art and illustration, she offers visual design support for brands and events. Furthermore, she designs custom infographics to enhance brand communication and visual storytelling.',
+    bio: 'Parishi specializes in graphic design, branding, packaging, social media creatives and visual storytelling. Her work spans presentations, print collateral, illustration, event creatives, motion graphics and video editing, helping brands communicate clearly across digital and physical formats.',
     expertise: [
       'Branding',
       'Packaging',
