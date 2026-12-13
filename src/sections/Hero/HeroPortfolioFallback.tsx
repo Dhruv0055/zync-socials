@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import * as THREE from 'three'
 import { HERO_CANVA_CARDS, type HeroArtworkItem } from '../../data/canvaPortfolio'
-import { CINEMATIC_ARTWORKS, motionDirectorState, sampleCameraKeyframe, sampleCardTransform } from '../../animation/MotionDirector'
+import { artworkHeightLimit, CINEMATIC_ARTWORKS, motionDirectorState, sampleCameraKeyframe, sampleCardTransform } from '../../animation/MotionDirector'
 
 interface HeroPortfolioFallbackProps {
   animated: boolean
@@ -41,21 +41,27 @@ export function HeroPortfolioFallback({animated,onSelectCard}: HeroPortfolioFall
         screen.copy(pos).project(camera);rotation.setFromQuaternion(quat)
         const img=el.querySelector('img')
         const aspect=img?.naturalWidth&&img.naturalHeight?img.naturalHeight/img.naturalWidth:1.28
+        const portrait=width/height<1.05
         const compact=width/height<1.25 || height<=540
         const campaignMix=THREE.MathUtils.smoothstep(p,0.14,0.27)
         const introT=THREE.MathUtils.smoothstep(intro,0,1)
-        const sizeFactor=compact?1+campaignMix*0.36:1
-        const w=Math.min(Math.min(scale,3.05/aspect)*focal/Math.max(1,k.z-pos.z)*sizeFactor, width*(compact?0.46:0.9),height*(compact?0.29:0.58)/aspect)
+        const sizeFactor=portrait?1+campaignMix*0.85:compact?1+campaignMix*0.15:1
+        const maxWidth=width*(portrait?0.32+campaignMix*0.24:0.60)
+        const maxHeight=height*(portrait?0.24+campaignMix*0.21:compact?0.49:0.68)
+        const w=Math.min(Math.min(scale,artworkHeightLimit(p)/aspect)*focal/Math.max(1,k.z-pos.z)*sizeFactor,maxWidth,maxHeight/aspect)
         // Keep the entire poster visible at readable resting poses.
         const px=(screen.x*.5+.5)*width,py=(.5-screen.y*.5)*height
-        const x=width/2+(px-width/2)*(compact?1-campaignMix*.12:1)
+        const rawX=width/2+(px-width/2)*(portrait?1-campaignMix*.26:1)
         const y=py+(1-introT)*Math.min(70,height*.09)
+        // Respect the visible viewport while each active image expands.
+        const half=w/2+8+Math.abs(Math.sin(rotation.z))*w*aspect/2
+        const x=THREE.MathUtils.lerp(rawX,Math.max(half,Math.min(width-half,rawX)),campaignMix)
         el.style.width=`${w}px`
         el.style.height=`${w*aspect}px`
         el.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%) rotate(${-rotation.z}rad)`
         el.style.zIndex=String(Math.round((pos.z+5)*100))
         el.style.opacity=String(opacity*introT)
-        el.style.visibility=opacity>.01?'visible':'hidden'
+        el.style.visibility=opacity*introT>.005?'visible':'hidden'
         el.tabIndex=opacity>.75?0:-1
         el.style.pointerEvents=opacity>.75?'auto':'none'
       })

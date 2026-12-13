@@ -4,7 +4,7 @@ import { useTexture } from '@react-three/drei'
 import * as THREE from 'three'
 import type { HeroArtworkItem } from '../data/canvaPortfolio'
 import { clamp01, easeOutCubic, lerp } from '../animations/motionConfig'
-import { motionDirectorState, sampleCardTransform } from '../animation/MotionDirector'
+import { artworkHeightLimit, motionDirectorState, sampleCardTransform } from '../animation/MotionDirector'
 
 interface ArtworkCardProps {
   item: HeroArtworkItem
@@ -50,7 +50,7 @@ export function ArtworkCard({
 
   useEffect(() => {
     texture.colorSpace = THREE.SRGBColorSpace
-    texture.anisotropy = 4
+    texture.anisotropy = 8
     texture.needsUpdate = true
   }, [texture])
 
@@ -101,7 +101,7 @@ export function ArtworkCard({
     _hoverQuat.setFromEuler(_hoverEuler)
     group.quaternion.copy(_targetQuat).multiply(_hoverQuat)
 
-    const cardWidth = Math.min(scale, 3.05 / aspectRatio) * mobileScale * (1 + hoverAmount.current * 0.025)
+    const cardWidth = Math.min(scale, artworkHeightLimit(tScroll) / aspectRatio) * mobileScale * (1 + hoverAmount.current * 0.025)
     const cardHeight = cardWidth * aspectRatio
     group.scale.set(cardWidth, cardHeight, 1)
 
@@ -147,6 +147,7 @@ export function ArtworkCard({
       <mesh geometry={backingGeometry}>
         <meshStandardMaterial
           ref={backingMatRef}
+          opacity={0}
           transparent
           depthWrite={false}
           color="#F7F8FC"
@@ -158,6 +159,7 @@ export function ArtworkCard({
       <mesh geometry={planeGeometry} position={[0, 0, 0.02]}>
         <meshBasicMaterial
           ref={frontMatRef}
+          opacity={0}
           transparent
           depthWrite={false}
           toneMapped={false}

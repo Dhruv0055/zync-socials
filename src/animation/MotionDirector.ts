@@ -94,13 +94,30 @@ export function sampleCameraKeyframe(p: number): CameraKeyframe {
 
 // Six editorial arrangements; each foreground uses its own campaign.
 const CAMPAIGN_LAYOUTS = [
-  { lead: [0.5, 0.05, 0.45, 2.95, -0.025], support: [-2.25, -0.25, -0.45, 1.80, 0.085] },
-  { lead: [-0.85, 0.05, 0.45, 2.75, 0.065], support: [1.85, 0.12, -0.2, 2.15, -0.095] },
-  { lead: [0.0, 0.02, 0.45, 3.15, 0], support: [-2.75, -0.25, -0.5, 1.65, 0.015] },
-  { lead: [1.1, 0.08, 0.45, 2.85, -0.035], support: [-1.8, 0.25, -0.15, 2.1, 0.055] },
-  { lead: [-1.2, 0.0, 0.35, 2.75, 0], support: [1.85, -0.1, 0.0, 2.15, 0] },
-  { lead: [0.85, 0.1, 0.35, 2.85, 0.06], support: [-1.95, -0.12, -0.25, 2.1, -0.1] },
+  { lead: [1.10, 0.04, 0.45, 3.65, -0.015], support: [-2.25, -0.08, -0.45, 2.70, 0.035] },
+  { lead: [-1.25, 0.02, 0.45, 3.75, 0.025], support: [2.15, 0.05, -0.20, 2.60, -0.045] },
+  { lead: [-0.95, 0.02, 0.45, 3.85, 0], support: [2.40, 0.02, -0.5, 2.50, 0.015] },
+  { lead: [1.30, 0.02, 0.45, 3.65, -0.02], support: [-2.20, 0.06, -0.15, 2.65, 0.025] },
+  { lead: [-1.25, 0.02, 0.35, 3.70, 0], support: [2.20, -0.04, 0.0, 2.65, 0] },
+  { lead: [1.20, 0.02, 0.35, 3.70, 0.03], support: [-2.20, -0.04, -0.25, 2.70, -0.04] },
 ] as const
+
+// Shared visual constraints for both WebGL and the DOM projection.
+// Preserve the poster's original proportions and leave space above/below for copy.
+export function artworkHeightLimit(progress: number): number {
+  const t = THREE.MathUtils.smoothstep(progress, 0.14, 0.27)
+  return 3.05 + t * 0.60
+}
+
+// The nearest campaign remains readable until the next one has arrived.
+// Crossfade across a broad overlap; never blank out both descriptions.
+export function beatLabelOpacity(index: number, progress: number): number {
+  const midpoint = (i: number) => (BEAT_ANCHORS[i] + BEAT_ANCHORS[i+1])/2
+  const enter = index === 0 ? 1 : THREE.MathUtils.smoothstep(progress, midpoint(index-1)-0.028, midpoint(index-1)+0.028)
+  const exit = index === BEAT_ANCHORS.length-1 ? 1 : 1-THREE.MathUtils.smoothstep(progress, midpoint(index)-0.028, midpoint(index)+0.028)
+  return enter*exit
+}
+
 function getCardPoseAtBeat(cardIdx: number, beatIdx: number): CardKeyframePose {
   if (cardIdx >= 7 && (beatIdx < 2 || beatIdx === 8)) {
     return { x: (cardIdx % 2 === 0 ? 1 : -1) * 4.3, y: beatIdx === 8 ? 3 : -1.2,
@@ -155,13 +172,13 @@ function getCardPoseAtBeat(cardIdx: number, beatIdx: number): CardKeyframePose {
   const extraHazelwolf = project === 2 && cardIdx === 2
   const layout = CAMPAIGN_LAYOUTS[project]
   if (cardIdx === leadIndex || (cardIdx === supportIndex && project !== 2) || extraHazelwolf) {
-    const pose = extraHazelwolf ? [2.55, 0.12, -0.4, 1.85, -0.035] :
+    const pose = extraHazelwolf ? [2.40, 0.04, -0.4, 2.50, -0.015] :
       cardIdx === leadIndex ? layout.lead : layout.support
     return { x: pose[0], y: pose[1], z: pose[2], scale: pose[3],
       rotX: 0, rotY: pose[4]*0.6, rotZ: pose[4], opacity: 1 }
   }
   const side = cardIdx % 2 === 0 ? 1 : -1
-  return { x: side * (3.6 + (cardIdx % 3)*0.35), y: (cardIdx%3-1)*0.45,
+  return { x: side * (2.8 + (cardIdx % 3)*0.25), y: (cardIdx%3-1)*0.35,
     z: -2.8, scale: 1.15, rotX: 0, rotY: side*0.12, rotZ: side*0.08, opacity: 0 }
 }
 

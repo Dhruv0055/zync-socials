@@ -4,7 +4,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { CANVA_CASE_STUDIES, HERO_CANVA_CARDS } from '../../data/canvaPortfolio'
-import { BEAT_ANCHORS, motionDirectorState } from '../../animation/MotionDirector'
+import { BEAT_ANCHORS, beatLabelOpacity, motionDirectorState } from '../../animation/MotionDirector'
 import { HeroPortfolioFallback } from './HeroPortfolioFallback'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -45,18 +45,18 @@ export function CinematicPortfolioStage({webglSupported,reducedMotion,isMobile,a
       }
       const render = () => {
         const p = motionDirectorState.cinematicProgress
-        const h = 1-smooth(p/0.13)
-        const overview = smooth((p-0.045)/0.095)*(1-smooth((p-0.17)/0.10))
+        const h = beatLabelOpacity(0,p)
+        const overview = beatLabelOpacity(1,p)
         let active = 0
         for (let i=1;i<BEAT_ANCHORS.length;i++) {
           if (Math.abs(p-BEAT_ANCHORS[i])<Math.abs(p-BEAT_ANCHORS[active])) active=i
         }
-        apply(heroRef.current,h,-p*120,active===0)
+        apply(heroRef.current,h,-p*85,active===0)
         apply(overviewRef.current,overview, (0.14-p)*160, active===1)
         CANVA_CASE_STUDIES.forEach((_,i)=>{
-          const center=BEAT_ANCHORS[i+2], prev=BEAT_ANCHORS[i+1], next=BEAT_ANCHORS[i+3]
-          const alpha=smooth(p<center ? (p-prev)/(center-prev) : (next-p)/(next-center))
-          apply(projectRefs.current[i],alpha,(center-p)*120,active===i+2)
+          const center=BEAT_ANCHORS[i+2]
+          const alpha=beatLabelOpacity(i+2,p)
+          apply(projectRefs.current[i],alpha,Math.max(-24,Math.min(24,(center-p)*180)),active===i+2)
         })
         if (progressRef.current) progressRef.current.style.transform = `scaleX(${p})`
         if (glowRef.current) glowRef.current.style.opacity = String(1-smooth(p/0.22))
@@ -64,7 +64,7 @@ export function CinematicPortfolioStage({webglSupported,reducedMotion,isMobile,a
       render()
       gsap.to(motionDirectorState,{
         cinematicProgress:1,ease:'none',onUpdate:render,
-        scrollTrigger:{trigger:stage,start:'top top',end:'bottom bottom',scrub:0.22,
+        scrollTrigger:{trigger:stage,start:'top top',end:'bottom bottom',scrub:0.48,
           onRefresh: self => { motionDirectorState.cinematicProgress=self.progress; render() }},
       })
       return () => { intro.kill() }
@@ -80,8 +80,8 @@ export function CinematicPortfolioStage({webglSupported,reducedMotion,isMobile,a
   }
   return (
     <section id="hero" ref={stageRef} aria-label="Hero and continuous campaign portfolio"
-      data-motion-mode={cinematic ? (webglSupported ? 'webgl' : 'dom') : 'reduced'}
-      className={cinematic?(isMobile?'relative w-full h-[480svh] cinematic-compact':'relative w-full h-[640svh]'):'relative w-full min-h-[100svh]'}>
+      data-motion-mode={cinematic ? (webglSupported ? 'webgl' : 'dom') : 'reduced'} data-motion-version="expanded-v3"
+      className={cinematic?(isMobile?'relative w-full h-[640svh] cinematic-compact':'relative w-full h-[820svh]'):'relative w-full min-h-[100svh]'}>
       <div className={cinematic?'sticky top-0 h-[100svh] w-full':'relative min-h-[100svh] w-full'}>
         <div ref={glowRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1]"
           style={{background:'radial-gradient(ellipse at 50% 48%, rgba(180,193,255,0.15),transparent 58%)'}}>
@@ -125,7 +125,10 @@ export function CinematicPortfolioStage({webglSupported,reducedMotion,isMobile,a
               <h3 className="mt-2 text-[clamp(2.2rem,4.5vw,4.3rem)] font-bold leading-none tracking-[-.04em]">{study.name}</h3>
             </header>
             <div className="cinematic-project-footer flex flex-col items-start justify-between gap-2 border-t border-[#E1E3EB]/80 pt-3 sm:flex-row sm:items-end sm:gap-5">
-              <p className="cinematic-description max-w-lg text-sm leading-relaxed text-[#62636C]">{study.objective}</p>
+              <div className="cinematic-project-copy max-w-2xl">
+                <p className="cinematic-description text-base font-medium leading-snug text-[#171717] md:text-lg">{study.objective}</p>
+                <p className="cinematic-personality mt-2 text-xs font-medium text-[#62636C] md:text-sm">{study.personality.slice(0,4).join(' · ')}</p>
+              </div>
               <Link to={'/portfolio/'+study.slug} className="pointer-events-auto inline-flex shrink-0 items-center gap-2 rounded-full bg-[#2347D9] px-4 py-2 text-xs font-semibold text-white sm:px-5 sm:py-3 sm:text-sm">View project <ArrowUpRight className="h-4 w-4"/></Link>
             </div>
           </div>)}

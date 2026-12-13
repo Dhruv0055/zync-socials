@@ -122,7 +122,25 @@ body {
   .cinematic-compact .cinematic-hero-overlay .mb-4 { margin-bottom: .25rem; }
   .cinematic-compact .cinematic-project-overlay { padding-top: 3.8rem; padding-bottom: 2.25rem; }
   .cinematic-compact .cinematic-project-overlay h3 { font-size: clamp(1.4rem,4vw,2.4rem); }
-  .cinematic-compact .cinematic-description { display: none; }
+  .cinematic-compact .cinematic-description { font-size: .72rem; line-height: 1.25; display: block; }
+  .cinematic-compact .cinematic-personality { display: none; }
   .cinematic-compact .cinematic-project-footer { padding-top: .3rem; }
   .cinematic-compact .cinematic-skip { font-size: 10px; }
+}
+
+/* Expanded campaign presentation: keep project copy separate from the artwork. */
+.cinematic-project-footer { position: relative; }
+.cinematic-project-footer::before {
+  content: ''; position: absolute; inset: -12px -14px -8px; z-index: -1;
+  background: linear-gradient(0deg,rgba(250,250,252,.97),rgba(250,250,252,.88) 70%,transparent);
+  pointer-events: none;
+}
+.cinematic-project-overlay header { text-shadow: 0 1px 10px rgba(255,255,255,.75); }
+.cinematic-compact .cinematic-project-copy { max-width: 100%; }
+.cinematic-compact .cinematic-personality { font-size: .68rem; line-height: 1.25; margin-top: .25rem; }
+@media (max-width: 767px) and (min-height: 541px) {
+  .cinematic-compact .cinematic-project-overlay { padding-bottom: 3.2rem; }
+  .cinematic-compact .cinematic-description { font-size: .86rem; line-height: 1.35; }
+  .cinematic-compact .cinematic-project-footer { gap: .4rem; }
+  .cinematic-compact .cinematic-project-overlay h3 { font-size: clamp(1.65rem,7vw,2.5rem); }
 }
