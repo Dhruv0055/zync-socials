@@ -233,3 +233,12 @@ body {
 .client-marquee:hover .client-marquee-track{animation-play-state:paused}
 @keyframes client-flow{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.client-marquee-track{animation:none;width:100%}.client-marquee-group{flex-wrap:wrap;padding:0 1.5rem;gap:1rem 2rem}.client-marquee-group[aria-hidden=true]{display:none}}
+
+/* Original client portfolio marks, without decorative frames or fade panels. */
+.client-marquee-window { padding: 1.3rem 0; }
+.client-marquee-track { animation-duration: 54s; }
+.client-marquee-track.reverse { animation-duration: 58s; }
+.client-marquee-group { gap: clamp(2.5rem,5vw,5.5rem); padding-right: clamp(2.5rem,5vw,5.5rem); }
+.client-logo { display:block; flex:0 0 auto; width:clamp(7rem,11vw,10.5rem); height:clamp(4.5rem,7vw,6rem); object-fit:contain; object-position:center; border:0; border-radius:0; box-shadow:none; background:transparent; }
+@media(max-width:767px){.client-logo{width:7.5rem;height:4.5rem}.client-marquee-window{padding:1rem 0}}
+@media(prefers-reduced-motion:reduce){.client-marquee-group{justify-content:center;gap:2rem;padding-right:1.5rem}}

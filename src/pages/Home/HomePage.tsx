@@ -2,7 +2,7 @@ import { Component, useCallback, useEffect, useLayoutEffect, useState, type Reac
 import { useLocation, useNavigate } from 'react-router-dom'
 import gsap from 'gsap'
 import { BEAT_ANCHORS, motionDirectorState } from '../../animation/MotionDirector'
-import { DIRECT_CLIENT_NAMES } from '../../data/collaborations'
+import { CLIENT_LOGOS } from '../../data/clientLogos'
 import { TESTIMONIALS } from '../../data/testimonials'
 import { GlobalAnimatedBackground } from '../../components/layout/GlobalAnimatedBackground'
 import { PersistentCinematicCanvas } from '../../three/PersistentCinematicCanvas'
@@ -132,7 +132,22 @@ export function HomePage() {
         <section id="client-work" className="client-marquee-section py-24"><div className="mx-auto max-w-[1440px] px-5 md:px-12">
           <p className="text-sm font-semibold uppercase tracking-[.16em] text-[#2347D9]">Client &amp; Collaborations</p>
           <h2 className="section-display mt-3">These are the brands Hasti has worked for.</h2>
-          </div><div className="client-marquee" aria-label="Brands Hasti has worked for">{[DIRECT_CLIENT_NAMES.slice(0,6),DIRECT_CLIENT_NAMES.slice(6)].map((row,i)=><div key={i} className="client-marquee-window"><div className={`client-marquee-track ${i===1?"reverse":""}`}>{[0,1].map(copy=><div key={copy} aria-hidden={copy===1} className="client-marquee-group">{row.map(name=><span key={name}>{name}</span>)}</div>)}</div></div>)}</div>
+          </div><div className="client-marquee" aria-label="Original brand logos from the client portfolio">
+            {[CLIENT_LOGOS.slice(0,13),CLIENT_LOGOS.slice(13)].map((row,i)=>
+              <div key={i} className="client-marquee-window">
+                <div className={`client-marquee-track ${i===1?"reverse":""}`}>
+                  {[0,1].map(copy=>
+                    <div key={copy} aria-hidden={copy===1} className="client-marquee-group">
+                      {row.map(logo=>
+                        <img key={logo.slug} src={logo.src} alt={copy===1?"":logo.name}
+                          className="client-logo" decoding="async" draggable={false} />
+                      )}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
         </section>
         <CinematicPortfolioStage mode="campaigns" webglSupported={webglSupported}
           reducedMotion={reducedMotion} isMobile={isMobile} activeDot={activeDot} />
