@@ -117,14 +117,14 @@ export const HERO_CANVA_CARDS: HeroArtworkItem[] = [
   },
 ]
 
-export const CANVA_CASE_STUDIES: CanvaCaseStudy[] = [
+const CASE_STUDY_SOURCE: CanvaCaseStudy[] = [
   {
     id: 'the-artisans-table',
     slug: 'the-artisans-table',
     number: '01',
     name: 'The Artisans Table',
     category: 'Café',
-    relationship: 'Direct agency / creative direction client (Canva Portfolio)',
+    relationship: 'Work featured in Hasti’s Canva portfolio',
     objective:
       'To build a premium café brand that feels warm, lifestyle-driven, and visually inviting while highlighting handcrafted food experiences.',
     personality: ['Contemporary', 'Warm', 'Crafted', 'Inviting', 'Trendy', 'Aesthetic'],
@@ -148,7 +148,7 @@ export const CANVA_CASE_STUDIES: CanvaCaseStudy[] = [
     number: '02',
     name: 'Nuno Clothing',
     category: 'Ethnic Wear · B2B Fashion Retail & Wholesale',
-    relationship: 'Direct agency / creative direction client (Canva Portfolio)',
+    relationship: 'Work featured in Hasti’s Canva portfolio',
     objective:
       'To make Nuno Clothing a go-to ethnic wear brand through trendy fashion and relatable content.',
     personality: ['Trendy', 'Vibrant', 'Playful', 'Fashion-Forward', 'Relatable', 'Festive'],
@@ -205,7 +205,7 @@ export const CANVA_CASE_STUDIES: CanvaCaseStudy[] = [
     number: '04',
     name: 'Solevo',
     category: 'Handbags',
-    relationship: 'Direct agency / creative direction client (Canva Portfolio)',
+    relationship: 'Work featured in Hasti’s Canva portfolio',
     objective:
       'To design a brand that is more feminine within its visual identity, while making it more approachable.',
     personality: ['Soft', 'Personal', 'Understated', 'Playful'],
@@ -279,6 +279,10 @@ export const CANVA_CASE_STUDIES: CanvaCaseStudy[] = [
     palette: { bg: '#F3F5FF', accent: '#2347D9', surface: '#FFFFFF' },
   },
 ]
+
+export const CANVA_CASE_STUDIES: CanvaCaseStudy[] = [
+  CASE_STUDY_SOURCE[5], ...CASE_STUDY_SOURCE.slice(0,5),
+].map((study,index)=>({...study, number:String(index+1).padStart(2,'0')}))
 
 export const CANVA_CAPABILITY_FORMATS = [
   'AI creatives',

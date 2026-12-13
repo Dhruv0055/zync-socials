@@ -6,11 +6,12 @@ import { artworkHeightLimit, campaignFrame, CINEMATIC_ARTWORKS, motionDirectorSt
 
 interface HeroPortfolioFallbackProps {
   animated: boolean
+  fixedProgress?: number
   onSelectCard: (item: HeroArtworkItem) => void
 }
 
 // GPU-independent version: the same keyframes, projected onto persistent DOM artwork.
-export function HeroPortfolioFallback({animated,onSelectCard}: HeroPortfolioFallbackProps) {
+export function HeroPortfolioFallback({animated,fixedProgress,onSelectCard}: HeroPortfolioFallbackProps) {
   const root=useRef<HTMLDivElement>(null)
   const cards=useRef<(HTMLButtonElement|null)[]>([])
   useLayoutEffect(()=>{
@@ -23,7 +24,7 @@ export function HeroPortfolioFallback({animated,onSelectCard}: HeroPortfolioFall
     const resize=new ResizeObserver(()=>{width=node.clientWidth;height=node.clientHeight;last=-1})
     resize.observe(node)
     const tick=()=>{
-      const p=motionDirectorState.cinematicProgress
+      const p=fixedProgress??Math.max(.14,motionDirectorState.cinematicProgress)
       const intro=Math.max(motionDirectorState.introProgress,Math.min(1,p*5))
       if(!width||!height||(p===last && intro===lastIntro)) return
       last=p;lastIntro=intro
@@ -78,7 +79,7 @@ export function HeroPortfolioFallback({animated,onSelectCard}: HeroPortfolioFall
     node.addEventListener('load',onLoad,true)
     tick();gsap.ticker.add(tick)
     return()=>{gsap.ticker.remove(tick);resize.disconnect();node.removeEventListener('load',onLoad,true)}
-  },[animated])
+  },[animated,fixedProgress])
   if(!animated)return <div data-testid="webgl-fallback" className="pointer-events-auto flex w-full items-center justify-center gap-1 py-4 md:gap-3">
     {HERO_CANVA_CARDS.map((card,i)=><button key={card.id} type="button" onClick={()=>onSelectCard(card)} className="min-w-0 flex-1 bg-transparent" style={{transform:`rotate(${[12,8,4,0,-4,-8,-12][i]}deg)`}}><img src={card.imageUrl} alt={card.altText} className="block h-auto max-h-[32svh] w-full object-contain"/></button>)}
   </div>

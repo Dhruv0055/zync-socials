@@ -1,12 +1,13 @@
-import { Component, useCallback, useEffect, useState, type ReactNode } from 'react'
+import { Component, useCallback, useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import gsap from 'gsap'
+import { motionDirectorState } from '../../animation/MotionDirector'
 import { GlobalAnimatedBackground } from '../../components/layout/GlobalAnimatedBackground'
 import { PersistentCinematicCanvas } from '../../three/PersistentCinematicCanvas'
 import { CinematicPortfolioStage } from '../../sections/Hero/CinematicPortfolioStage'
 import { SelectedPortfolioSection } from '../../sections/SelectedPortfolio/SelectedPortfolioSection'
 import { CreativeCapabilitiesSection } from '../../sections/CreativeCapabilities/CreativeCapabilitiesSection'
 import { CollaborationsSection } from '../../sections/Collaborations/CollaborationsSection'
-import { StudioSection } from '../../sections/Studio/StudioSection'
 import { ServicesSection } from '../../sections/Services/ServicesSection'
 import { PackagesSection } from '../../sections/Packages/PackagesSection'
 import { TeamSection } from '../../sections/Team/TeamSection'
@@ -51,6 +52,35 @@ export function HomePage() {
     }
   }, [location.hash, reducedMotion])
 
+  // One scroll clock for the two animated chapters. Keep the hero fan at its
+  // approved composition while the intervening editorial pages are read.
+  useLayoutEffect(()=>{
+    const stage=document.getElementById('campaigns')
+    if(!stage || reducedMotion) return
+    let target=0, wasCampaign=false
+    const update=()=>{
+      const r=stage.getBoundingClientRect()
+      const vh=stage.querySelector<HTMLElement>('[data-cinematic-sticky]')?.offsetHeight || window.innerHeight
+      const campaign=r.top < vh*.55
+      const p=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height-vh)))
+      target=campaign?.14+.86*p:0
+      if(campaign!==wasCampaign){motionDirectorState.cinematicProgress=target;wasCampaign=campaign}
+    }
+    update()
+    motionDirectorState.cinematicProgress=target
+    const tick=(_time:number,delta:number)=>{
+      const p=motionDirectorState.cinematicProgress
+      const next=p+(target-p)*(1-Math.exp(-Math.min(delta,80)/105))
+      motionDirectorState.cinematicProgress=Math.abs(next-target)<.00005?target:next
+    }
+    window.addEventListener('scroll',update,{passive:true})
+    window.addEventListener('resize',update)
+    const observer=new ResizeObserver(update)
+    observer.observe(document.body)
+    gsap.ticker.add(tick)
+    return()=>{gsap.ticker.remove(tick);window.removeEventListener('scroll',update);window.removeEventListener('resize',update);observer.disconnect()}
+  },[reducedMotion])
+
   const handleSelectPackage = (pkg: SocialPackage) => {
     setPreselectedPackage(`${pkg.name} (${pkg.postsLabel})`)
     const el = document.getElementById('contact')
@@ -79,28 +109,21 @@ export function HomePage() {
       <GlobalAnimatedBackground webglSupported={webglSupported} />
 
       <main id="main-content" className="relative z-10">
-        <CinematicPortfolioStage
-          webglSupported={webglSupported}
-          reducedMotion={reducedMotion}
-          isMobile={isMobile}
-          activeDot={activeDot}
-        />
-
-        <SelectedPortfolioSection />
-
-        <CreativeCapabilitiesSection />
-
-        <CollaborationsSection />
-
-        <StudioSection />
-
-        <ServicesSection />
-
-        <PackagesSection onSelectPackage={handleSelectPackage} />
-
+        <CinematicPortfolioStage mode="intro" webglSupported={webglSupported}
+          reducedMotion={reducedMotion} isMobile={isMobile} activeDot={activeDot} />
         <TeamSection />
-
+        <ServicesSection />
+        <CollaborationsSection />
         <TestimonialsSection />
+        <section id="client-work" className="mx-auto max-w-[1440px] px-5 pt-24 pb-12 md:px-12">
+          <p className="text-sm font-semibold uppercase tracking-[.16em] text-[#2347D9]">Client &amp; Collaborations</p>
+          <h2 className="section-display mt-3">These are the brands Hasti has worked for.</h2>
+        </section>
+        <CinematicPortfolioStage mode="campaigns" webglSupported={webglSupported}
+          reducedMotion={reducedMotion} isMobile={isMobile} activeDot={activeDot} />
+        <SelectedPortfolioSection />
+        <CreativeCapabilitiesSection />
+        <PackagesSection onSelectPackage={handleSelectPackage} />
 
         <ContactSection
           preselectedPackage={preselectedPackage}

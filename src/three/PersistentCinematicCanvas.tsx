@@ -109,16 +109,31 @@ export function PersistentCinematicCanvas({
 }: PersistentCinematicCanvasProps) {
   const [inStage,setInStage] = useState(true)
   useEffect(() => {
-    const hero = document.getElementById('hero')
-    if (!hero) return
-    const observer = new IntersectionObserver(([entry]) => setInStage(entry.isIntersecting))
-    observer.observe(hero)
-    return () => observer.disconnect()
+    const chapters=['hero','campaigns'].map(id=>document.getElementById(id)).filter((el):el is HTMLElement=>!!el)
+    const layer=document.querySelector<HTMLElement>('[data-testid="persistent-cinematic-canvas"]')
+    let previous=true
+    const update=()=>{
+      const vh=window.innerHeight
+      const coverage=Math.max(0,...chapters.map(el=>{
+        const r=el.getBoundingClientRect()
+        return Math.max(0,Math.min(vh,r.bottom)-Math.max(0,r.top))/vh
+      }))
+      const alpha=Math.max(0,Math.min(1,(coverage-.6)/.32))
+      if(layer) layer.style.opacity=String(alpha)
+      const visible=alpha>0
+      if(previous!==visible){previous=visible;setInStage(visible)}
+    }
+    update()
+    window.addEventListener('scroll',update,{passive:true})
+    window.addEventListener('resize',update)
+    return()=>{window.removeEventListener('scroll',update);window.removeEventListener('resize',update)}
+  }, [])
+  return () => observer.disconnect()
   }, [])
   return (
     <div
       data-testid="persistent-cinematic-canvas"
-      className={`pointer-events-none fixed inset-0 z-[5] transition-opacity duration-500 ${inStage ? "opacity-100" : "opacity-0"}`}
+      className="pointer-events-none fixed inset-0 z-[5]"
     >
       <Canvas
         frameloop={inStage ? "always" : "never"}

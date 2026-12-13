@@ -47,7 +47,7 @@ test.describe('Zync Socials — Continuous Cinematic Motion System', () => {
     expect(overflow).toBe(false)
 
     // Scroll through the 8-beat continuous cinematic stage (760vh -> ~5940px travel)
-    const stageHeight = await page.locator('#hero').evaluate((el) => el.scrollHeight - window.innerHeight)
+    const stage = await page.locator('#campaigns').evaluate(el=>({top:el.getBoundingClientRect().top+window.scrollY, travel:el.clientHeight-window.innerHeight}))
     const beats = [
       { pct: 0.0, file: 'cinematic-00-hero.png' },
       { pct: 0.14, file: 'cinematic-14-portfolio.png' },
@@ -59,7 +59,7 @@ test.describe('Zync Socials — Continuous Cinematic Motion System', () => {
     for (const beat of beats) {
       await page.evaluate(
         (y) => window.scrollTo({ top: y, behavior: 'instant' }),
-        Math.round(stageHeight * beat.pct),
+        Math.round(stage.top+stage.travel*Math.max(0,(beat.pct-.14)/.86)),
       )
       await page.waitForTimeout(550)
       await page.screenshot({ path: path.join(SHOTS_DIR, beat.file) })
@@ -119,10 +119,10 @@ test.describe('Zync Socials — Continuous Cinematic Motion System', () => {
       await page.goto('/', { waitUntil: 'networkidle' })
       await page.waitForTimeout(900)
       await expect(page.locator('#hero')).toHaveAttribute('data-motion-mode', 'dom')
-      const travel=await page.locator('#hero').evaluate(el=>el.clientHeight-window.innerHeight)
+      const {top,travel}=await page.locator('#campaigns').evaluate(el=>({top:el.getBoundingClientRect().top+window.scrollY,travel:el.clientHeight-window.innerHeight}))
       expect(travel).toBeGreaterThan(844*2)
-      await page.evaluate(y=>window.scrollTo({top:y,behavior:'instant'}),Math.round(travel*.53))
-      await expect(page.locator('#hero').getByRole('heading',{name:'Hazelwolf',exact:true})).toBeVisible()
+      await page.evaluate(y=>window.scrollTo({top:y,behavior:'instant'}),Math.round(top+travel*(.66-.14)/.86))
+      await expect(page.locator('#campaigns').getByRole('heading',{name:'Hazelwolf',exact:true})).toBeVisible()
       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}))
       await expect(page.locator('h1')).toBeVisible()
 

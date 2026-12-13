@@ -176,12 +176,12 @@ function getCardPoseAtBeat(cardIdx: number, beatIdx: number): CardKeyframePose {
   }
 
   const project = beatIdx - 2
-  const leadIndex = [0, 1, 3, 4, 5, 6][project]
+  const leadIndex = [6, 0, 1, 3, 4, 5][project]
   const supportIndex = 7 + project
   // Hazelwolf already has a second hero artwork, so avoid duplicating it.
-  const extraHazelwolf = project === 2 && cardIdx === 2
-  const layout = CAMPAIGN_LAYOUTS[project]
-  if (cardIdx === leadIndex || (cardIdx === supportIndex && project !== 2) || extraHazelwolf) {
+  const extraHazelwolf = project === 3 && cardIdx === 2
+  const layout = CAMPAIGN_LAYOUTS[[5,0,1,2,3,4][project]]
+  if (cardIdx === leadIndex || (cardIdx === supportIndex && project !== 3) || extraHazelwolf) {
     const pose = extraHazelwolf ? [2.40, 0.04, -0.4, 2.50, -0.015] :
       cardIdx === leadIndex ? layout.lead : layout.support
     return { x: pose[0], y: pose[1], z: pose[2], scale: pose[3],
