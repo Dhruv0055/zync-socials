@@ -109,29 +109,39 @@ export function PersistentCinematicCanvas({
 }: PersistentCinematicCanvasProps) {
   const [inStage,setInStage] = useState(true)
   useEffect(() => {
-    const chapters=['hero','campaigns'].map(id=>document.getElementById(id)).filter((el):el is HTMLElement=>!!el)
+    const chapters=['hero','campaigns'].map(id=>document.getElementById(id)?.querySelector<HTMLElement>('[data-cinematic-sticky]')).filter((el):el is HTMLElement=>!!el)
     const layer=document.querySelector<HTMLElement>('[data-testid="persistent-cinematic-canvas"]')
     let previous=true
     const update=()=>{
       const vh=window.innerHeight
-      const coverage=Math.max(0,...chapters.map(el=>{
+      let visibleHeight=0, offset=0
+      for(const el of chapters){
         const r=el.getBoundingClientRect()
-        return Math.max(0,Math.min(vh,r.bottom)-Math.max(0,r.top))/vh
-      }))
-      const alpha=Math.max(0,Math.min(1,(coverage-.6)/.32))
-      if(layer) layer.style.opacity=String(alpha)
-      const visible=alpha>0
+        const coverage=Math.max(0,Math.min(vh,r.bottom)-Math.max(0,r.top))
+        if(coverage>visibleHeight){visibleHeight=coverage;offset=r.top}
+      }
+      const visible=visibleHeight>0.5
+      if(layer){
+        // Match the scrolling chapter's actual screen position, including its
+        // exit. A fixed canvas must not remain behind the scrolling hero copy.
+        layer.style.transform=`translate3d(0,${Math.max(-vh,Math.min(vh,offset))}px,0)`
+        layer.style.visibility=visible?'visible':'hidden'
+        layer.style.opacity=visible?'1':'0'
+      }
       if(previous!==visible){previous=visible;setInStage(visible)}
     }
     update()
     window.addEventListener('scroll',update,{passive:true})
     window.addEventListener('resize',update)
-    return()=>{window.removeEventListener('scroll',update);window.removeEventListener('resize',update)}
+    const observer=new ResizeObserver(update)
+    chapters.forEach(el=>observer.observe(el))
+    return()=>{window.removeEventListener('scroll',update);window.removeEventListener('resize',update);observer.disconnect()}
+
   }, [])
   return (
     <div
       data-testid="persistent-cinematic-canvas"
-      className="pointer-events-none fixed inset-0 z-[5]"
+      className="pointer-events-none fixed inset-0 z-[5] will-change-transform"
     >
       <Canvas
         frameloop={inStage ? "always" : "never"}

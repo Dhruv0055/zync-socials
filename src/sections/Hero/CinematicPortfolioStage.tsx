@@ -32,7 +32,7 @@ export function CinematicPortfolioStage({mode,webglSupported,reducedMotion,isMob
     if(opening){
       motionDirectorState.introProgress=cinematic?0:1
       if(!cinematic)return
-      const intro=gsap.to(motionDirectorState,{introProgress:1,duration:1.25,ease:'power3.out'})
+      const intro=gsap.to(motionDirectorState,{introProgress:1,duration:1.85,ease:'power3.out'})
       return()=>{intro.kill()}
     }
     if(!cinematic)return
@@ -56,7 +56,7 @@ export function CinematicPortfolioStage({mode,webglSupported,reducedMotion,isMob
       CANVA_CASE_STUDIES.forEach((_,i)=>{
         const center=BEAT_ANCHORS[i+2]
         const alpha=active===i+2?(i===CANVA_CASE_STUDIES.length-1?1-smooth((p-.945)/.035):1):0
-        apply(projectRefs.current[i],alpha,Math.max(-6,Math.min(6,(center-p)*80)),active===i+2)
+        apply(projectRefs.current[i],alpha,Math.max(-4,Math.min(4,(center-p)*45)),active===i+2)
       })
       if(progressRef.current){
         progressRef.current.style.transform=`scaleX(${(p-.14)/.86})`
@@ -75,8 +75,8 @@ export function CinematicPortfolioStage({mode,webglSupported,reducedMotion,isMob
   return (
     <section id={opening?'hero':'campaigns'} ref={stageRef}
       aria-label={opening?'Portfolio opening':'Client campaign portfolio'}
-      data-motion-mode={cinematic ? (webglSupported ? 'webgl' : 'dom') : 'reduced'} data-motion-version="kinetic-v7"
-      className={opening?`relative w-full min-h-[100svh] ${isMobile?'cinematic-compact':''}`:cinematic?(isMobile?'relative w-full h-[600svh] cinematic-compact':'relative w-full h-[730svh]'):'hidden'}>
+      data-motion-mode={cinematic ? (webglSupported ? 'webgl' : 'dom') : 'reduced'} data-motion-version="paced-v8"
+      className={opening?`relative w-full min-h-[100svh] ${isMobile?'cinematic-compact':''}`:cinematic?(isMobile?'relative w-full h-[900svh] cinematic-compact':'relative w-full h-[1080svh]'):'hidden'}>
       <div data-cinematic-sticky className={cinematic&&!opening?'sticky top-0 h-[100svh] w-full':'relative min-h-[100svh] w-full'}>
         {opening && <div ref={glowRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1]"
           style={{background:'radial-gradient(ellipse at 50% 48%, rgba(180,193,255,0.15),transparent 58%)'}}>
@@ -87,12 +87,11 @@ export function CinematicPortfolioStage({mode,webglSupported,reducedMotion,isMob
         </div>}
         {cinematic && !webglSupported && <HeroPortfolioFallback animated fixedProgress={opening?0:undefined} onSelectCard={item=>navigate('/portfolio/'+item.slug)} />}
         {opening && <div ref={heroRef} className={`cinematic-hero-overlay pointer-events-none relative z-20 mx-auto flex w-full max-w-[1440px] flex-col items-center justify-between px-5 pb-6 pt-24 md:px-12 ${cinematic?'min-h-[100svh]':'min-h-[100svh] gap-5'}`}>
-          <div className="text-center">
-            
+          <div className="hero-title-copy text-center">
             <h1 className="hero-display mt-4 text-[#171717]">Good work.<span className="block text-[#2347D9]">Made to move.</span></h1>
           </div>
           {!cinematic && <HeroPortfolioFallback animated={false} onSelectCard={item=>navigate('/portfolio/'+item.slug)} />}
-          <div className="w-full text-center">
+          <div className="hero-footer-copy w-full text-center">
             <div className="mb-4 flex justify-center gap-1.5" aria-hidden="true">
               {HERO_CANVA_CARDS.map((c,i)=><span key={c.id} className={`h-1.5 rounded-full transition-all ${activeDot===i?'w-5 bg-[#2347D9]':'w-1.5 bg-[#E1E3EB]'}`}/>)}
             </div>

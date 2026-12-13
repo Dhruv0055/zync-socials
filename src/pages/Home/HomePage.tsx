@@ -1,7 +1,7 @@
 import { Component, useCallback, useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import gsap from 'gsap'
-import { motionDirectorState } from '../../animation/MotionDirector'
+import { BEAT_ANCHORS, motionDirectorState } from '../../animation/MotionDirector'
 import { DIRECT_CLIENT_NAMES } from '../../data/collaborations'
 import { TESTIMONIALS } from '../../data/testimonials'
 import { GlobalAnimatedBackground } from '../../components/layout/GlobalAnimatedBackground'
@@ -63,18 +63,28 @@ export function HomePage() {
     const update=()=>{
       const r=stage.getBoundingClientRect()
       const vh=stage.querySelector<HTMLElement>('[data-cinematic-sticky]')?.offsetHeight || window.innerHeight
-      const campaign=r.top < vh*.55
+      const campaign=r.top < vh
       const p=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height-vh)))
-      // Keep a short overview reading beat before the first artwork expansion.
-      const travel=Math.max(0,(p-.035)/.965)
-      target=campaign ? .14+.86*travel : 0
+      // Add readable resting poses at each beat, with long continuous transitions.
+      // Both directions sample exactly the same time map.
+      const raw=.14+.86*Math.max(0,(p-.035)/.965)
+      let mapped=1
+      for(let i=1;i<BEAT_ANCHORS.length-1;i++){
+        const a=BEAT_ANCHORS[i], b=BEAT_ANCHORS[i+1]
+        if(raw<=b){
+          const t=Math.max(0,Math.min(1,((raw-a)/(b-a)-.12)/.76))
+          mapped=a+(b-a)*t
+          break
+        }
+      }
+      target=campaign ? mapped : 0
       if(campaign!==wasCampaign){motionDirectorState.cinematicProgress=target;wasCampaign=campaign}
     }
     update()
     motionDirectorState.cinematicProgress=target
     const tick=(_time:number,delta:number)=>{
       const p=motionDirectorState.cinematicProgress
-      const next=p+(target-p)*(1-Math.exp(-Math.min(delta,80)/105))
+      const next=p+(target-p)*(1-Math.exp(-Math.min(delta,80)/175))
       motionDirectorState.cinematicProgress=Math.abs(next-target)<.00005?target:next
     }
     window.addEventListener('scroll',update,{passive:true})

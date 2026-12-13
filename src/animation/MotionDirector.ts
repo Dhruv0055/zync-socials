@@ -223,6 +223,8 @@ export interface CampaignLane { centerX:number; centerY:number; width:number; he
 let laneProgress=-1
 const laneWeights=new Float64Array(CINEMATIC_ARTWORKS.length)
 let laneTotal=0
+// Canva chapter order: keep each lead and supporting image together.
+const CAMPAIGN_LANE_ORDER=[6,7,0,8,1,9,3,2,10,4,11,5,12] as const
 export function sampleCampaignLane(index:number,p:number,width:number,height:number):CampaignLane {
   if(p!==laneProgress){
     laneProgress=p;laneTotal=0
@@ -230,20 +232,20 @@ export function sampleCampaignLane(index:number,p:number,width:number,height:num
       const c=CARD_CHANNELS[j]
       const a=Math.max(0,Math.min(1,sampleScalar(c.opacity,p,true)))
       const scale=Math.max(.01,sampleScalar(c.scale,p,true))
-      laneWeights[j]=Math.pow(a,1.6)*scale
+      laneWeights[j]=Math.pow(a,2.4)*scale
       laneTotal+=laneWeights[j]
     }
   }
   const frame=campaignFrame(p,width,height)
   const available=1-2*frame.edge
   let before=0
-  for(let j=0;j<index;j++)before+=laneWeights[j]
+  for(const j of CAMPAIGN_LANE_ORDER){if(j===index)break;before+=laneWeights[j]}
   const total=Math.max(.00001,laneTotal)
   const share=laneWeights[index]/total*available
   const centerX=frame.edge+before/total*available+share/2
   const raw=sampleScalar(CARD_CHANNELS[index].opacity,p,true)
   // No translucent overlays: fade only the small arriving/departing artwork.
-  const opacity=THREE.MathUtils.smoothstep(raw,0,.24)*(1-THREE.MathUtils.smoothstep(p,.965,1))
+  const opacity=THREE.MathUtils.smoothstep(raw,.06,.58)*(1-THREE.MathUtils.smoothstep(p,.965,1))
   return {centerX,centerY:(frame.top+frame.bottom)/2,width:Math.max(0,share-Math.min(.016,share*.12))*width,
     height:(frame.bottom-frame.top)*height*.96,opacity}
 }

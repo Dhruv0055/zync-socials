@@ -201,3 +201,12 @@ body {
   .skills-line { font-size:clamp(1.65rem,8.5svh,3.3rem); }
   .skills-footer p { font-size:.7rem; }
 }
+
+/* Keep the opening composition in its own chapter. It scrolls out as a unit. */
+#hero { isolation:isolate; }
+#hero .hero-footer-copy { flex-shrink:0; }
+#hero .hero-title-copy { flex-shrink:0; }
+#campaigns .cinematic-campaign { padding-top:max(5.6rem, 10.5svh); }
+@media(max-height:540px) {
+  #campaigns .cinematic-campaign { padding-top:3.8rem; }
+}
