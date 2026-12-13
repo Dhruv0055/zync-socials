@@ -36,7 +36,6 @@ export function ArtworkCard({
   const backingMatRef = useRef<THREE.MeshStandardMaterial>(null)
   const frontMatRef = useRef<THREE.MeshStandardMaterial>(null)
   const hoverAmount = useRef(0)
-  const smoothedCinematic = useRef(0)
 
   const texture = useTexture(item.imageUrl)
 
@@ -44,7 +43,7 @@ export function ArtworkCard({
   const aspectRatio = useMemo(() => {
     const img = texture.image as HTMLImageElement | undefined
     if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
-      return Math.max(0.75, Math.min(1.55, img.naturalHeight / img.naturalWidth))
+      return img.naturalHeight / img.naturalWidth
     }
     return 1.28
   }, [texture])
@@ -55,25 +54,15 @@ export function ArtworkCard({
     texture.needsUpdate = true
   }, [texture])
 
-  const distFromCenter = Math.abs(index - 3)
+  const distFromCenter = index < 7 ? Math.abs(index - 3) : 0
 
   useFrame((_, delta) => {
     const group = groupRef.current
     if (!group) return
 
-    const dt = Math.min(0.05, delta)
-    // Track frame time for performance profiling
-    motionDirectorState.lastFrameTimeMs = dt * 1000
-
-    smoothedCinematic.current = THREE.MathUtils.damp(
-      smoothedCinematic.current,
-      motionDirectorState.cinematicProgress,
-      14,
-      dt,
-    )
-    const tScroll = reducedMotion
-      ? motionDirectorState.cinematicProgress
-      : smoothedCinematic.current
+    const dt = Math.min(0.1, delta)
+    motionDirectorState.lastFrameTimeMs = delta * 1000
+    const tScroll = motionDirectorState.cinematicProgress
 
     const rawIntro = reducedMotion
       ? 1
@@ -112,28 +101,22 @@ export function ArtworkCard({
     _hoverQuat.setFromEuler(_hoverEuler)
     group.quaternion.copy(_targetQuat).multiply(_hoverQuat)
 
-    const cardWidth = scale * mobileScale * (1 + hoverAmount.current * 0.035)
+    const cardWidth = Math.min(scale, 3.35 / aspectRatio) * mobileScale * (1 + hoverAmount.current * 0.025)
     const cardHeight = cardWidth * aspectRatio
     group.scale.set(cardWidth, cardHeight, 1)
 
     const visibleOpacity = opacity * gatherT
     const isVisible = visibleOpacity > 0.01
     group.visible = isVisible
-    const needsBlend = visibleOpacity < 0.99
+    // Keep a stable shader variant across opacity changes.
 
     if (backingMatRef.current) {
       backingMatRef.current.opacity = visibleOpacity
-      if (backingMatRef.current.transparent !== needsBlend) {
-        backingMatRef.current.transparent = needsBlend
-        backingMatRef.current.needsUpdate = true
-      }
+
     }
     if (frontMatRef.current) {
       frontMatRef.current.opacity = visibleOpacity
-      if (frontMatRef.current.transparent !== needsBlend) {
-        frontMatRef.current.transparent = needsBlend
-        frontMatRef.current.needsUpdate = true
-      }
+
     }
   })
 
@@ -142,12 +125,13 @@ export function ArtworkCard({
       ref={groupRef}
       onClick={(e) => {
         e.stopPropagation()
-        if (motionDirectorState.cinematicProgress < 0.92) {
+        if (groupRef.current?.visible && (frontMatRef.current?.opacity ?? 0) > 0.7 && motionDirectorState.cinematicProgress < 0.96) {
           onSelect(item)
         }
       }}
       onPointerOver={(e) => {
         e.stopPropagation()
+        if (!groupRef.current?.visible || (frontMatRef.current?.opacity ?? 0) < 0.7) return
         motionDirectorState.hoveredIndex = index
         onHoverChange(index)
         document.body.style.cursor = 'pointer'
@@ -163,6 +147,8 @@ export function ArtworkCard({
       <mesh geometry={backingGeometry}>
         <meshStandardMaterial
           ref={backingMatRef}
+          transparent
+          depthWrite={false}
           color="#F7F8FC"
           roughness={0.55}
           metalness={0.04}
@@ -172,6 +158,8 @@ export function ArtworkCard({
       <mesh geometry={planeGeometry} position={[0, 0, 0.02]}>
         <meshStandardMaterial
           ref={frontMatRef}
+          transparent
+          depthWrite={false}
           map={texture}
           roughness={0.48}
           metalness={0.02}
