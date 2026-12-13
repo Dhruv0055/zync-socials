@@ -17,10 +17,10 @@ export function PackagesSection({ onSelectPackage }: PackagesSectionProps) {
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <span className="text-xs font-bold tracking-[0.16em] text-[#2347D9] uppercase">
-              08 / SOCIAL MEDIA PACKAGES
+              Social media packages
             </span>
             <h2 id="packages-heading" className="section-display mt-2 text-[#171717]">
-              Pick your pace.
+              Our Services
             </h2>
           </div>
           <p className="max-w-md text-sm text-[#62636C] md:text-base">
@@ -29,27 +29,22 @@ export function PackagesSection({ onSelectPackage }: PackagesSectionProps) {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-3">
+        <div className="mt-12 space-y-16">
           {PACKAGES.map((pkg, idx) => (
             <motion.article
               key={pkg.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
+              viewport={{ once: false, amount: 0.15 }}
               transition={{ duration: 0.45, delay: idx * 0.08 }}
-              className="flex flex-col justify-between py-6 lg:px-4"
+              className="grid min-h-[55svh] items-start gap-8 py-8 lg:grid-cols-12"
             >
-              <div>
+              <div className="lg:col-span-9">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-2xl font-bold tracking-tight text-[#171717]">{pkg.name}</h3>
-                  {pkg.featured && (
-                    <span className="text-[11px] font-bold text-[#2347D9] uppercase">
-                      Most Popular
-                    </span>
-                  )}
+                  <h3 className="text-[clamp(2.8rem,6vw,5rem)] font-bold tracking-tight text-[#171717]">{pkg.name}</h3>
                 </div>
 
-                <div className="mt-4 flex items-baseline gap-2 border-b border-[#E1E3EB] pb-5">
+                <div className="mt-4 flex items-baseline gap-2 pb-5">
                   <span className="text-4xl font-bold tracking-tight text-[#2347D9]">
                     {pkg.postsCount}
                   </span>
@@ -58,7 +53,7 @@ export function PackagesSection({ onSelectPackage }: PackagesSectionProps) {
 
                 <p className="mt-4 text-sm leading-relaxed text-[#62636C]">{pkg.description}</p>
 
-                <ul className="mt-6 space-y-2.5">
+                <ul className="mt-6 grid gap-3 md:grid-cols-2">
                   {pkg.inclusions.map((item) => (
                     <li key={item} className="flex items-start gap-2.5 text-sm text-[#171717]">
                       <Check
@@ -74,7 +69,7 @@ export function PackagesSection({ onSelectPackage }: PackagesSectionProps) {
               <button
                 type="button"
                 onClick={() => onSelectPackage(pkg)}
-                className={`mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-colors ${
+                className={`mt-8 inline-flex items-center justify-start gap-2 rounded-full py-3.5 text-sm font-semibold transition-colors lg:col-span-3 ${
                   pkg.featured
                     ? 'bg-[#2347D9] text-white hover:bg-[#1B38B3]'
                     : 'bg-[#171717] text-white hover:bg-[#2347D9]'

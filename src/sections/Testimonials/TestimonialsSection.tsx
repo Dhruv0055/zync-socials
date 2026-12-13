@@ -11,14 +11,14 @@ export function TestimonialsSection() {
       <div className="mx-auto max-w-[1440px] px-5 md:px-12">
         <div>
           <span className="text-xs font-bold tracking-[0.16em] text-[#2347D9] uppercase">
-            10 / TESTIMONIALS
+            Testimonials
           </span>
           <h2 id="testimonials-heading" className="section-display mt-2 text-[#171717]">
             Good work speaks.
           </h2>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="mt-12 space-y-16">
           {TESTIMONIALS.map((item, idx) => (
             <motion.blockquote
               key={item.id}
@@ -26,9 +26,7 @@ export function TestimonialsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, delay: idx * 0.1 }}
-              className={`flex flex-col justify-between py-6 md:py-10 ${
-                item.highlightStat ? 'lg:col-span-7' : 'lg:col-span-5'
-              }`}
+              className="flex min-h-[55svh] max-w-5xl flex-col justify-center py-10 md:py-16"
             >
               <div>
                 {item.highlightStat && (
@@ -45,12 +43,12 @@ export function TestimonialsSection() {
                   </div>
                 )}
 
-                <p className="text-base leading-relaxed text-[#171717] md:text-lg">
+                <p className="text-lg leading-relaxed text-[#171717] md:text-2xl">
                   “{item.quote}”
                 </p>
               </div>
 
-              <footer className="mt-8 border-t border-[#E1E3EB] pt-5">
+              <footer className="mt-8 pt-5">
                 <p className="text-base font-bold text-[#171717]">{item.author}</p>
                 <p className="text-sm font-medium text-[#2347D9]">{item.role}</p>
               </footer>
