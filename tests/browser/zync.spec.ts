@@ -120,9 +120,9 @@ test.describe('Zync Socials — Continuous Cinematic Motion System', () => {
       await page.waitForTimeout(900)
       await expect(page.locator('#hero')).toHaveAttribute('data-motion-mode', 'dom')
       const travel=await page.locator('#hero').evaluate(el=>el.clientHeight-window.innerHeight)
-      expect(travel).toBeGreaterThan(window.innerHeight*2)
+      expect(travel).toBeGreaterThan(844*2)
       await page.evaluate(y=>window.scrollTo({top:y,behavior:'instant'}),Math.round(travel*.53))
-      await expect(page.getByRole('heading',{name:'Hazelwolf',exact:true}).first()).toBeVisible()
+      await expect(page.locator('#hero').getByRole('heading',{name:'Hazelwolf',exact:true})).toBeVisible()
       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}))
       await expect(page.locator('h1')).toBeVisible()
 
