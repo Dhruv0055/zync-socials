@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import {
   CREATOR_COLLABORATIONS,
   type BrandCollaboration,
@@ -6,6 +6,11 @@ import {
 import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
+const officialLogos: Record<string,string> = {"Fanta":"/assets/official-logos/fanta.jpg","Lenskart":"/assets/official-logos/lenskart.svg","Maybelline":"/assets/official-logos/maybelline.svg","Birds of Paradyes":"/assets/official-logos/birds-of-paradyes.png","GIVA":"/assets/official-logos/giva.png","Himalaya":"/assets/official-logos/himalaya.png","Dot & Key":"/assets/official-logos/dot-and-key.svg","Sanfe":"/assets/official-logos/sanfe.png","Spykar":"/assets/official-logos/spykar.png","Loveearth":"/assets/official-logos/loveearth.png","Azah":"/assets/official-logos/azah.png","SUGAR":"/assets/official-logos/sugar.png","WOW Skin Care":"/assets/official-logos/wow-skin-care.webp","Be Bodywise":"/assets/official-logos/be-bodywise.png"}
+function BrandMark({name}:{name:string}) {
+ const [failed,setFailed]=useState(false)
+ return officialLogos[name]&&!failed?<img src={officialLogos[name]} alt={name} className="creator-brand-logo" decoding="async" onError={()=>setFailed(true)}/>:<span>{name}</span>
+}
 function distributeIntoColumns(items: BrandCollaboration[], numCols: number) {
   const cols: BrandCollaboration[][] = Array.from({ length: numCols }, () => [])
   items.forEach((item, idx) => {
@@ -64,7 +69,7 @@ export function CollaborationsSection() {
                 key={brand.name}
                 className="flex min-h-[76px] flex-col items-center justify-center px-2 py-3 text-center"
               >
-                {brand.portfolioUrl?<a href={brand.portfolioUrl} target="_blank" rel="noreferrer" className="text-lg font-bold text-[#171717] underline underline-offset-4 hover:text-[#2347D9]">{brand.name}</a>:<span className="text-lg font-bold text-[#171717]">{brand.name}</span>}
+                {brand.portfolioUrl?<a href={brand.portfolioUrl} target="_blank" rel="noreferrer" className="text-lg font-bold text-[#171717] underline underline-offset-4 hover:text-[#2347D9]"><BrandMark name={brand.name}/></a>:<span className="text-lg font-bold text-[#171717]"><BrandMark name={brand.name}/></span>}
                 <span className="mt-0.5 text-[10px] font-medium text-[#62636C]">
                   {brand.category}
                 </span>
@@ -106,7 +111,7 @@ export function CollaborationsSection() {
                               key={`${dup}-${brand.name}`}
                               className="flex min-h-[82px] flex-col items-center justify-center px-2 py-4 text-center transition-colors hover:text-[#2347D9]"
                             >
-                              {brand.portfolioUrl?<a href={brand.portfolioUrl} target="_blank" rel="noreferrer" className="text-lg font-bold tracking-tight text-[#171717] underline underline-offset-4 hover:text-[#2347D9]" tabIndex={dup===0?0:-1}>{brand.name}</a>:<span className="text-lg font-bold tracking-tight text-[#171717]">{brand.name}</span>}
+                              {brand.portfolioUrl?<a href={brand.portfolioUrl} target="_blank" rel="noreferrer" className="text-lg font-bold tracking-tight text-[#171717] underline underline-offset-4 hover:text-[#2347D9]" tabIndex={dup===0?0:-1}><BrandMark name={brand.name}/></a>:<span className="text-lg font-bold tracking-tight text-[#171717]"><BrandMark name={brand.name}/></span>}
                               <span className="mt-1 text-[10px] font-medium text-[#62636C]">
                                 {brand.category}
                               </span>

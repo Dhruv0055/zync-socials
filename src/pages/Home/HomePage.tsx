@@ -140,7 +140,7 @@ export function HomePage() {
                     <div key={copy} aria-hidden={copy===1} className="client-marquee-group">
                       {row.map(logo=>
                         <img key={logo.slug} src={logo.src} alt={copy===1?"":logo.name}
-                          className="client-logo" decoding="async" draggable={false} />
+                          className="client-logo" decoding="async" draggable={false} onError={e=>{const img=e.currentTarget; if(!img.dataset.failed){img.dataset.failed="1";img.src="/assets/client-logos/"+logo.slug+(logo.slug==="aigiri"?".png":".webp")}}} />
                       )}
                     </div>
                   )}

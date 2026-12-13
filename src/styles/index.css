@@ -242,3 +242,5 @@ body {
 .client-logo { display:block; flex:0 0 auto; width:clamp(7rem,11vw,10.5rem); height:clamp(4.5rem,7vw,6rem); object-fit:contain; object-position:center; border:0; border-radius:0; box-shadow:none; background:transparent; }
 @media(max-width:767px){.client-logo{width:7.5rem;height:4.5rem}.client-marquee-window{padding:1rem 0}}
 @media(prefers-reduced-motion:reduce){.client-marquee-group{justify-content:center;gap:2rem;padding-right:1.5rem}}
+
+.creator-brand-logo{display:block;width:clamp(88px,10vw,145px);height:56px;object-fit:contain;margin:auto;border:0;background:transparent;box-shadow:none}
