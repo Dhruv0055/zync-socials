@@ -129,10 +129,10 @@ export function HomePage() {
         <ServicesSection />
         <CollaborationsSection />
         <TestimonialsSection />
-        <section id="client-work" className="mx-auto max-w-[1440px] px-5 pt-24 pb-12 md:px-12">
+        <section id="client-work" className="client-marquee-section py-24"><div className="mx-auto max-w-[1440px] px-5 md:px-12">
           <p className="text-sm font-semibold uppercase tracking-[.16em] text-[#2347D9]">Client &amp; Collaborations</p>
           <h2 className="section-display mt-3">These are the brands Hasti has worked for.</h2>
-          <p className="mt-10 max-w-5xl text-xl leading-relaxed text-[#62636C] md:text-3xl">{DIRECT_CLIENT_NAMES.join(" · ")}</p>
+          </div><div className="client-marquee" aria-label="Brands Hasti has worked for">{[DIRECT_CLIENT_NAMES.slice(0,6),DIRECT_CLIENT_NAMES.slice(6)].map((row,i)=><div key={i} className="client-marquee-window"><div className={`client-marquee-track ${i===1?"reverse":""}`}>{[0,1].map(copy=><div key={copy} aria-hidden={copy===1} className="client-marquee-group">{row.map(name=><span key={name}>{name}</span>)}</div>)}</div></div>)}</div>
         </section>
         <CinematicPortfolioStage mode="campaigns" webglSupported={webglSupported}
           reducedMotion={reducedMotion} isMobile={isMobile} activeDot={activeDot} />
