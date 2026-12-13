@@ -144,3 +144,19 @@ body {
   .cinematic-compact .cinematic-project-footer { gap: .4rem; }
   .cinematic-compact .cinematic-project-overlay h3 { font-size: clamp(1.65rem,7vw,2.5rem); }
 }
+
+/* Campaign typography uses a reserved screen band, separate from artwork. */
+.cinematic-campaign { padding-top: max(5.35rem, 10svh); padding-bottom: max(2.9rem, 4.8svh); }
+.cinematic-campaign .cinematic-campaign-title { font-size: clamp(2rem, 4.2vw, min(6.7svh, 4.3rem)); text-shadow: none; }
+.cinematic-campaign .cinematic-project-footer { min-height: 0; }
+.cinematic-campaign .cinematic-project-footer::before { background: none; }
+.cinematic-campaign .cinematic-project-copy { max-width: min(42rem,72%); }
+@media (max-width:767px), (max-aspect-ratio:5/4) {
+  .cinematic-campaign .cinematic-project-copy { max-width: 100%; }
+  .cinematic-compact .cinematic-campaign .cinematic-campaign-title { font-size: clamp(1.55rem, 6vw, 2.6rem); }
+}
+@media (max-height:540px) {
+  .cinematic-compact .cinematic-campaign { padding-top: 3.8rem; padding-bottom: 2.15rem; }
+  .cinematic-compact .cinematic-campaign .cinematic-campaign-title { font-size: clamp(1.25rem,4vw,2.2rem); }
+  .cinematic-compact .cinematic-campaign .cinematic-description { font-size: .7rem; }
+}

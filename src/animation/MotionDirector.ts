@@ -109,6 +109,16 @@ export function artworkHeightLimit(progress: number): number {
   return 3.05 + t * 0.60
 }
 
+// The reserved image zone is shared by both renderers. No clipping mask is used:
+ // scale and reframe artwork to fit the space between the title and the details.
+export function campaignFrame(progress: number, width: number, height: number) {
+  const portrait = width / height < 1.05
+  const short = height <= 540
+  const mix = THREE.MathUtils.smoothstep(progress, 0.13, 0.175)
+  return { mix, top: short ? 0.26 : portrait ? 0.27 : 0.225,
+    bottom: short ? 0.66 : portrait ? 0.71 : 0.80, edge: portrait ? 0.035 : 0.045 }
+}
+
 // The nearest campaign remains readable until the next one has arrived.
 // Crossfade across a broad overlap; never blank out both descriptions.
 export function beatLabelOpacity(index: number, progress: number): number {

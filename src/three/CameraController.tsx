@@ -32,7 +32,8 @@ export function CameraController({
     }
 
     camera.lookAt(kf.x * 0.35, kf.lookY, 0)
-  })
+    camera.updateMatrixWorld()
+  }, -1)
 
   return null
 }

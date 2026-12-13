@@ -1,20 +1,47 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'motion/react'
+import { useLayoutEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { ArrowUpRight } from 'lucide-react'
 import { CANVA_CASE_STUDIES } from '../../data/canvaPortfolio'
 
+gsap.registerPlugin(ScrollTrigger)
+
 export function SelectedPortfolioSection() {
+  const sectionRef=useRef<HTMLElement>(null)
+  const reducedMotion=useReducedMotion()
+  useLayoutEffect(()=>{
+    const section=sectionRef.current
+    if(!section || reducedMotion)return
+    const ctx=gsap.context(()=>{
+      // Continue the scroll choreography directly after the cinematic exit.
+      gsap.fromTo('[data-index-intro]',{y:85,opacity:0.15,scale:0.96},{
+        y:0,opacity:1,scale:1,ease:'none',
+        scrollTrigger:{trigger:section,start:'top 98%',end:'top 18%',scrub:0.38}
+      })
+      section.querySelectorAll<HTMLElement>('[data-index-card]').forEach((card,i)=>{
+        gsap.fromTo(card,{y:70+(i%2)*36,opacity:0.18,scale:0.94},{
+          y:0,opacity:1,scale:1,ease:'none',
+          scrollTrigger:{trigger:card,start:'top 99%',end:'top 42%',scrub:0.34}
+        })
+      })
+    },section)
+    return()=>ctx.revert()
+  },[reducedMotion])
   return (
     <section
       id="selected-portfolio"
+      ref={sectionRef}
+      data-motion-entry="scroll-linked"
       aria-labelledby="selected-portfolio-heading"
-      className="border-t border-[#E1E3EB]/80 bg-[#FAF9F8]/55 py-20 md:py-28"
+      className="relative bg-[#FAF9F8]/55 py-16 md:py-24"
     >
       <div className="mx-auto max-w-[1440px] px-5 md:px-12">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div data-index-intro className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <span className="text-xs font-bold tracking-[0.16em] text-[#2347D9] uppercase">
-              03 / PROJECT INDEX
+              SELECTED WORK
             </span>
             <h2 id="selected-portfolio-heading" className="section-display mt-2 text-[#171717]">
               Explore every project.
@@ -32,12 +59,9 @@ export function SelectedPortfolioSection() {
             const secondaryImg = study.galleryImages[1]?.url ?? study.gridImage
 
             return (
-              <motion.article
+              <article
                 key={study.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.12 }}
-                transition={{ duration: 0.45, delay: (idx % 3) * 0.06 }}
+                data-index-card
                 className={`group relative overflow-hidden rounded-3xl border border-[#E1E3EB] bg-white transition-shadow hover:shadow-xl ${
                   isWide ? 'md:col-span-7' : 'md:col-span-5'
                 }`}
@@ -65,9 +89,7 @@ export function SelectedPortfolioSection() {
                       loading="lazy"
                       className="absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-500 group-hover:opacity-95"
                     />
-                    <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-[#171717] shadow-xs">
-                      {study.number}
-                    </span>
+ 
                   </div>
 
                   <div className="flex flex-1 flex-col justify-between p-6 md:p-7">
@@ -98,7 +120,7 @@ export function SelectedPortfolioSection() {
                     </div>
                   </div>
                 </Link>
-              </motion.article>
+              </article>
             )
           })}
         </div>

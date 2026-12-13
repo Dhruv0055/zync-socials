@@ -4,7 +4,7 @@ import { useTexture } from '@react-three/drei'
 import * as THREE from 'three'
 import type { HeroArtworkItem } from '../data/canvaPortfolio'
 import { clamp01, easeOutCubic, lerp } from '../animations/motionConfig'
-import { artworkHeightLimit, motionDirectorState, sampleCardTransform } from '../animation/MotionDirector'
+import { artworkHeightLimit, campaignFrame, motionDirectorState, sampleCardTransform } from '../animation/MotionDirector'
 
 interface ArtworkCardProps {
   item: HeroArtworkItem
@@ -21,6 +21,9 @@ const _targetPos = new THREE.Vector3()
 const _targetQuat = new THREE.Quaternion()
 const _hoverEuler = new THREE.Euler()
 const _hoverQuat = new THREE.Quaternion()
+const _frameCenter = new THREE.Vector3()
+const _frameCorner = new THREE.Vector3()
+const _frameTarget = new THREE.Vector3()
 
 export function ArtworkCard({
   item,
@@ -56,7 +59,7 @@ export function ArtworkCard({
 
   const distFromCenter = index < 7 ? Math.abs(index - 3) : 0
 
-  useFrame((_, delta) => {
+  useFrame(({ camera, size }, delta) => {
     const group = groupRef.current
     if (!group) return
 
@@ -104,6 +107,31 @@ export function ArtworkCard({
     const cardWidth = Math.min(scale, artworkHeightLimit(tScroll) / aspectRatio) * mobileScale * (1 + hoverAmount.current * 0.025)
     const cardHeight = cardWidth * aspectRatio
     group.scale.set(cardWidth, cardHeight, 1)
+
+    // Project all four corners, then fit the entire card inside the artwork-only
+    // band. This handles perspective, pointer tilt and intermediate scroll frames.
+    const frame = campaignFrame(tScroll, size.width, size.height)
+    if (frame.mix > 0 && opacity > 0.001) {
+      _frameCenter.copy(group.position).project(camera)
+      let hx = 0, hy = 0
+      for (let sx = -1; sx <= 1; sx += 2) {
+        for (let sy = -1; sy <= 1; sy += 2) {
+          _frameCorner.set(sx * cardWidth * 0.515, sy * cardHeight * 0.515, 0.04)
+            .applyQuaternion(group.quaternion).add(group.position).project(camera)
+          hx = Math.max(hx, Math.abs(_frameCorner.x - _frameCenter.x))
+          hy = Math.max(hy, Math.abs(_frameCorner.y - _frameCenter.y))
+        }
+      }
+      const left = -1 + frame.edge * 2, right = 1 - frame.edge * 2
+      const top = 1 - frame.top * 2, bottom = 1 - frame.bottom * 2
+      const fit = Math.min(1, (right-left)/(2*Math.max(hx,0.001)), (top-bottom)/(2*Math.max(hy,0.001)))
+      const factor = lerp(1,fit,frame.mix)
+      group.scale.set(cardWidth*factor,cardHeight*factor,1)
+      const boundedX = THREE.MathUtils.clamp(_frameCenter.x,left+hx*fit,right-hx*fit)
+      const boundedY = THREE.MathUtils.clamp(_frameCenter.y,bottom+hy*fit,top-hy*fit)
+      _frameTarget.set(lerp(_frameCenter.x,boundedX,frame.mix),lerp(_frameCenter.y,boundedY,frame.mix),_frameCenter.z).unproject(camera)
+      group.position.copy(_frameTarget)
+    }
 
     const visibleOpacity = opacity * gatherT
     const isVisible = visibleOpacity > 0.01

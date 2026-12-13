@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import * as THREE from 'three'
 import { HERO_CANVA_CARDS, type HeroArtworkItem } from '../../data/canvaPortfolio'
-import { artworkHeightLimit, CINEMATIC_ARTWORKS, motionDirectorState, sampleCameraKeyframe, sampleCardTransform } from '../../animation/MotionDirector'
+import { artworkHeightLimit, campaignFrame, CINEMATIC_ARTWORKS, motionDirectorState, sampleCameraKeyframe, sampleCardTransform } from '../../animation/MotionDirector'
 
 interface HeroPortfolioFallbackProps {
   animated: boolean
@@ -48,14 +48,22 @@ export function HeroPortfolioFallback({animated,onSelectCard}: HeroPortfolioFall
         const sizeFactor=portrait?1+campaignMix*0.85:compact?1+campaignMix*0.15:1
         const maxWidth=width*(portrait?0.32+campaignMix*0.24:0.60)
         const maxHeight=height*(portrait?0.24+campaignMix*0.21:compact?0.49:0.68)
-        const w=Math.min(Math.min(scale,artworkHeightLimit(p)/aspect)*focal/Math.max(1,k.z-pos.z)*sizeFactor,maxWidth,maxHeight/aspect)
+        let w=Math.min(Math.min(scale,artworkHeightLimit(p)/aspect)*focal/Math.max(1,k.z-pos.z)*sizeFactor,maxWidth,maxHeight/aspect)
         // Keep the entire poster visible at readable resting poses.
         const px=(screen.x*.5+.5)*width,py=(.5-screen.y*.5)*height
         const rawX=width/2+(px-width/2)*(portrait?1-campaignMix*.26:1)
-        const y=py+(1-introT)*Math.min(70,height*.09)
-        // Respect the visible viewport while each active image expands.
-        const half=w/2+8+Math.abs(Math.sin(rotation.z))*w*aspect/2
-        const x=THREE.MathUtils.lerp(rawX,Math.max(half,Math.min(width-half,rawX)),campaignMix)
+        const rawY=py+(1-introT)*Math.min(70,height*.09)
+        const frame=campaignFrame(p,width,height)
+        const sin=Math.abs(Math.sin(rotation.z)),cos=Math.abs(Math.cos(rotation.z))
+        const halfX=(cos+sin*aspect)*w/2,halfY=(sin+cos*aspect)*w/2
+        const pad=5
+        const l=width*frame.edge+pad,r=width*(1-frame.edge)-pad
+        const t=height*frame.top+pad,b=height*frame.bottom-pad
+        const fit=Math.min(1,(r-l)/(2*Math.max(halfX,1)),(b-t)/(2*Math.max(halfY,1)))
+        const factor=THREE.MathUtils.lerp(1,fit,frame.mix)
+        w*=factor
+        const x=THREE.MathUtils.lerp(rawX,THREE.MathUtils.clamp(rawX,l+halfX*fit,r-halfX*fit),frame.mix)
+        const y=THREE.MathUtils.lerp(rawY,THREE.MathUtils.clamp(rawY,t+halfY*fit,b-halfY*fit),frame.mix)
         el.style.width=`${w}px`
         el.style.height=`${w*aspect}px`
         el.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%) rotate(${-rotation.z}rad)`

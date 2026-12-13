@@ -51,14 +51,19 @@ export function CinematicPortfolioStage({webglSupported,reducedMotion,isMobile,a
         for (let i=1;i<BEAT_ANCHORS.length;i++) {
           if (Math.abs(p-BEAT_ANCHORS[i])<Math.abs(p-BEAT_ANCHORS[active])) active=i
         }
-        apply(heroRef.current,h,-p*85,active===0)
-        apply(overviewRef.current,overview, (0.14-p)*160, active===1)
+        apply(heroRef.current,active===0?h:0,-p*85,active===0)
+        apply(overviewRef.current,active===1?overview:0, (0.14-p)*90, active===1)
         CANVA_CASE_STUDIES.forEach((_,i)=>{
           const center=BEAT_ANCHORS[i+2]
-          const alpha=beatLabelOpacity(i+2,p)
-          apply(projectRefs.current[i],alpha,Math.max(-24,Math.min(24,(center-p)*180)),active===i+2)
+          // One readable title and details block at a time, without ghosted
+          // overlapping text. The artwork continues to interpolate underneath.
+          const alpha=active===i+2 ? (i===CANVA_CASE_STUDIES.length-1?1-smooth((p-0.945)/0.035):1) : 0
+          apply(projectRefs.current[i],alpha,Math.max(-6,Math.min(6,(center-p)*80)),active===i+2)
         })
-        if (progressRef.current) progressRef.current.style.transform = `scaleX(${p})`
+        if (progressRef.current) {
+          progressRef.current.style.transform = `scaleX(${p})`
+          progressRef.current.style.opacity = String(1-smooth((p-.95)/.05))
+        }
         if (glowRef.current) glowRef.current.style.opacity = String(1-smooth(p/0.22))
       }
       render()
@@ -80,7 +85,7 @@ export function CinematicPortfolioStage({webglSupported,reducedMotion,isMobile,a
   }
   return (
     <section id="hero" ref={stageRef} aria-label="Hero and continuous campaign portfolio"
-      data-motion-mode={cinematic ? (webglSupported ? 'webgl' : 'dom') : 'reduced'} data-motion-version="expanded-v3"
+      data-motion-mode={cinematic ? (webglSupported ? 'webgl' : 'dom') : 'reduced'} data-motion-version="framed-v4"
       className={cinematic?(isMobile?'relative w-full h-[640svh] cinematic-compact':'relative w-full h-[820svh]'):'relative w-full min-h-[100svh]'}>
       <div className={cinematic?'sticky top-0 h-[100svh] w-full':'relative min-h-[100svh] w-full'}>
         <div ref={glowRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1]"
@@ -113,16 +118,15 @@ export function CinematicPortfolioStage({webglSupported,reducedMotion,isMobile,a
         {cinematic && <>
           <div ref={overviewRef} inert style={{opacity:0}} className="cinematic-project-overlay pointer-events-none absolute inset-0 z-20 mx-auto flex w-full max-w-[1440px] flex-col justify-between px-5 pb-12 pt-24 md:px-12">
             <header>
-              <span className="text-xs font-bold uppercase tracking-[.16em] text-[#2347D9]">02 / Selected portfolio</span>
+              <span className="text-xs font-bold uppercase tracking-[.16em] text-[#2347D9]">Selected portfolio</span>
               <h2 className="section-display mt-2">Six different worlds.</h2>
               <p className="mt-2 max-w-md text-sm text-[#62636C]">Scroll through our campaign environments, or choose a project.</p>
             </header>
-            <div className="flex flex-wrap gap-2">{CANVA_CASE_STUDIES.map(study=><Link key={study.id} to={'/portfolio/'+study.slug} className="pointer-events-auto rounded-full border border-[#E1E3EB] bg-white px-3.5 py-2 text-xs font-semibold hover:text-[#2347D9]">{study.number} · {study.name}</Link>)}</div>
+            <div className="flex flex-wrap gap-2">{CANVA_CASE_STUDIES.map(study=><Link key={study.id} to={'/portfolio/'+study.slug} className="pointer-events-auto rounded-full border border-[#E1E3EB] bg-white px-3.5 py-2 text-xs font-semibold hover:text-[#2347D9]">{study.name}</Link>)}</div>
           </div>
-          {CANVA_CASE_STUDIES.map((study,i)=><div key={study.id} ref={el=>{projectRefs.current[i]=el}} inert style={{opacity:0}} className="cinematic-project-overlay pointer-events-none absolute inset-0 z-20 mx-auto flex w-full max-w-[1440px] flex-col justify-between px-5 pb-12 pt-24 md:px-12">
+          {CANVA_CASE_STUDIES.map((study,i)=><div key={study.id} ref={el=>{projectRefs.current[i]=el}} inert style={{opacity:0}} className="cinematic-project-overlay cinematic-campaign pointer-events-none absolute inset-0 z-20 mx-auto flex w-full max-w-[1440px] flex-col justify-between px-5 pb-12 pt-24 md:px-12">
             <header className={i%2?'text-right':''}>
-              <span style={{color:study.palette.accent}} className="text-xs font-bold uppercase tracking-[.16em]">Project {study.number} / {study.category}</span>
-              <h3 className="mt-2 text-[clamp(2.2rem,4.5vw,4.3rem)] font-bold leading-none tracking-[-.04em]">{study.name}</h3>
+              <h3 className="cinematic-campaign-title font-bold leading-none tracking-[-.04em]">{study.name}</h3>
             </header>
             <div className="cinematic-project-footer flex flex-col items-start justify-between gap-2 border-t border-[#E1E3EB]/80 pt-3 sm:flex-row sm:items-end sm:gap-5">
               <div className="cinematic-project-copy max-w-2xl">
@@ -132,7 +136,7 @@ export function CinematicPortfolioStage({webglSupported,reducedMotion,isMobile,a
               <Link to={'/portfolio/'+study.slug} className="pointer-events-auto inline-flex shrink-0 items-center gap-2 rounded-full bg-[#2347D9] px-4 py-2 text-xs font-semibold text-white sm:px-5 sm:py-3 sm:text-sm">View project <ArrowUpRight className="h-4 w-4"/></Link>
             </div>
           </div>)}
-          <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-30 h-0.5 bg-[#E1E3EB]" aria-hidden="true"><div ref={progressRef} className="h-full origin-left bg-[#2347D9]" style={{transform:'scaleX(0)'}}/></div>
+          <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-30 h-0.5" aria-hidden="true"><div ref={progressRef} className="h-full origin-left bg-[#2347D9]" style={{transform:'scaleX(0)'}}/></div>
           <button type="button" onClick={goToIndex} className="cinematic-skip absolute bottom-2 right-4 z-40 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-semibold text-[#62636C] shadow-sm">Skip to project index</button>
         </>}
       </div>
