@@ -25,7 +25,7 @@ export function FooterSection() {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/#studio" className="hover:text-[#2347D9]">
+                  <Link to="/#team" className="hover:text-[#2347D9]">
                     Studio
                   </Link>
                 </li>

@@ -25,14 +25,13 @@ export function CreativeCapabilitiesSection() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
             <span className="text-xs font-bold tracking-[0.16em] text-[#2347D9] uppercase">
-              04 / CREATIVE CAPABILITIES
+              Creative Aspect
             </span>
             <h2 id="capabilities-heading" className="section-display mt-2 text-[#171717]">
-              More than one medium.
+              Creative Aspect
             </h2>
             <p className="mt-3 max-w-xl text-sm text-[#62636C] md:text-base">
-              Visual representations, AI creatives, lifestyle content, advertisement creatives, and
-              production — curated directly from the Canva portfolio.
+              Visual representations / creative direction / editing / production / execution.
             </p>
           </div>
 

@@ -178,3 +178,6 @@ body {
 #main-content .cinematic-project-footer { border-top:0; }
 #main-content .cinematic-campaign .cinematic-project-footer::before { display:none; }
 #main-content #hero button[class~="border"] { border:0; background:transparent; text-decoration:underline; text-underline-offset:.3em; }
+
+/* Portfolio chapters should read in the same order as the Canva deck. */
+#team article, #client-work, #services, #collaborations, #testimonials, #insights, #packages, #selected-portfolio, #contact { scroll-margin-top: 5rem; }

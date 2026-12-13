@@ -5,7 +5,7 @@ import { ArrowUpRight, Menu, X } from 'lucide-react'
 
 const SECTION_LINKS = [
   { label: 'Portfolio', hash: '#selected-portfolio' },
-  { label: 'Studio', hash: '#studio' },
+  { label: 'Studio', hash: '#team' },
   { label: 'Services', hash: '#services' },
 ]
 

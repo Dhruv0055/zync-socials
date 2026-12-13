@@ -2,6 +2,8 @@ import { Component, useCallback, useEffect, useLayoutEffect, useState, type Reac
 import { useLocation, useNavigate } from 'react-router-dom'
 import gsap from 'gsap'
 import { motionDirectorState } from '../../animation/MotionDirector'
+import { DIRECT_CLIENT_NAMES } from '../../data/collaborations'
+import { TESTIMONIALS } from '../../data/testimonials'
 import { GlobalAnimatedBackground } from '../../components/layout/GlobalAnimatedBackground'
 import { PersistentCinematicCanvas } from '../../three/PersistentCinematicCanvas'
 import { CinematicPortfolioStage } from '../../sections/Hero/CinematicPortfolioStage'
@@ -63,7 +65,7 @@ export function HomePage() {
       const vh=stage.querySelector<HTMLElement>('[data-cinematic-sticky]')?.offsetHeight || window.innerHeight
       const campaign=r.top < vh*.55
       const p=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height-vh)))
-      target=campaign?.14+.86*p:0
+      target=campaign ? .14+.86*p : 0
       if(campaign!==wasCampaign){motionDirectorState.cinematicProgress=target;wasCampaign=campaign}
     }
     update()
@@ -118,11 +120,20 @@ export function HomePage() {
         <section id="client-work" className="mx-auto max-w-[1440px] px-5 pt-24 pb-12 md:px-12">
           <p className="text-sm font-semibold uppercase tracking-[.16em] text-[#2347D9]">Client &amp; Collaborations</p>
           <h2 className="section-display mt-3">These are the brands Hasti has worked for.</h2>
+          <p className="mt-10 max-w-5xl text-xl leading-relaxed text-[#62636C] md:text-3xl">{DIRECT_CLIENT_NAMES.join(" · ")}</p>
         </section>
         <CinematicPortfolioStage mode="campaigns" webglSupported={webglSupported}
           reducedMotion={reducedMotion} isMobile={isMobile} activeDot={activeDot} />
         <SelectedPortfolioSection />
         <CreativeCapabilitiesSection />
+        <section id="insights" aria-labelledby="insights-heading" className="mx-auto max-w-[1440px] px-5 py-20 md:px-12 md:py-28">
+          <h2 id="insights-heading" className="section-display">Insights</h2>
+          {TESTIMONIALS[0].highlightStat && <div className="mt-10">
+            <p className="text-[clamp(4rem,12vw,10rem)] font-bold leading-none tracking-[-.07em] text-[#2347D9]">{TESTIMONIALS[0].highlightStat.value}</p>
+            <p className="mt-4 text-xl">{TESTIMONIALS[0].highlightStat.label}</p>
+            <p className="mt-2 text-sm text-[#62636C]">{TESTIMONIALS[0].highlightStat.attribution}</p>
+          </div>}
+        </section>
         <PackagesSection onSelectPackage={handleSelectPackage} />
 
         <ContactSection

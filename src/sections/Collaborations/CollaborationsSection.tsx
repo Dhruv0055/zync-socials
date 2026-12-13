@@ -1,7 +1,6 @@
 import { useMemo } from 'react'
 import {
   CREATOR_COLLABORATIONS,
-  DIRECT_CLIENT_NAMES,
   type BrandCollaboration,
 } from '../../data/collaborations'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
@@ -36,13 +35,13 @@ export function CollaborationsSection() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <span className="text-xs font-bold tracking-[0.16em] text-[#2347D9] uppercase">
-              05 / BRAND COLLABORATIONS
+              Collaborations
             </span>
             <h2 id="collaborations-heading" className="section-display mt-2 text-[#171717]">
-              Culture moves with us.
+              Collaborations
             </h2>
             <p className="mt-3 max-w-xl text-sm text-[#62636C] md:text-base">
-              Brand collaborations across fashion, beauty, food, technology and entertainment.
+              A creator-led marketing & social media agency. Explore the campaign links included in the original portfolio.
             </p>
           </div>
 
@@ -50,26 +49,7 @@ export function CollaborationsSection() {
             <span className="font-semibold text-[#2347D9]">
               43 Creator Collaborations
             </span>
-            <span className="font-medium text-[#171717]">
-              + Direct Agency Clients
-            </span>
-          </div>
-        </div>
 
-        {/* Direct Agency Clients Callout */}
-        <div className="mt-8 py-3">
-          <p className="text-[11px] font-bold tracking-[0.14em] text-[#2347D9] uppercase">
-            Direct Agency &amp; Creative Direction Clients
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {DIRECT_CLIENT_NAMES.map((client) => (
-              <span
-                key={client}
-                className="text-sm font-semibold text-[#171717]"
-              >
-                {client}
-              </span>
-            ))}
           </div>
         </div>
 
@@ -84,7 +64,7 @@ export function CollaborationsSection() {
                 key={brand.name}
                 className="flex min-h-[76px] flex-col items-center justify-center px-2 py-3 text-center"
               >
-                <span className="text-lg font-bold text-[#171717]">{brand.name}</span>
+                {brand.portfolioUrl?<a href={brand.portfolioUrl} target="_blank" rel="noreferrer" className="text-lg font-bold text-[#171717] underline underline-offset-4 hover:text-[#2347D9]">{brand.name}</a>:<span className="text-lg font-bold text-[#171717]">{brand.name}</span>}
                 <span className="mt-0.5 text-[10px] font-medium text-[#62636C]">
                   {brand.category}
                 </span>
@@ -123,15 +103,13 @@ export function CollaborationsSection() {
                       style={{ ['--marquee-duration' as string]: `${duration}s` }}
                     >
                       {[0, 1].map((dup) => (
-                        <div key={dup} className="flex flex-col gap-3 pb-3 md:gap-4 md:pb-4">
+                        <div key={dup} aria-hidden={dup!==0} className="flex flex-col gap-3 pb-3 md:gap-4 md:pb-4">
                           {colItems.map((brand) => (
                             <div
                               key={`${dup}-${brand.name}`}
                               className="flex min-h-[82px] flex-col items-center justify-center px-2 py-4 text-center transition-colors hover:text-[#2347D9]"
                             >
-                              <span className="text-lg font-bold tracking-tight text-[#171717]">
-                                {brand.name}
-                              </span>
+                              {brand.portfolioUrl?<a href={brand.portfolioUrl} target="_blank" rel="noreferrer" className="text-lg font-bold tracking-tight text-[#171717] underline underline-offset-4 hover:text-[#2347D9]" tabIndex={dup===0?0:-1}>{brand.name}</a>:<span className="text-lg font-bold tracking-tight text-[#171717]">{brand.name}</span>}
                               <span className="mt-1 text-[10px] font-medium text-[#62636C]">
                                 {brand.category}
                               </span>

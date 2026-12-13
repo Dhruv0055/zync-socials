@@ -105,7 +105,7 @@ export function ContactSection({ preselectedPackage, onClearPackage }: ContactSe
           {/* Left: Invitation & Service Multi-Selection */}
           <div className="lg:col-span-5">
             <span className="text-xs font-bold tracking-[0.16em] text-[#2347D9] uppercase">
-              11 / START A PROJECT
+              Contact us
             </span>
             <h2 id="contact-heading" className="section-display mt-2 text-[#171717]">
               Let&apos;s create something worth noticing.
