@@ -1,0 +1,41 @@
+{
+  "origin": "https://zync-socials.vercel.app",
+  "pages": {
+    "/": {
+      "title": "Zync Socials — Creative Marketing & Social Media Agency in Surat",
+      "description": "Zync Socials is a creator-led marketing and social media agency in Surat, specializing in branding, creative direction, content production and digital campaigns."
+    },
+    "/archive": {
+      "title": "Creative Archive | Zync Socials",
+      "description": "Explore original brand identities, visual studies, packaging and campaign artwork curated by Zync Socials."
+    },
+    "/contact": {
+      "title": "Start a Project | Zync Socials, Surat",
+      "description": "Get in touch with Zync Socials to discuss branding, social media, creative production or your next marketing campaign."
+    },
+    "/portfolio/zync-socials": {
+      "title": "Zync Socials — Agency Brand Identity | Portfolio",
+      "description": "Explore Zync Socials’ in-house agency identity, editorial content, creative direction and digital presence."
+    },
+    "/portfolio/the-artisans-table": {
+      "title": "The Artisans Table — Café Branding | Zync Socials",
+      "description": "Explore café brand direction, lifestyle photography, handcrafted food experiences and social media artwork."
+    },
+    "/portfolio/nuno-clothing": {
+      "title": "Nuno Clothing — Ethnic Wear Campaign | Zync Socials",
+      "description": "Explore ethnic wear campaign direction, festive lookbooks, creative production and social content for Nuno Clothing."
+    },
+    "/portfolio/hazelwolf": {
+      "title": "Hazelwolf — Premium Menswear | Zync Socials",
+      "description": "Explore Hazelwolf’s editorial menswear campaign, shoot coordination, grid direction and brand positioning."
+    },
+    "/portfolio/solevo": {
+      "title": "Solevo — Handbag Brand Visuals | Zync Socials",
+      "description": "Explore Solevo’s handbag visual identity, product photography direction, social creatives and storytelling."
+    },
+    "/portfolio/jk-shah-classes": {
+      "title": "JK Shah Classes — Education Campaign | Zync Socials",
+      "description": "Explore educational brand direction, student-focused content and campaign creatives for JK Shah Classes, Surat."
+    }
+  }
+}
