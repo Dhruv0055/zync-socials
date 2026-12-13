@@ -77,9 +77,6 @@ export function CollaborationsSection() {
             className="relative mt-10 h-[420px] overflow-hidden px-3 md:h-[480px] md:px-5"
             aria-label="Creator brand collaborations slider"
           >
-            {/* Top & Bottom subtle gradient masks */}
-            <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-20 bg-gradient-to-b from-white to-transparent" />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-20 bg-gradient-to-t from-white to-transparent" />
 
             <div
               className="grid h-full gap-3 md:gap-4"
