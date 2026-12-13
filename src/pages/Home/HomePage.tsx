@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { Component, useCallback, useEffect, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { GlobalAnimatedBackground } from '../../components/layout/GlobalAnimatedBackground'
 import { PersistentCinematicCanvas } from '../../three/PersistentCinematicCanvas'
@@ -18,10 +18,23 @@ import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { useWebGLSupport } from '../../hooks/useWebGLSupport'
 
+class CanvasBoundary extends Component<{children: ReactNode; onFailure: () => void},{failed:boolean}> {
+  state={failed:false}
+  static getDerivedStateFromError(){return {failed:true}}
+  componentDidCatch(){this.props.onFailure()}
+  render(){return this.state.failed?null:this.props.children}
+}
+
 export function HomePage() {
   const reducedMotion = useReducedMotion()
-  const isMobile = useMediaQuery('(max-width: 767px)')
-  const { supported: webglSupported } = useWebGLSupport()
+  const isMobile = useMediaQuery('(max-width: 767px), (max-aspect-ratio: 5/4), (max-height: 540px)')
+  const { supported, checked, isSoftwareRenderer } = useWebGLSupport()
+  const [canvasReady,setCanvasReady] = useState(false)
+  const [canvasFailed,setCanvasFailed] = useState(false)
+  const onReady=useCallback(()=>setCanvasReady(true),[])
+  const onFailure=useCallback(()=>{setCanvasReady(false);setCanvasFailed(true)},[])
+  const useCanvas=checked && supported && !isSoftwareRenderer && !reducedMotion && !isMobile && !canvasFailed
+  const webglSupported=useCanvas && canvasReady
   const location = useLocation()
   const navigate = useNavigate()
   const [preselectedPackage, setPreselectedPackage] = useState<string | null>(null)
@@ -49,19 +62,21 @@ export function HomePage() {
   return (
     <div className="relative bg-[#FAFAFC]">
       {/* Single persistent full-viewport WebGL canvas (GLSL atmospheric background + 7 3D cards) */}
-      {webglSupported && (
-        <PersistentCinematicCanvas
+      {useCanvas && (
+        <CanvasBoundary onFailure={onFailure}><PersistentCinematicCanvas
           reducedMotion={reducedMotion}
           isMobile={isMobile}
+          onReady={onReady}
+          onFailure={onFailure}
           onSelectCard={(item) => navigate(`/portfolio/${item.slug}`)}
           onHoverCard={(idx) => {
-            if (idx !== null) setActiveDot(idx)
+            if (idx !== null && idx < 7) setActiveDot(idx)
           }}
-        />
+        /></CanvasBoundary>
       )}
 
       {/* Lightweight CSS grain + vignette + scroll/pointer tracker */}
-      <GlobalAnimatedBackground />
+      <GlobalAnimatedBackground webglSupported={webglSupported} />
 
       <main id="main-content" className="relative z-10">
         <CinematicPortfolioStage

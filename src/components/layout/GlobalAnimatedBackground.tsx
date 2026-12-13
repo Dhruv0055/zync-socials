@@ -2,17 +2,15 @@ import { useEffect } from 'react'
 import { motionDirectorState } from '../../animation/MotionDirector'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
-import { useWebGLSupport } from '../../hooks/useWebGLSupport'
 
 /**
  * Scroll & pointer tracker for MotionDirector, plus pure-CSS gradient fallback
  * when WebGL is unavailable. Fine grain & vignette are rendered inside
  * AtmosphericBackgroundMesh to avoid expensive full-screen SVG compositor blending.
  */
-export function GlobalAnimatedBackground() {
+export function GlobalAnimatedBackground({webglSupported}:{webglSupported:boolean}) {
   const reducedMotion = useReducedMotion()
   const isTouch = useMediaQuery('(pointer: coarse)')
-  const { supported: webglSupported } = useWebGLSupport()
 
   useEffect(() => {
     const updateScroll = () => {
@@ -49,7 +47,7 @@ export function GlobalAnimatedBackground() {
     <div
       data-testid="global-animated-background"
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[6] overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-[4] overflow-hidden"
     >
       {!webglSupported && (
         <div

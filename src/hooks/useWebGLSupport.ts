@@ -8,7 +8,7 @@ export interface WebGLSupportState {
 
 export function useWebGLSupport(): WebGLSupportState {
   const [state, setState] = useState<WebGLSupportState>({
-    supported: true,
+    supported: false,
     checked: false,
     isSoftwareRenderer: false,
   })
@@ -17,9 +17,7 @@ export function useWebGLSupport(): WebGLSupportState {
     try {
       const canvas = document.createElement('canvas')
       const gl =
-        canvas.getContext('webgl2', { failIfMajorPerformanceCaveat: false }) ||
-        canvas.getContext('webgl', { failIfMajorPerformanceCaveat: false }) ||
-        canvas.getContext('experimental-webgl')
+        canvas.getContext('webgl2', { failIfMajorPerformanceCaveat: false })
 
       if (!gl) {
         setState({ supported: false, checked: true, isSoftwareRenderer: false })
@@ -33,6 +31,7 @@ export function useWebGLSupport(): WebGLSupportState {
         : ''
       const isSoftwareRenderer = /swiftshader|llvmpipe|software|microsoft basic render/i.test(renderer)
 
+      gl.getExtension('WEBGL_lose_context')?.loseContext()
       setState({
         supported: true,
         checked: true,

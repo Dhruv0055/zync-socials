@@ -1,7 +1,8 @@
 import { Suspense, useEffect, useMemo } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
-import { HERO_CANVA_CARDS, type HeroArtworkItem } from '../data/canvaPortfolio'
+import type { HeroArtworkItem } from '../data/canvaPortfolio'
+import { CINEMATIC_ARTWORKS } from '../animation/MotionDirector'
 import { AtmosphericBackgroundMesh } from './AtmosphericBackgroundMesh'
 import { ArtworkCard } from './ArtworkCard'
 import { CameraController } from './CameraController'
@@ -40,6 +41,13 @@ interface PersistentCinematicCanvasProps {
   isMobile: boolean
   onSelectCard: (item: HeroArtworkItem) => void
   onHoverCard: (index: number | null) => void
+  onReady: () => void
+  onFailure: () => void
+}
+
+function SceneReady({ onReady }: {onReady: () => void}) {
+  useEffect(() => { onReady() }, [onReady])
+  return null
 }
 
 function CinematicSceneContent({
@@ -47,7 +55,16 @@ function CinematicSceneContent({
   isMobile,
   onSelectCard,
   onHoverCard,
+  onReady,
+  onFailure,
 }: PersistentCinematicCanvasProps) {
+  const { gl } = useThree()
+  useEffect(() => {
+    const canvas = gl.domElement
+    const lost = (e: Event) => { e.preventDefault(); onFailure() }
+    canvas.addEventListener('webglcontextlost', lost)
+    return () => canvas.removeEventListener('webglcontextlost', lost)
+  }, [gl, onFailure])
   const backingGeometry = useMemo(() => createUnitCardBackingGeometry(), [])
   const planeGeometry = useMemo(() => createUnitArtworkPlaneGeometry(), [])
 
@@ -66,7 +83,8 @@ function CinematicSceneContent({
       <CameraController reducedMotion={reducedMotion} isMobile={isMobile} />
       <Suspense fallback={null}>
         <group>
-          {HERO_CANVA_CARDS.map((item, idx) => (
+          <SceneReady onReady={onReady} />
+          {CINEMATIC_ARTWORKS.map((item, idx) => (
             <ArtworkCard
               key={item.id}
               item={item}
@@ -97,7 +115,7 @@ export function PersistentCinematicCanvas({
       className="pointer-events-none fixed inset-0 z-[5]"
     >
       <Canvas
-        dpr={isMobile ? [1, 1.25] : [1, 1.5]}
+        dpr={isMobile ? 1 : [1, 1.25]}
         camera={{ position: [0, 0, 9.2], fov: 38, near: 0.1, far: 50 }}
         eventSource={typeof document !== 'undefined' ? document.body : undefined}
         eventPrefix="client"
@@ -114,6 +132,8 @@ export function PersistentCinematicCanvas({
           isMobile={isMobile}
           onSelectCard={onSelectCard}
           onHoverCard={onHoverCard}
+          onReady={onReady}
+          onFailure={onFailure}
         />
       </Canvas>
     </div>

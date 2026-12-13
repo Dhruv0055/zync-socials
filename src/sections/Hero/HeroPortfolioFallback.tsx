@@ -1,45 +1,67 @@
+import { useLayoutEffect, useRef } from 'react'
+import gsap from 'gsap'
+import * as THREE from 'three'
 import { HERO_CANVA_CARDS, type HeroArtworkItem } from '../../data/canvaPortfolio'
+import { CINEMATIC_ARTWORKS, motionDirectorState, sampleCameraKeyframe, sampleCardTransform } from '../../animation/MotionDirector'
 
 interface HeroPortfolioFallbackProps {
-  progress: number
+  animated: boolean
   onSelectCard: (item: HeroArtworkItem) => void
 }
 
-export function HeroPortfolioFallback({ progress, onSelectCard }: HeroPortfolioFallbackProps) {
-  const angles = [16, 10, 5, 0, -5, -10, -16]
-  const yOffsets = [28, 14, 4, 0, 4, 14, 28]
-
-  return (
-    <div
-      data-testid="webgl-fallback"
-      className="flex h-full w-full items-center justify-center px-4"
-    >
-      <div className="flex items-center justify-center gap-2 md:gap-4">
-        {HERO_CANVA_CARDS.map((card, i) => {
-          const rot = angles[i] * (1 - progress)
-          const translateY = yOffsets[i] * (1 - progress)
-          const overlap = -18 * (1 - progress)
-          return (
-            <button
-              key={card.id}
-              type="button"
-              onClick={() => onSelectCard(card)}
-              style={{
-                transform: `translateY(${translateY}px) rotate(${rot}deg)`,
-                marginLeft: i === 0 ? 0 : `${overlap}px`,
-                zIndex: 10 - Math.abs(i - 3),
-              }}
-              className="group relative h-44 w-28 overflow-hidden rounded-2xl border border-[#E1E3EB] bg-white shadow-md transition-shadow hover:shadow-xl sm:h-56 sm:w-36 md:h-72 md:w-44"
-            >
-              <img
-                src={card.imageUrl}
-                alt={card.altText}
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-              />
-            </button>
-          )
-        })}
-      </div>
-    </div>
-  )
+// GPU-independent version: the same keyframes, projected onto persistent DOM artwork.
+export function HeroPortfolioFallback({animated,onSelectCard}: HeroPortfolioFallbackProps) {
+  const root=useRef<HTMLDivElement>(null)
+  const cards=useRef<(HTMLButtonElement|null)[]>([])
+  useLayoutEffect(()=>{
+    if(!animated || !root.current) return
+    const node=root.current
+    const camera=new THREE.PerspectiveCamera()
+    const pos=new THREE.Vector3(), screen=new THREE.Vector3(), quat=new THREE.Quaternion(), rotation=new THREE.Euler()
+    let width=node.clientWidth,height=node.clientHeight
+    let last=-1
+    const resize=new ResizeObserver(()=>{width=node.clientWidth;height=node.clientHeight;last=-1})
+    resize.observe(node)
+    const tick=()=>{
+      const p=motionDirectorState.cinematicProgress
+      if(!width||!height||p===last) return
+      last=p
+      const k=sampleCameraKeyframe(p)
+      camera.aspect=width/height
+      camera.fov=THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(k.fov/2))*Math.max(1,1.62/camera.aspect)))
+      camera.position.set(k.x,k.y,k.z)
+      camera.lookAt(k.x*.35,k.lookY,0)
+      camera.updateProjectionMatrix();camera.updateMatrixWorld()
+      const focal=height/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)))
+      CINEMATIC_ARTWORKS.forEach((_,i)=>{
+        const el=cards.current[i]
+        if(!el)return
+        const {scale,opacity}=sampleCardTransform(i,p,pos,quat)
+        screen.copy(pos).project(camera);rotation.setFromQuaternion(quat)
+        const img=el.querySelector('img')
+        const aspect=img?.naturalWidth&&img.naturalHeight?img.naturalHeight/img.naturalWidth:1.28
+        const w=Math.min(scale,3.35/aspect)*focal/Math.max(1,k.z-pos.z)
+        // Keep the entire poster visible at readable resting poses.
+        const x=(screen.x*.5+.5)*width,y=(.5-screen.y*.5)*height
+        el.style.width=`${w}px`
+        el.style.height=`${w*aspect}px`
+        el.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%) rotate(${-rotation.z}rad)`
+        el.style.zIndex=String(Math.round((pos.z+5)*100))
+        el.style.opacity=String(opacity)
+        el.style.visibility=opacity>.01?'visible':'hidden'
+        el.tabIndex=opacity>.75?0:-1
+        el.style.pointerEvents=opacity>.75?'auto':'none'
+      })
+    }
+    const onLoad=()=>{last=-1;tick()}
+    node.addEventListener('load',onLoad,true)
+    tick();gsap.ticker.add(tick)
+    return()=>{gsap.ticker.remove(tick);resize.disconnect();node.removeEventListener('load',onLoad,true)}
+  },[animated])
+  if(!animated)return <div data-testid="webgl-fallback" className="pointer-events-auto flex w-full items-center justify-center gap-1 py-4 md:gap-3">
+    {HERO_CANVA_CARDS.map((card,i)=><button key={card.id} type="button" onClick={()=>onSelectCard(card)} className="min-w-0 flex-1 rounded-md bg-white shadow-sm md:rounded-xl" style={{transform:`rotate(${[12,8,4,0,-4,-8,-12][i]}deg)`}}><img src={card.imageUrl} alt={card.altText} className="block h-auto max-h-[32svh] w-full rounded-md object-contain md:rounded-xl"/></button>)}
+  </div>
+  return <div ref={root} data-testid="webgl-fallback" className="pointer-events-none absolute inset-0 z-[5]">
+    {CINEMATIC_ARTWORKS.map((card,i)=><button key={card.id} ref={el=>{cards.current[i]=el}} type="button" tabIndex={-1} onClick={()=>onSelectCard(card)} style={{visibility:'hidden'}} className="absolute left-0 top-0 rounded-xl bg-white shadow-lg will-change-transform"><img src={card.imageUrl} alt={card.altText} draggable={false} className="block h-full w-full rounded-xl object-contain"/></button>)}
+  </div>
 }
