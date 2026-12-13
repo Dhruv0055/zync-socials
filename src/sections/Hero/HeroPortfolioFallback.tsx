@@ -19,13 +19,14 @@ export function HeroPortfolioFallback({animated,onSelectCard}: HeroPortfolioFall
     const camera=new THREE.PerspectiveCamera()
     const pos=new THREE.Vector3(), screen=new THREE.Vector3(), quat=new THREE.Quaternion(), rotation=new THREE.Euler()
     let width=node.clientWidth,height=node.clientHeight
-    let last=-1
+    let last=-1, lastIntro=-1
     const resize=new ResizeObserver(()=>{width=node.clientWidth;height=node.clientHeight;last=-1})
     resize.observe(node)
     const tick=()=>{
       const p=motionDirectorState.cinematicProgress
-      if(!width||!height||p===last) return
-      last=p
+      const intro=Math.max(motionDirectorState.introProgress,Math.min(1,p*5))
+      if(!width||!height||(p===last && intro===lastIntro)) return
+      last=p;lastIntro=intro
       const k=sampleCameraKeyframe(p)
       camera.aspect=width/height
       camera.fov=THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(k.fov/2))*Math.max(1,1.62/camera.aspect)))
@@ -40,14 +41,20 @@ export function HeroPortfolioFallback({animated,onSelectCard}: HeroPortfolioFall
         screen.copy(pos).project(camera);rotation.setFromQuaternion(quat)
         const img=el.querySelector('img')
         const aspect=img?.naturalWidth&&img.naturalHeight?img.naturalHeight/img.naturalWidth:1.28
-        const w=Math.min(scale,3.35/aspect)*focal/Math.max(1,k.z-pos.z)
+        const compact=width/height<1.25 || height<=540
+        const campaignMix=THREE.MathUtils.smoothstep(p,0.14,0.27)
+        const introT=THREE.MathUtils.smoothstep(intro,0,1)
+        const sizeFactor=compact?1+campaignMix*0.36:1
+        const w=Math.min(Math.min(scale,3.05/aspect)*focal/Math.max(1,k.z-pos.z)*sizeFactor, width*(compact?0.46:0.9),height*(compact?0.29:0.58)/aspect)
         // Keep the entire poster visible at readable resting poses.
-        const x=(screen.x*.5+.5)*width,y=(.5-screen.y*.5)*height
+        const px=(screen.x*.5+.5)*width,py=(.5-screen.y*.5)*height
+        const x=width/2+(px-width/2)*(compact?1-campaignMix*.12:1)
+        const y=py+(1-introT)*Math.min(70,height*.09)
         el.style.width=`${w}px`
         el.style.height=`${w*aspect}px`
         el.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%) rotate(${-rotation.z}rad)`
         el.style.zIndex=String(Math.round((pos.z+5)*100))
-        el.style.opacity=String(opacity)
+        el.style.opacity=String(opacity*introT)
         el.style.visibility=opacity>.01?'visible':'hidden'
         el.tabIndex=opacity>.75?0:-1
         el.style.pointerEvents=opacity>.75?'auto':'none'

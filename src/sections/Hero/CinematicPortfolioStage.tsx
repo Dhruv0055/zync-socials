@@ -18,7 +18,8 @@ interface CinematicPortfolioStageProps {
 const smooth = (v: number) => { const t = Math.max(0, Math.min(1,v)); return t*t*(3-2*t) }
 
 export function CinematicPortfolioStage({webglSupported,reducedMotion,isMobile,activeDot}: CinematicPortfolioStageProps) {
-  const cinematic = !reducedMotion && !isMobile
+  // Compact viewports use the DOM renderer, not a static experience.
+  const cinematic = !reducedMotion
   const navigate = useNavigate()
   const stageRef = useRef<HTMLElement>(null)
   const heroRef = useRef<HTMLDivElement>(null)
@@ -79,7 +80,8 @@ export function CinematicPortfolioStage({webglSupported,reducedMotion,isMobile,a
   }
   return (
     <section id="hero" ref={stageRef} aria-label="Hero and continuous campaign portfolio"
-      className={cinematic?'relative w-full h-[640svh]':'relative w-full min-h-[100svh]'}>
+      data-motion-mode={cinematic ? (webglSupported ? 'webgl' : 'dom') : 'reduced'}
+      className={cinematic?(isMobile?'relative w-full h-[480svh] cinematic-compact':'relative w-full h-[640svh]'):'relative w-full min-h-[100svh]'}>
       <div className={cinematic?'sticky top-0 h-[100svh] w-full':'relative min-h-[100svh] w-full'}>
         <div ref={glowRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1]"
           style={{background:'radial-gradient(ellipse at 50% 48%, rgba(180,193,255,0.15),transparent 58%)'}}>
@@ -89,7 +91,7 @@ export function CinematicPortfolioStage({webglSupported,reducedMotion,isMobile,a
           </svg>
         </div>
         {cinematic && !webglSupported && <HeroPortfolioFallback animated onSelectCard={item=>navigate('/portfolio/'+item.slug)} />}
-        <div ref={heroRef} className={`pointer-events-none relative z-20 mx-auto flex w-full max-w-[1440px] flex-col items-center justify-between px-5 pb-6 pt-24 md:px-12 ${cinematic?'h-full':'min-h-[100svh] gap-5'}`}>
+        <div ref={heroRef} className={`cinematic-hero-overlay pointer-events-none relative z-20 mx-auto flex w-full max-w-[1440px] flex-col items-center justify-between px-5 pb-6 pt-24 md:px-12 ${cinematic?'h-full':'min-h-[100svh] gap-5'}`}>
           <div className="text-center">
             <span className="inline-flex rounded-full border border-[#E1E3EB] bg-[#F3F5FF] px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2347D9]">Creator-led agency / Surat, India</span>
             <h1 className="hero-display mt-4 text-[#171717]">Good work.<span className="block text-[#2347D9]">Made to move.</span></h1>
@@ -109,7 +111,7 @@ export function CinematicPortfolioStage({webglSupported,reducedMotion,isMobile,a
           </div>
         </div>
         {cinematic && <>
-          <div ref={overviewRef} inert style={{opacity:0}} className="pointer-events-none absolute inset-0 z-20 mx-auto flex w-full max-w-[1440px] flex-col justify-between px-8 pb-12 pt-24 md:px-12">
+          <div ref={overviewRef} inert style={{opacity:0}} className="cinematic-project-overlay pointer-events-none absolute inset-0 z-20 mx-auto flex w-full max-w-[1440px] flex-col justify-between px-5 pb-12 pt-24 md:px-12">
             <header>
               <span className="text-xs font-bold uppercase tracking-[.16em] text-[#2347D9]">02 / Selected portfolio</span>
               <h2 className="section-display mt-2">Six different worlds.</h2>
@@ -117,18 +119,18 @@ export function CinematicPortfolioStage({webglSupported,reducedMotion,isMobile,a
             </header>
             <div className="flex flex-wrap gap-2">{CANVA_CASE_STUDIES.map(study=><Link key={study.id} to={'/portfolio/'+study.slug} className="pointer-events-auto rounded-full border border-[#E1E3EB] bg-white px-3.5 py-2 text-xs font-semibold hover:text-[#2347D9]">{study.number} · {study.name}</Link>)}</div>
           </div>
-          {CANVA_CASE_STUDIES.map((study,i)=><div key={study.id} ref={el=>{projectRefs.current[i]=el}} inert style={{opacity:0}} className="pointer-events-none absolute inset-0 z-20 mx-auto flex w-full max-w-[1440px] flex-col justify-between px-8 pb-12 pt-24 md:px-12">
+          {CANVA_CASE_STUDIES.map((study,i)=><div key={study.id} ref={el=>{projectRefs.current[i]=el}} inert style={{opacity:0}} className="cinematic-project-overlay pointer-events-none absolute inset-0 z-20 mx-auto flex w-full max-w-[1440px] flex-col justify-between px-5 pb-12 pt-24 md:px-12">
             <header className={i%2?'text-right':''}>
               <span style={{color:study.palette.accent}} className="text-xs font-bold uppercase tracking-[.16em]">Project {study.number} / {study.category}</span>
               <h3 className="mt-2 text-[clamp(2.2rem,4.5vw,4.3rem)] font-bold leading-none tracking-[-.04em]">{study.name}</h3>
             </header>
-            <div className="flex items-end justify-between gap-5 border-t border-[#E1E3EB]/80 pt-4">
-              <p className="max-w-lg text-sm leading-relaxed text-[#62636C]">{study.objective}</p>
-              <Link to={'/portfolio/'+study.slug} className="pointer-events-auto inline-flex shrink-0 items-center gap-2 rounded-full bg-[#2347D9] px-5 py-3 text-sm font-semibold text-white">View project <ArrowUpRight className="h-4 w-4"/></Link>
+            <div className="cinematic-project-footer flex flex-col items-start justify-between gap-2 border-t border-[#E1E3EB]/80 pt-3 sm:flex-row sm:items-end sm:gap-5">
+              <p className="cinematic-description max-w-lg text-sm leading-relaxed text-[#62636C]">{study.objective}</p>
+              <Link to={'/portfolio/'+study.slug} className="pointer-events-auto inline-flex shrink-0 items-center gap-2 rounded-full bg-[#2347D9] px-4 py-2 text-xs font-semibold text-white sm:px-5 sm:py-3 sm:text-sm">View project <ArrowUpRight className="h-4 w-4"/></Link>
             </div>
           </div>)}
           <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-30 h-0.5 bg-[#E1E3EB]" aria-hidden="true"><div ref={progressRef} className="h-full origin-left bg-[#2347D9]" style={{transform:'scaleX(0)'}}/></div>
-          <button type="button" onClick={goToIndex} className="absolute bottom-2 right-4 z-40 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-semibold text-[#62636C] shadow-sm">Skip to project index</button>
+          <button type="button" onClick={goToIndex} className="cinematic-skip absolute bottom-2 right-4 z-40 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-semibold text-[#62636C] shadow-sm">Skip to project index</button>
         </>}
       </div>
     </section>

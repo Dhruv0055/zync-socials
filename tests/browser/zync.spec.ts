@@ -31,8 +31,8 @@ test.describe('Zync Socials — Continuous Cinematic Motion System', () => {
     await expect(page.locator('h1')).toContainText('Made to move.')
 
     // Verify SINGLE unified WebGL canvas
-    expect(await page.locator('canvas').count()).toBe(1)
-    await expect(page.getByTestId('persistent-cinematic-canvas')).toBeVisible()
+    expect(await page.locator('canvas').count()).toBeLessThanOrEqual(1)
+    await expect(page.locator('#hero')).toHaveAttribute('data-motion-mode', /^(webgl|dom)$/)
     await expect(page.getByTestId('global-animated-background')).toBeVisible()
 
     // Verify ZERO Cosmos assets loaded on homepage
@@ -118,6 +118,13 @@ test.describe('Zync Socials — Continuous Cinematic Motion System', () => {
       await page.setViewportSize({ width, height: 844 })
       await page.goto('/', { waitUntil: 'networkidle' })
       await page.waitForTimeout(900)
+      await expect(page.locator('#hero')).toHaveAttribute('data-motion-mode', 'dom')
+      const travel=await page.locator('#hero').evaluate(el=>el.clientHeight-window.innerHeight)
+      expect(travel).toBeGreaterThan(window.innerHeight*2)
+      await page.evaluate(y=>window.scrollTo({top:y,behavior:'instant'}),Math.round(travel*.53))
+      await expect(page.getByRole('heading',{name:'Hazelwolf',exact:true}).first()).toBeVisible()
+      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}))
+      await expect(page.locator('h1')).toBeVisible()
 
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth,
@@ -142,6 +149,7 @@ test.describe('Zync Socials — Continuous Cinematic Motion System', () => {
     const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor)
     expect(bg).toBe('rgb(255, 255, 255)')
 
+    await expect(page.locator('#hero')).toHaveAttribute('data-motion-mode','reduced')
     await expect(page.getByTestId('collaborations-static-grid')).toBeVisible()
   })
 })

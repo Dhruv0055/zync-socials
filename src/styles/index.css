@@ -104,3 +104,25 @@ body {
     transform: none !important;
   }
 }
+
+/* Keep the same scroll choreography in compact browser panes and phones.
+   Reduce the overlay density, not the artwork timeline. */
+.cinematic-compact .cinematic-hero-overlay { padding-top: 5rem; padding-bottom: 2rem; }
+.cinematic-compact .hero-display { font-size: clamp(2rem, 5.1vw, 3.8rem); }
+.cinematic-compact .cinematic-project-overlay { padding-top: 5rem; padding-bottom: 3.25rem; }
+.cinematic-compact .cinematic-project-overlay h3 { font-size: clamp(1.8rem,4.5vw,3.2rem); }
+.cinematic-compact .cinematic-project-overlay .section-display { font-size: clamp(1.8rem,4.5vw,3rem); }
+.cinematic-compact .cinematic-description { font-size: 0.8rem; }
+@media (max-height: 540px) {
+  .cinematic-compact .cinematic-hero-overlay { padding-top: 3.7rem; padding-bottom: 1.2rem; }
+  .cinematic-compact .hero-display { font-size: clamp(1.5rem,4vw,2.5rem); margin-top: .35rem; }
+  .cinematic-compact .cinematic-hero-overlay p { font-size: .75rem; margin-top: .15rem; }
+  .cinematic-compact .cinematic-hero-overlay button { padding: .4rem .75rem; font-size: .7rem; }
+  .cinematic-compact .cinematic-hero-overlay .mt-5 { margin-top: .4rem; }
+  .cinematic-compact .cinematic-hero-overlay .mb-4 { margin-bottom: .25rem; }
+  .cinematic-compact .cinematic-project-overlay { padding-top: 3.8rem; padding-bottom: 2.25rem; }
+  .cinematic-compact .cinematic-project-overlay h3 { font-size: clamp(1.4rem,4vw,2.4rem); }
+  .cinematic-compact .cinematic-description { display: none; }
+  .cinematic-compact .cinematic-project-footer { padding-top: .3rem; }
+  .cinematic-compact .cinematic-skip { font-size: 10px; }
+}
