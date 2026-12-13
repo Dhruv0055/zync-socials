@@ -115,8 +115,9 @@ export function campaignFrame(progress: number, width: number, height: number) {
   const portrait = width / height < 1.05
   const short = height <= 540
   const mix = THREE.MathUtils.smoothstep(progress, 0.13, 0.175)
-  return { mix, top: short ? 0.26 : portrait ? 0.27 : 0.225,
-    bottom: short ? 0.66 : portrait ? 0.71 : 0.80, edge: portrait ? 0.035 : 0.045 }
+  const overview=1-THREE.MathUtils.smoothstep(progress,.14,.235)
+  return { mix, top: (short ? .29 : portrait ? .28 : .225)+overview*(short?.05:portrait?.055:.065),
+    bottom: short ? .66 : portrait ? .71 : .80, edge: portrait ? .035 : .075 }
 }
 
 // The nearest campaign remains readable until the next one has arrived.
@@ -214,4 +215,35 @@ export function sampleCardTransform(cardIdx: number, progress: number, outPos: T
   outQuat.slerpQuaternions(q[i],q[i+1],eased)
   return {scale: Math.max(0.01,sampleScalar(c.scale,p,true)),
     opacity: Math.max(0,Math.min(1,sampleScalar(c.opacity,p,true)))}
+}
+
+// One screen-space composition for both renderers, with disjoint artwork lanes.
+// Shrinking lanes release space continuously for the next campaign; no ghosted overlays.
+export interface CampaignLane { centerX:number; centerY:number; width:number; height:number; opacity:number }
+let laneProgress=-1
+const laneWeights=new Float64Array(CINEMATIC_ARTWORKS.length)
+let laneTotal=0
+export function sampleCampaignLane(index:number,p:number,width:number,height:number):CampaignLane {
+  if(p!==laneProgress){
+    laneProgress=p;laneTotal=0
+    for(let j=0;j<CARD_CHANNELS.length;j++){
+      const c=CARD_CHANNELS[j]
+      const a=Math.max(0,Math.min(1,sampleScalar(c.opacity,p,true)))
+      const scale=Math.max(.01,sampleScalar(c.scale,p,true))
+      laneWeights[j]=Math.pow(a,1.6)*scale
+      laneTotal+=laneWeights[j]
+    }
+  }
+  const frame=campaignFrame(p,width,height)
+  const available=1-2*frame.edge
+  let before=0
+  for(let j=0;j<index;j++)before+=laneWeights[j]
+  const total=Math.max(.00001,laneTotal)
+  const share=laneWeights[index]/total*available
+  const centerX=frame.edge+before/total*available+share/2
+  const raw=sampleScalar(CARD_CHANNELS[index].opacity,p,true)
+  // No translucent overlays: fade only the small arriving/departing artwork.
+  const opacity=THREE.MathUtils.smoothstep(raw,0,.24)*(1-THREE.MathUtils.smoothstep(p,.965,1))
+  return {centerX,centerY:(frame.top+frame.bottom)/2,width:Math.max(0,share-Math.min(.016,share*.12))*width,
+    height:(frame.bottom-frame.top)*height*.96,opacity}
 }

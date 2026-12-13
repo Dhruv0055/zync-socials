@@ -4,7 +4,7 @@ import { useTexture } from '@react-three/drei'
 import * as THREE from 'three'
 import type { HeroArtworkItem } from '../data/canvaPortfolio'
 import { clamp01, easeOutCubic, lerp } from '../animations/motionConfig'
-import { artworkHeightLimit, campaignFrame, motionDirectorState, sampleCardTransform } from '../animation/MotionDirector'
+import { artworkHeightLimit, campaignFrame, motionDirectorState, sampleCardTransform, sampleCampaignLane } from '../animation/MotionDirector'
 
 interface ArtworkCardProps {
   item: HeroArtworkItem
@@ -23,6 +23,7 @@ const _hoverQuat = new THREE.Quaternion()
 const _frameCenter = new THREE.Vector3()
 const _frameCorner = new THREE.Vector3()
 const _frameTarget = new THREE.Vector3()
+const _laneRight = new THREE.Vector3()
 
 export function ArtworkCard({
   item,
@@ -130,7 +131,24 @@ export function ArtworkCard({
       group.position.copy(_frameTarget)
     }
 
-    const visibleOpacity = opacity * gatherT
+    let visibleOpacity = opacity * gatherT
+    if(tScroll>=.14){
+      const lane=sampleCampaignLane(index,tScroll,size.width,size.height)
+      const w=Math.min(lane.width,lane.height/aspectRatio)
+      if(w>.1 && lane.opacity>.001){
+        // Unproject the center and edge at the original camera depth. Face the
+        // camera so the exact original artwork fits within its assigned lane.
+        _frameCenter.copy(group.position).project(camera)
+        const nx=lane.centerX*2-1,ny=1-lane.centerY*2
+        _frameTarget.set(nx,ny,_frameCenter.z).unproject(camera)
+        _laneRight.set(nx+w/size.width,ny,_frameCenter.z).unproject(camera)
+        const worldWidth=_frameTarget.distanceTo(_laneRight)*2
+        group.position.copy(_frameTarget)
+        group.quaternion.copy(camera.quaternion)
+        group.scale.set(worldWidth,worldWidth*aspectRatio,1)
+      }
+      visibleOpacity=w>.1?lane.opacity:0
+    }
     const isVisible = visibleOpacity > 0.01
     group.visible = isVisible
     // Keep a stable shader variant across opacity changes.

@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import * as THREE from 'three'
 import { HERO_CANVA_CARDS, type HeroArtworkItem } from '../../data/canvaPortfolio'
-import { artworkHeightLimit, campaignFrame, CINEMATIC_ARTWORKS, motionDirectorState, sampleCameraKeyframe, sampleCardTransform } from '../../animation/MotionDirector'
+import { artworkHeightLimit, campaignFrame, CINEMATIC_ARTWORKS, motionDirectorState, sampleCameraKeyframe, sampleCardTransform, sampleCampaignLane } from '../../animation/MotionDirector'
 
 interface HeroPortfolioFallbackProps {
   animated: boolean
@@ -65,6 +65,18 @@ export function HeroPortfolioFallback({animated,fixedProgress,onSelectCard}: Her
         w*=factor
         const x=THREE.MathUtils.lerp(rawX,THREE.MathUtils.clamp(rawX,l+halfX*fit,r-halfX*fit),frame.mix)
         const y=THREE.MathUtils.lerp(rawY,THREE.MathUtils.clamp(rawY,t+halfY*fit,b-halfY*fit),frame.mix)
+        if(p>=.14){
+          const lane=sampleCampaignLane(i,p,width,height)
+          const laneWidth=Math.min(lane.width,lane.height/aspect)
+          el.style.width=`${laneWidth}px`
+          el.style.height=`${laneWidth*aspect}px`
+          el.style.transform=`translate3d(${lane.centerX*width}px,${lane.centerY*height}px,0) translate(-50%,-50%)`
+          el.style.opacity=String(lane.opacity)
+          el.style.visibility=laneWidth>.1&&lane.opacity>.002?'visible':'hidden'
+          el.tabIndex=lane.opacity>.9&&laneWidth>30?0:-1
+          el.style.pointerEvents=lane.opacity>.9&&laneWidth>30?'auto':'none'
+          return
+        }
         el.style.width=`${w}px`
         el.style.height=`${w*aspect}px`
         el.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%) rotate(${-rotation.z}rad)`

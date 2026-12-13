@@ -65,7 +65,9 @@ export function HomePage() {
       const vh=stage.querySelector<HTMLElement>('[data-cinematic-sticky]')?.offsetHeight || window.innerHeight
       const campaign=r.top < vh*.55
       const p=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height-vh)))
-      target=campaign ? .14+.86*p : 0
+      // Keep a short overview reading beat before the first artwork expansion.
+      const travel=Math.max(0,(p-.035)/.965)
+      target=campaign ? .14+.86*travel : 0
       if(campaign!==wasCampaign){motionDirectorState.cinematicProgress=target;wasCampaign=campaign}
     }
     update()

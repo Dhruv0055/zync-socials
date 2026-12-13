@@ -75,7 +75,7 @@ export function CinematicPortfolioStage({mode,webglSupported,reducedMotion,isMob
   return (
     <section id={opening?'hero':'campaigns'} ref={stageRef}
       aria-label={opening?'Portfolio opening':'Client campaign portfolio'}
-      data-motion-mode={cinematic ? (webglSupported ? 'webgl' : 'dom') : 'reduced'} data-motion-version="canva-sequence-v6"
+      data-motion-mode={cinematic ? (webglSupported ? 'webgl' : 'dom') : 'reduced'} data-motion-version="kinetic-v7"
       className={opening?`relative w-full min-h-[100svh] ${isMobile?'cinematic-compact':''}`:cinematic?(isMobile?'relative w-full h-[600svh] cinematic-compact':'relative w-full h-[730svh]'):'hidden'}>
       <div data-cinematic-sticky className={cinematic&&!opening?'sticky top-0 h-[100svh] w-full':'relative min-h-[100svh] w-full'}>
         {opening && <div ref={glowRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1]"
@@ -112,7 +112,7 @@ export function CinematicPortfolioStage({mode,webglSupported,reducedMotion,isMob
               <h2 className="section-display mt-2">Client &amp; Collaborations</h2>
               <p className="mt-2 max-w-md text-sm text-[#62636C]">Visual representations / creative direction / editing / production / execution.</p>
             </header>
-            <div className="flex flex-wrap gap-2">{CANVA_CASE_STUDIES.map(study=><Link key={study.id} to={'/portfolio/'+study.slug} className="pointer-events-auto py-2 text-xs font-semibold underline underline-offset-4 hover:text-[#2347D9]">{study.name}</Link>)}</div>
+            <div className="flex flex-wrap gap-x-5 gap-y-1 md:gap-x-8">{CANVA_CASE_STUDIES.map(study=><Link key={study.id} to={'/portfolio/'+study.slug} className="pointer-events-auto py-2 text-sm font-medium underline underline-offset-4 hover:text-[#2347D9]">{study.name}</Link>)}</div>
           </div>
           {CANVA_CASE_STUDIES.map((study,i)=><div key={study.id} ref={el=>{projectRefs.current[i]=el}} inert style={{opacity:0}} className="cinematic-project-overlay cinematic-campaign pointer-events-none absolute inset-0 z-20 mx-auto flex w-full max-w-[1440px] flex-col justify-between px-5 pb-12 pt-24 md:px-12">
             <header className={i%2?'text-right':''}>
