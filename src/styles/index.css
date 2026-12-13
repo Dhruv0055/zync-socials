@@ -160,3 +160,21 @@ body {
   .cinematic-compact .cinematic-campaign .cinematic-campaign-title { font-size: clamp(1.25rem,4vw,2.2rem); }
   .cinematic-compact .cinematic-campaign .cinematic-description { font-size: .7rem; }
 }
+
+/* Open editorial design. Retain clear focus outlines and form underlines. */
+#main-content :is(a,button).rounded-full:not([aria-label]):not([role="tab"]) {
+  border-radius: 0;
+  box-shadow: none;
+}
+#main-content :is(a,button).rounded-full[class~="bg-[#2347D9]"],
+#main-content :is(a,button).rounded-full[class~="bg-[#171717]"] {
+  background: transparent;
+  color: #2347D9;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+#main-content :is(a,button).rounded-full:hover { color:#1B38B3; }
+#main-content .cinematic-skip { background:transparent; box-shadow:none; }
+#main-content .cinematic-project-footer { border-top:0; }
+#main-content .cinematic-campaign .cinematic-project-footer::before { display:none; }
+#main-content #hero button[class~="border"] { border:0; background:transparent; text-decoration:underline; text-underline-offset:.3em; }

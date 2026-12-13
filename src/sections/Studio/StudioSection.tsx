@@ -5,7 +5,6 @@ interface ProcessStep {
   number: string
   title: string
   description: string
-  image: string
   sheetTag: string
 }
 
@@ -15,7 +14,6 @@ const PROCESS_STEPS: ProcessStep[] = [
     title: 'Strategy',
     description:
       'Audience research, cultural positioning, and content architecture tailored to how people actually scroll and engage.',
-    image: '/assets/canva/zync-strategy.png',
     sheetTag: 'Brand Positioning & Brief',
   },
   {
@@ -23,7 +21,6 @@ const PROCESS_STEPS: ProcessStep[] = [
     title: 'Direction',
     description:
       'Visual moodboards, typography systems, set styling, and art direction that give every campaign a cohesive signature.',
-    image: '/assets/canva/artisans-toast.jpg',
     sheetTag: 'Moodboard & Visual Language',
   },
   {
@@ -31,7 +28,6 @@ const PROCESS_STEPS: ProcessStep[] = [
     title: 'Production',
     description:
       'End-to-end shoot coordination, creator casting, photography, and short-form video production.',
-    image: '/assets/canva/hazelwolf-wolf-reserve.png',
     sheetTag: 'Editorial Shoots & Reels',
   },
   {
@@ -39,7 +35,6 @@ const PROCESS_STEPS: ProcessStep[] = [
     title: 'Execution',
     description:
       'High-craft editing, grid curation, campaign rollouts, and community engagement that keep brands moving.',
-    image: '/assets/canva/zync-grid.jpg',
     sheetTag: 'Campaign Rollout & Growth',
   },
 ]
@@ -51,7 +46,7 @@ export function StudioSection() {
     <section
       id="studio"
       aria-labelledby="studio-heading"
-      className="border-t border-[#E1E3EB]/80 bg-[#F3F5FF]/45 py-20 md:py-28"
+      className="bg-transparent py-20 md:py-28"
     >
       <div className="mx-auto max-w-[1440px] px-5 md:px-12">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
@@ -78,14 +73,10 @@ export function StudioSection() {
                     aria-selected={isActive}
                     type="button"
                     onClick={() => setActiveStep(idx)}
-                    className={`w-full rounded-2xl border p-5 text-left transition-all ${
-                      isActive
-                        ? 'border-[#2347D9] bg-white shadow-md'
-                        : 'border-[#E1E3EB] bg-white/60 hover:bg-white'
-                    }`}
+                    className={`w-full py-4 text-left transition-colors ${isActive ? 'text-[#2347D9]' : 'text-[#62636C] hover:text-[#2347D9]'}`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-base font-bold text-[#171717]">
+                      <span className="text-xl font-bold">
                         <span className="mr-3 text-[#2347D9]">{step.number}</span>
                         {step.title}
                       </span>
@@ -111,55 +102,12 @@ export function StudioSection() {
             </div>
           </div>
 
-          {/* Right: Approved Floating Editorial Moodboard (overlapping sheets, no spheres/cubes) */}
-          <div className="relative flex min-h-[400px] items-center justify-center overflow-hidden lg:col-span-6 lg:min-h-[520px]">
-            <div className="relative h-[400px] w-full max-w-[480px] sm:h-[460px]">
-              {PROCESS_STEPS.map((step, idx) => {
-                const isSelected = activeStep === idx
-                const baseAngles = [-6, 4, -3, 5]
-                const baseOffsets = [
-                  { x: -24, y: -18 },
-                  { x: 26, y: -10 },
-                  { x: -16, y: 20 },
-                  { x: 18, y: 24 },
-                ]
-                const offset = baseOffsets[idx]
-
-                return (
-                  <motion.button
-                    key={step.number}
-                    type="button"
-                    onClick={() => setActiveStep(idx)}
-                    animate={{
-                      rotate: isSelected ? 0 : baseAngles[idx],
-                      x: isSelected ? 0 : offset.x,
-                      y: isSelected ? -8 : offset.y,
-                      scale: isSelected ? 1.03 : 0.94,
-                      zIndex: isSelected ? 30 : 10 + idx,
-                    }}
-                    transition={{ type: 'spring', stiffness: 220, damping: 24 }}
-                    className="absolute inset-6 overflow-hidden rounded-3xl border border-[#E1E3EB] bg-white p-3 text-left shadow-xl"
-                  >
-                    <div className="relative h-full w-full overflow-hidden rounded-2xl bg-[#F3F5FF]">
-                      <img
-                        src={step.image}
-                        alt={`${step.title} — ${step.sheetTag}`}
-                        loading="lazy"
-                        className="h-full w-full object-cover"
-                      />
-                      <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl bg-white/95 px-3.5 py-2 backdrop-blur-xs">
-                        <span className="text-xs font-bold text-[#171717]">
-                          {step.number} · {step.sheetTag}
-                        </span>
-                        <span className="text-[11px] font-semibold text-[#2347D9]">
-                          {step.title}
-                        </span>
-                      </div>
-                    </div>
-                  </motion.button>
-                )
-              })}
-            </div>
+          <div className="relative flex min-h-[290px] items-center justify-center lg:col-span-6 lg:min-h-[420px]" aria-live="polite">
+            <motion.div key={activeStep} initial={{opacity:0,y:30}} animate={{opacity:1,y:0}} transition={{duration:.55,ease:[.22,1,.36,1]}} className="w-full py-12">
+              <p className="text-sm font-semibold uppercase tracking-[.2em] text-[#2347D9]">{PROCESS_STEPS[activeStep].sheetTag}</p>
+              <div className="mt-5 text-[clamp(2.5rem,6.5vw,6rem)] font-bold leading-[.95] tracking-[-.06em] text-[#171717] break-words">{PROCESS_STEPS[activeStep].title}<span className="text-[#2347D9]">.</span></div>
+              <p className="mt-8 max-w-md text-lg leading-relaxed text-[#62636C]">{PROCESS_STEPS[activeStep].description}</p>
+            </motion.div>
           </div>
         </div>
       </div>

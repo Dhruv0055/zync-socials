@@ -6,7 +6,7 @@ export function TestimonialsSection() {
     <section
       id="testimonials"
       aria-labelledby="testimonials-heading"
-      className="border-t border-[#E1E3EB]/80 bg-white/45 py-20 md:py-28"
+      className="bg-transparent py-20 md:py-28"
     >
       <div className="mx-auto max-w-[1440px] px-5 md:px-12">
         <div>
@@ -26,13 +26,13 @@ export function TestimonialsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, delay: idx * 0.1 }}
-              className={`flex flex-col justify-between rounded-3xl border border-[#E1E3EB] bg-white p-7 md:p-10 ${
+              className={`flex flex-col justify-between py-6 md:py-10 ${
                 item.highlightStat ? 'lg:col-span-7' : 'lg:col-span-5'
               }`}
             >
               <div>
                 {item.highlightStat && (
-                  <div className="mb-6 inline-flex flex-col rounded-2xl bg-[#F3F5FF] p-5">
+                  <div className="mb-6 inline-flex flex-col">
                     <span className="text-5xl font-bold tracking-tight text-[#2347D9] md:text-6xl">
                       {item.highlightStat.value}
                     </span>

@@ -98,7 +98,7 @@ export function ContactSection({ preselectedPackage, onClearPackage }: ContactSe
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="border-t border-[#E1E3EB]/80 bg-[#F3F5FF]/40 py-20 md:py-28"
+      className="bg-transparent py-20 md:py-28"
     >
       <div className="mx-auto max-w-[1440px] px-5 md:px-12">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
@@ -128,10 +128,10 @@ export function ContactSection({ preselectedPackage, onClearPackage }: ContactSe
                       type="button"
                       aria-pressed={selected}
                       onClick={() => toggleService(service)}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-colors md:text-sm ${
+                      className={`inline-flex items-center gap-1.5 py-2 text-xs font-semibold transition-colors md:text-sm ${
                         selected
-                          ? 'bg-[#2347D9] text-white'
-                          : 'bg-[#F3F5FF] text-[#171717] hover:bg-[#B4C1FF]/40'
+                          ? 'text-[#2347D9] underline underline-offset-4'
+                          : 'text-[#62636C] hover:text-[#2347D9]'
                       }`}
                     >
                       {selected && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -149,7 +149,7 @@ export function ContactSection({ preselectedPackage, onClearPackage }: ContactSe
             </div>
 
             {/* Direct Contact Details */}
-            <div className="mt-10 space-y-3 rounded-2xl border border-[#E1E3EB] bg-[#F3F5FF] p-6 text-sm">
+            <div className="mt-10 space-y-3 text-sm">
               <p className="font-bold text-[#171717]">Zync Socials — Surat, Gujarat, India</p>
               <p>
                 <span className="text-[#62636C]">Email: </span>
@@ -190,10 +190,10 @@ export function ContactSection({ preselectedPackage, onClearPackage }: ContactSe
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-3xl border border-[#E1E3EB] bg-white p-6 shadow-sm md:p-10"
+              className="py-4"
             >
               {selectedPackage && (
-                <div className="mb-6 flex items-center justify-between rounded-2xl bg-[#F3F5FF] px-4 py-3 text-sm">
+                <div className="mb-6 flex items-center justify-between py-3 text-sm">
                   <span>
                     Selected package: <strong className="text-[#2347D9]">{selectedPackage}</strong>
                   </span>
@@ -223,7 +223,7 @@ export function ContactSection({ preselectedPackage, onClearPackage }: ContactSe
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Your name"
-                    className="mt-1.5 w-full rounded-xl border border-[#E1E3EB] bg-white px-4 py-3 text-sm text-[#171717] focus:border-[#2347D9] focus:outline-none"
+                    className="mt-1.5 w-full border-0 border-b border-[#62636C]/45 bg-transparent px-0 py-3 text-sm text-[#171717] focus:border-[#2347D9] focus:outline-none"
                   />
                   {errors.fullName && (
                     <p className="mt-1 text-xs font-medium text-red-600">{errors.fullName}</p>
@@ -242,7 +242,7 @@ export function ContactSection({ preselectedPackage, onClearPackage }: ContactSe
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@brand.com"
-                    className="mt-1.5 w-full rounded-xl border border-[#E1E3EB] bg-white px-4 py-3 text-sm text-[#171717] focus:border-[#2347D9] focus:outline-none"
+                    className="mt-1.5 w-full border-0 border-b border-[#62636C]/45 bg-transparent px-0 py-3 text-sm text-[#171717] focus:border-[#2347D9] focus:outline-none"
                   />
                   {errors.email && (
                     <p className="mt-1 text-xs font-medium text-red-600">{errors.email}</p>
@@ -260,7 +260,7 @@ export function ContactSection({ preselectedPackage, onClearPackage }: ContactSe
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 ..."
-                    className="mt-1.5 w-full rounded-xl border border-[#E1E3EB] bg-white px-4 py-3 text-sm text-[#171717] focus:border-[#2347D9] focus:outline-none"
+                    className="mt-1.5 w-full border-0 border-b border-[#62636C]/45 bg-transparent px-0 py-3 text-sm text-[#171717] focus:border-[#2347D9] focus:outline-none"
                   />
                 </div>
 
@@ -275,7 +275,7 @@ export function ContactSection({ preselectedPackage, onClearPackage }: ContactSe
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="Brand name"
-                    className="mt-1.5 w-full rounded-xl border border-[#E1E3EB] bg-white px-4 py-3 text-sm text-[#171717] focus:border-[#2347D9] focus:outline-none"
+                    className="mt-1.5 w-full border-0 border-b border-[#62636C]/45 bg-transparent px-0 py-3 text-sm text-[#171717] focus:border-[#2347D9] focus:outline-none"
                   />
                 </div>
 
@@ -288,7 +288,7 @@ export function ContactSection({ preselectedPackage, onClearPackage }: ContactSe
                     name="budget"
                     value={budget}
                     onChange={(e) => setBudget(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-[#E1E3EB] bg-white px-4 py-3 text-sm text-[#171717] focus:border-[#2347D9] focus:outline-none"
+                    className="mt-1.5 w-full border-0 border-b border-[#62636C]/45 bg-transparent px-0 py-3 text-sm text-[#171717] focus:border-[#2347D9] focus:outline-none"
                   >
                     <option value="">Select a range (optional)</option>
                     <option value="Under ₹50,000 / month">Under ₹50,000 / month</option>
@@ -312,7 +312,7 @@ export function ContactSection({ preselectedPackage, onClearPackage }: ContactSe
                     value={details}
                     onChange={(e) => setDetails(e.target.value)}
                     placeholder="Tell us about your brand, timeline, and goals..."
-                    className="mt-1.5 w-full rounded-xl border border-[#E1E3EB] bg-white px-4 py-3 text-sm text-[#171717] focus:border-[#2347D9] focus:outline-none"
+                    className="mt-1.5 w-full border-0 border-b border-[#62636C]/45 bg-transparent px-0 py-3 text-sm text-[#171717] focus:border-[#2347D9] focus:outline-none"
                   />
                   {errors.details && (
                     <p className="mt-1 text-xs font-medium text-red-600">{errors.details}</p>
@@ -335,7 +335,7 @@ export function ContactSection({ preselectedPackage, onClearPackage }: ContactSe
               {readyToSend && (
                 <div
                   role="status"
-                  className="mt-6 rounded-2xl border border-[#2347D9]/30 bg-[#F3F5FF] p-5"
+                  className="mt-6 py-5"
                 >
                   <p className="text-sm font-bold text-[#171717]">
                     Your enquiry is validated and ready to send:

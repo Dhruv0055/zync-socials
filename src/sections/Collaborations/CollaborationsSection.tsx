@@ -30,7 +30,7 @@ export function CollaborationsSection() {
     <section
       id="collaborations"
       aria-labelledby="collaborations-heading"
-      className="border-t border-[#E1E3EB]/80 bg-white/55 py-20 md:py-28"
+      className="bg-transparent py-20 md:py-28"
     >
       <div className="mx-auto max-w-[1440px] px-5 md:px-12">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -47,17 +47,17 @@ export function CollaborationsSection() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 text-xs text-[#62636C]">
-            <span className="rounded-full bg-[#F3F5FF] px-3.5 py-1.5 font-semibold text-[#2347D9]">
+            <span className="font-semibold text-[#2347D9]">
               43 Creator Collaborations
             </span>
-            <span className="rounded-full border border-[#E1E3EB] px-3.5 py-1.5 font-medium text-[#171717]">
+            <span className="font-medium text-[#171717]">
               + Direct Agency Clients
             </span>
           </div>
         </div>
 
         {/* Direct Agency Clients Callout */}
-        <div className="mt-8 rounded-2xl border border-[#E1E3EB] bg-[#F3F5FF] p-5">
+        <div className="mt-8 py-3">
           <p className="text-[11px] font-bold tracking-[0.14em] text-[#2347D9] uppercase">
             Direct Agency &amp; Creative Direction Clients
           </p>
@@ -65,7 +65,7 @@ export function CollaborationsSection() {
             {DIRECT_CLIENT_NAMES.map((client) => (
               <span
                 key={client}
-                className="rounded-full border border-[#E1E3EB] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#171717]"
+                className="text-sm font-semibold text-[#171717]"
               >
                 {client}
               </span>
@@ -82,9 +82,9 @@ export function CollaborationsSection() {
             {CREATOR_COLLABORATIONS.map((brand) => (
               <div
                 key={brand.name}
-                className="flex min-h-[76px] flex-col items-center justify-center rounded-2xl border border-[#E1E3EB] bg-white px-4 py-3 text-center"
+                className="flex min-h-[76px] flex-col items-center justify-center px-2 py-3 text-center"
               >
-                <span className="text-sm font-bold text-[#171717]">{brand.name}</span>
+                <span className="text-lg font-bold text-[#171717]">{brand.name}</span>
                 <span className="mt-0.5 text-[10px] font-medium text-[#62636C]">
                   {brand.category}
                 </span>
@@ -94,7 +94,7 @@ export function CollaborationsSection() {
         ) : (
           /* InfiniteSliderVertical: 5 cols desktop, 3 cols tablet, 2 cols mobile */
           <div
-            className="relative mt-10 h-[420px] overflow-hidden rounded-3xl border border-[#E1E3EB] bg-[#F3F5FF]/40 px-3 md:h-[480px] md:px-5"
+            className="relative mt-10 h-[420px] overflow-hidden px-3 md:h-[480px] md:px-5"
             aria-label="Creator brand collaborations slider"
           >
             {/* Top & Bottom subtle gradient masks */}
@@ -127,9 +127,9 @@ export function CollaborationsSection() {
                           {colItems.map((brand) => (
                             <div
                               key={`${dup}-${brand.name}`}
-                              className="flex min-h-[82px] flex-col items-center justify-center rounded-2xl border border-[#E1E3EB] bg-white px-4 py-4 text-center shadow-xs transition-colors hover:border-[#2347D9]"
+                              className="flex min-h-[82px] flex-col items-center justify-center px-2 py-4 text-center transition-colors hover:text-[#2347D9]"
                             >
-                              <span className="text-sm font-bold tracking-tight text-[#171717]">
+                              <span className="text-lg font-bold tracking-tight text-[#171717]">
                                 {brand.name}
                               </span>
                               <span className="mt-1 text-[10px] font-medium text-[#62636C]">

@@ -7,7 +7,7 @@ export function TeamSection() {
     <section
       id="team"
       aria-labelledby="team-heading"
-      className="border-t border-[#E1E3EB]/80 bg-white/50 py-20 md:py-28"
+      className="bg-transparent py-20 md:py-28"
     >
       <div className="mx-auto max-w-[1440px] px-5 md:px-12">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -33,16 +33,16 @@ export function TeamSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, delay: idx * 0.08 }}
-              className="group flex flex-col justify-between rounded-3xl border border-[#E1E3EB] bg-white p-6 transition-shadow hover:shadow-xl md:p-7"
+              className="group flex flex-col justify-between py-4"
             >
               <div>
-                <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-2xl border border-[#E1E3EB] bg-[#F3F5FF]">
+                <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden">
                   {member.portraitUrl ? (
                     <img
                       src={member.portraitUrl}
                       alt={`${member.name} — ${member.role}`}
                       loading="lazy"
-                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                      className="h-full w-full object-contain object-top transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   ) : (
                     <>
@@ -52,7 +52,7 @@ export function TeamSection() {
                       >
                         {member.initials}
                       </span>
-                      <span className="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-medium text-[#62636C]">
+                      <span className="absolute bottom-3 left-3 text-[11px] font-medium text-[#62636C]">
                         Studio portrait pending
                       </span>
                     </>
@@ -71,7 +71,7 @@ export function TeamSection() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={`${member.name} on Instagram (${member.instagram})`}
-                    className="inline-flex items-center gap-1 rounded-full border border-[#E1E3EB] px-3 py-1 text-xs font-medium text-[#171717] transition-colors hover:border-[#2347D9] hover:text-[#2347D9]"
+                    className="inline-flex items-center gap-1 underline underline-offset-4 text-xs font-medium text-[#171717] transition-colors hover:border-[#2347D9] hover:text-[#2347D9]"
                   >
                     {member.instagram}
                     <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -85,7 +85,7 @@ export function TeamSection() {
                 {member.expertise.map((skill) => (
                   <span
                     key={skill}
-                    className="rounded-full bg-[#F3F5FF] px-3 py-1 text-xs font-medium text-[#171717]"
+                    className="text-xs font-medium text-[#171717]"
                   >
                     {skill}
                   </span>

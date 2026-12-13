@@ -11,7 +11,7 @@ export function PackagesSection({ onSelectPackage }: PackagesSectionProps) {
     <section
       id="packages"
       aria-labelledby="packages-heading"
-      className="border-t border-[#E1E3EB]/80 bg-[#F3F5FF]/40 py-20 md:py-28"
+      className="bg-transparent py-20 md:py-28"
     >
       <div className="mx-auto max-w-[1440px] px-5 md:px-12">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -29,7 +29,7 @@ export function PackagesSection({ onSelectPackage }: PackagesSectionProps) {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-3">
           {PACKAGES.map((pkg, idx) => (
             <motion.article
               key={pkg.id}
@@ -37,17 +37,13 @@ export function PackagesSection({ onSelectPackage }: PackagesSectionProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, delay: idx * 0.08 }}
-              className={`flex flex-col justify-between rounded-3xl border p-7 transition-shadow hover:shadow-xl md:p-8 ${
-                pkg.featured
-                  ? 'border-[#2347D9] bg-white shadow-lg'
-                  : 'border-[#E1E3EB] bg-white'
-              }`}
+              className="flex flex-col justify-between py-6 lg:px-4"
             >
               <div>
                 <div className="flex items-center justify-between">
                   <h3 className="text-2xl font-bold tracking-tight text-[#171717]">{pkg.name}</h3>
                   {pkg.featured && (
-                    <span className="rounded-full bg-[#2347D9] px-3 py-1 text-[11px] font-bold text-white uppercase">
+                    <span className="text-[11px] font-bold text-[#2347D9] uppercase">
                       Most Popular
                     </span>
                   )}

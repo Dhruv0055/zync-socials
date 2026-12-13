@@ -17,7 +17,7 @@ export function ServicesSection() {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="border-t border-[#E1E3EB]/80 bg-transparent py-20 md:py-28"
+      className="bg-transparent py-20 md:py-28"
     >
       <div className="mx-auto max-w-[1440px] px-5 md:px-12">
         <div className="max-w-2xl">
@@ -83,7 +83,7 @@ export function ServicesSection() {
                             {service.inclusions.map((inc) => (
                               <span
                                 key={inc}
-                                className="rounded-full bg-[#F3F5FF] px-3 py-1 text-xs font-medium text-[#171717]"
+                                className="text-xs font-medium text-[#62636C]"
                               >
                                 {inc}
                               </span>
@@ -98,41 +98,17 @@ export function ServicesSection() {
             })}
           </div>
 
-          {/* Right: Distinct Dynamic Artwork Preview */}
           <div className="lg:sticky lg:top-28 lg:col-span-6">
-            <div className="overflow-hidden rounded-3xl border border-[#E1E3EB] bg-[#F3F5FF] p-4 md:p-6">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeService.id}
-                  initial={{ opacity: 0, clipPath: 'inset(12% 0 0 0)', scale: 0.98 }}
-                  animate={{ opacity: 1, clipPath: 'inset(0% 0 0 0)', scale: 1 }}
-                  exit={{ opacity: 0, clipPath: 'inset(0 0 12% 0)', scale: 0.98 }}
-                  transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-                  className="overflow-hidden rounded-2xl bg-white shadow-md"
-                >
-                  <div className="aspect-[4/3] w-full overflow-hidden">
-                    <img
-                      src={activeService.previewImage}
-                      alt={activeService.previewCaption}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="flex items-center justify-between gap-4 p-5">
-                    <div>
-                      <span className="text-[11px] font-bold tracking-wider text-[#2347D9] uppercase">
-                        {activeService.accentTag}
-                      </span>
-                      <p className="mt-1 text-sm font-semibold text-[#171717]">
-                        {activeService.previewCaption}
-                      </p>
-                    </div>
-                    <span className="rounded-full bg-[#F3F5FF] px-3 py-1 text-xs font-bold text-[#2347D9]">
-                      {activeService.number}
-                    </span>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
+            <AnimatePresence mode="wait">
+              <motion.div key={activeService.id}
+                initial={{opacity:0,x:28}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-18}}
+                transition={{duration:.4,ease:[.22,1,.36,1]}} className="py-8">
+                <p className="text-sm font-semibold uppercase tracking-[.18em] text-[#2347D9]">{activeService.accentTag}</p>
+                <h3 className="mt-5 break-words text-[clamp(2.6rem,5.8vw,5.6rem)] font-bold leading-[.96] tracking-[-.055em] text-[#171717]">{activeService.title}<span className="text-[#2347D9]">.</span></h3>
+                <p className="mt-7 max-w-lg text-base leading-relaxed text-[#62636C]">{activeService.summary}</p>
+                <ul className="mt-8 space-y-2 text-sm text-[#171717]">{activeService.inclusions.map(item=><li key={item}><span className="mr-3 text-[#2347D9]">—</span>{item}</li>)}</ul>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </div>
