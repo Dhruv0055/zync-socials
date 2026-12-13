@@ -95,7 +95,7 @@ export function ProjectDetailPage() {
             <img
               src={study.coverImage}
               alt={`${study.name} flagship visual`}
-              className="h-full max-h-[620px] w-full object-cover"
+              className="h-full max-h-[620px] w-full object-contain"
             />
           </motion.div>
 
@@ -172,7 +172,7 @@ export function ProjectDetailPage() {
                     src={img.url}
                     alt={`${study.name} — ${img.caption}`}
                     loading="lazy"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-contain"
                   />
                 </div>
                 <figcaption className="p-4 text-xs font-semibold text-[#171717]">

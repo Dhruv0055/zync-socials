@@ -49,9 +49,9 @@ export function GlobalAnimatedBackground({webglSupported}:{webglSupported:boolea
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-[4] overflow-hidden"
     >
-      {!webglSupported && (
+      {(
         <div
-          className="absolute inset-0"
+          className="absolute inset-0" data-render-mode={webglSupported ? 'webgl-underlay' : 'css-background'}
           style={{
             background:
               'radial-gradient(60% 55% at 50% 45%, #FFFFFF 0%, rgba(255,255,255,0.6) 55%, transparent 100%), radial-gradient(50% 50% at 78% 68%, rgba(180,193,255,0.34) 0%, rgba(243,245,255,0.5) 55%, #FAFAFC 100%)',

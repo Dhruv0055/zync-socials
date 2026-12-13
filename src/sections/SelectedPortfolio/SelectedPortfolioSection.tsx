@@ -14,15 +14,14 @@ export function SelectedPortfolioSection() {
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
             <span className="text-xs font-bold tracking-[0.16em] text-[#2347D9] uppercase">
-              03 / SIX ORIGINAL SHOWCASES
+              03 / PROJECT INDEX
             </span>
             <h2 id="selected-portfolio-heading" className="section-display mt-2 text-[#171717]">
-              Six different worlds.
+              Explore every project.
             </h2>
           </div>
           <p className="max-w-md text-sm text-[#62636C] md:text-base">
-            Editorial project showcases from the Zync Socials Canva portfolio. Select any project
-            to explore its full brief, brand personality, and campaign artwork.
+            Choose a project to see the original brief, brand personality and complete campaign artwork.
           </p>
         </div>
 
@@ -48,7 +47,7 @@ export function SelectedPortfolioSection() {
                   className="flex h-full flex-col justify-between"
                 >
                   <div
-                    className={`relative w-full overflow-hidden bg-[#E1E3EB] ${
+                    className={`relative w-full overflow-hidden bg-[#F3F5FF] ${
                       isWide ? 'aspect-[16/10]' : 'aspect-[4/4]'
                     }`}
                   >
@@ -56,7 +55,7 @@ export function SelectedPortfolioSection() {
                       src={study.coverImage}
                       alt={`${study.name} — ${study.category}`}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      className="h-full w-full object-contain transition-transform duration-500 "
                     />
                     {/* Secondary creative subtle reveal on hover */}
                     <img
@@ -64,7 +63,7 @@ export function SelectedPortfolioSection() {
                       alt=""
                       aria-hidden="true"
                       loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-95"
+                      className="absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-500 group-hover:opacity-95"
                     />
                     <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-[#171717] shadow-xs">
                       {study.number}

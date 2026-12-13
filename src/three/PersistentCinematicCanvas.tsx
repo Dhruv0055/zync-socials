@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useMemo } from 'react'
+import { Suspense, useEffect, useMemo, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import type { HeroArtworkItem } from '../data/canvaPortfolio'
@@ -108,13 +108,24 @@ export function PersistentCinematicCanvas({
   isMobile,
   onSelectCard,
   onHoverCard,
+  onReady,
+  onFailure,
 }: PersistentCinematicCanvasProps) {
+  const [inStage,setInStage] = useState(true)
+  useEffect(() => {
+    const hero = document.getElementById('hero')
+    if (!hero) return
+    const observer = new IntersectionObserver(([entry]) => setInStage(entry.isIntersecting))
+    observer.observe(hero)
+    return () => observer.disconnect()
+  }, [])
   return (
     <div
       data-testid="persistent-cinematic-canvas"
-      className="pointer-events-none fixed inset-0 z-[5]"
+      className={`pointer-events-none fixed inset-0 z-[5] transition-opacity duration-500 ${inStage ? "opacity-100" : "opacity-0"}`}
     >
       <Canvas
+        frameloop={inStage ? "always" : "never"}
         dpr={isMobile ? 1 : [1, 1.25]}
         camera={{ position: [0, 0, 9.2], fov: 38, near: 0.1, far: 50 }}
         eventSource={typeof document !== 'undefined' ? document.body : undefined}

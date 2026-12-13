@@ -42,11 +42,11 @@ const FRAGMENT_SHADER = `
     vec2 waveCenter = vec2(0.68 + driftX, 0.36 + driftY - uServiceOffset * 0.18) + pointerShift * 0.6;
     float waveDist = length((uv - waveCenter) * aspect);
     float organic = sin(uv.x * 4.5 + uTime * 0.08) * cos(uv.y * 3.8 + uScroll * 2.0) * 0.11;
-    float diffusedWave = smoothstep(0.95, 0.05, waveDist + organic);
+    float diffusedWave = (1.0 - smoothstep(0.05, 0.95, waveDist + organic));
 
     vec2 centerSpotlight = vec2(0.5 + pointerShift.x * 0.45, 0.5 + pointerShift.y * 0.35);
     float spotDist = length((uv - centerSpotlight) * aspect);
-    float centralBloom = smoothstep(0.62, 0.0, spotDist);
+    float centralBloom = (1.0 - smoothstep(0.0, 0.62, spotDist));
 
     float grain = fastGrain(gl_FragCoord.xy + fract(uTime * 0.02));
     float stippleMask = (0.25 + diffusedWave * 0.75) * (grain * 0.032);

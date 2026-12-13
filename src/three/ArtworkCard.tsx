@@ -34,7 +34,7 @@ export function ArtworkCard({
 }: ArtworkCardProps) {
   const groupRef = useRef<THREE.Group>(null)
   const backingMatRef = useRef<THREE.MeshStandardMaterial>(null)
-  const frontMatRef = useRef<THREE.MeshStandardMaterial>(null)
+  const frontMatRef = useRef<THREE.MeshBasicMaterial>(null)
   const hoverAmount = useRef(0)
 
   const texture = useTexture(item.imageUrl)
@@ -101,7 +101,7 @@ export function ArtworkCard({
     _hoverQuat.setFromEuler(_hoverEuler)
     group.quaternion.copy(_targetQuat).multiply(_hoverQuat)
 
-    const cardWidth = Math.min(scale, 3.35 / aspectRatio) * mobileScale * (1 + hoverAmount.current * 0.025)
+    const cardWidth = Math.min(scale, 3.05 / aspectRatio) * mobileScale * (1 + hoverAmount.current * 0.025)
     const cardHeight = cardWidth * aspectRatio
     group.scale.set(cardWidth, cardHeight, 1)
 
@@ -156,13 +156,12 @@ export function ArtworkCard({
       </mesh>
 
       <mesh geometry={planeGeometry} position={[0, 0, 0.02]}>
-        <meshStandardMaterial
+        <meshBasicMaterial
           ref={frontMatRef}
           transparent
           depthWrite={false}
+          toneMapped={false}
           map={texture}
-          roughness={0.48}
-          metalness={0.02}
         />
       </mesh>
     </group>
