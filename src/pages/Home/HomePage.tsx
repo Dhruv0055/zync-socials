@@ -3,7 +3,6 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import gsap from 'gsap'
 import { BEAT_ANCHORS, motionDirectorState } from '../../animation/MotionDirector'
 import { CLIENT_LOGOS } from '../../data/clientLogos'
-import { TESTIMONIALS } from '../../data/testimonials'
 import { GlobalAnimatedBackground } from '../../components/layout/GlobalAnimatedBackground'
 import { PersistentCinematicCanvas } from '../../three/PersistentCinematicCanvas'
 import { CinematicPortfolioStage } from '../../sections/Hero/CinematicPortfolioStage'
@@ -125,12 +124,8 @@ export function HomePage() {
       <main id="main-content" className="relative z-10">
         <CinematicPortfolioStage mode="intro" webglSupported={webglSupported}
           reducedMotion={reducedMotion} isMobile={isMobile} activeDot={activeDot} />
-        <TeamSection />
-        <ServicesSection />
-        <CollaborationsSection />
-        <TestimonialsSection />
         <section id="client-work" className="client-marquee-section py-24"><div className="mx-auto max-w-[1440px] px-5 md:px-12">
-          <p className="text-sm font-semibold uppercase tracking-[.16em] text-[#2347D9]">Client &amp; Collaborations</p>
+          <p className="text-sm font-semibold uppercase tracking-[.16em] text-[#2347D9]">Selected client &amp; individual work</p>
           <h2 className="section-display mt-3">These are the brands Hasti has worked for.</h2>
           </div><div className="client-marquee" aria-label="Original brand logos from the client portfolio">
             {[CLIENT_LOGOS.slice(0,13),CLIENT_LOGOS.slice(13)].map((row,i)=>
@@ -152,15 +147,11 @@ export function HomePage() {
         <CinematicPortfolioStage mode="campaigns" webglSupported={webglSupported}
           reducedMotion={reducedMotion} isMobile={isMobile} activeDot={activeDot} />
         <SelectedPortfolioSection />
+        <ServicesSection />
+        <CollaborationsSection />
+        <TestimonialsSection />
+        <TeamSection />
         <CreativeCapabilitiesSection />
-        <section id="insights" aria-labelledby="insights-heading" className="mx-auto max-w-[1440px] px-5 py-20 md:px-12 md:py-28">
-          <h2 id="insights-heading" className="section-display">Insights</h2>
-          {TESTIMONIALS[0].highlightStat && <div className="mt-10">
-            <p className="text-[clamp(4rem,12vw,10rem)] font-bold leading-none tracking-[-.07em] text-[#2347D9]">{TESTIMONIALS[0].highlightStat.value}</p>
-            <p className="mt-4 text-xl">{TESTIMONIALS[0].highlightStat.label}</p>
-            <p className="mt-2 text-sm text-[#62636C]">{TESTIMONIALS[0].highlightStat.attribution}</p>
-          </div>}
-        </section>
         <PackagesSection onSelectPackage={handleSelectPackage} />
 
         <ContactSection
