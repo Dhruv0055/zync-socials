@@ -24,7 +24,7 @@ interface FormErrors {
 }
 
 export function ContactSection({ preselectedPackage, onClearPackage }: ContactSectionProps) {
-  const [selectedServices, setSelectedServices] = useState<string[]>(['Branding'])
+  const [selectedServices, setSelectedServices] = useState<string[]>([])
   const [selectedPackage, setSelectedPackage] = useState<string>('')
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
@@ -38,13 +38,13 @@ export function ContactSection({ preselectedPackage, onClearPackage }: ContactSe
   useEffect(() => {
     if (preselectedPackage) {
       setSelectedPackage(preselectedPackage)
-      if (!selectedServices.includes('Social Media')) {
-        setSelectedServices((prev) => [...prev, 'Social Media'])
-      }
+      setReadyToSend(false)
+      setSelectedServices((prev) => prev.includes('Social Media') ? prev : [...prev, 'Social Media'])
     }
   }, [preselectedPackage])
 
   const toggleService = (service: string) => {
+    setReadyToSend(false)
     setSelectedServices((prev) =>
       prev.includes(service) ? prev.filter((s) => s !== service) : [...prev, service],
     )
@@ -189,6 +189,7 @@ export function ContactSection({ preselectedPackage, onClearPackage }: ContactSe
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
+              onChange={() => setReadyToSend(false)}
               noValidate
               className="py-4"
             >
@@ -201,6 +202,7 @@ export function ContactSection({ preselectedPackage, onClearPackage }: ContactSe
                     type="button"
                     onClick={() => {
                       setSelectedPackage('')
+                      setReadyToSend(false)
                       onClearPackage()
                     }}
                     className="text-xs font-semibold text-[#62636C] hover:text-[#171717]"
@@ -325,10 +327,10 @@ export function ContactSection({ preselectedPackage, onClearPackage }: ContactSe
                   type="submit"
                   className="inline-flex items-center justify-center rounded-full bg-[#2347D9] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#1B38B3]"
                 >
-                  Prepare Enquiry
+                  Preview enquiry
                 </button>
                 <span className="text-xs text-[#62636C]">
-                  Direct dispatch via Email or WhatsApp (no third-party tracking).
+                  Review your details, then choose email or WhatsApp. Nothing is sent automatically.
                 </span>
               </div>
 
@@ -338,8 +340,9 @@ export function ContactSection({ preselectedPackage, onClearPackage }: ContactSe
                   className="mt-6 py-5"
                 >
                   <p className="text-sm font-bold text-[#171717]">
-                    Your enquiry is validated and ready to send:
+                    Review your enquiry before sending:
                   </p>
+                  <pre className="mt-3 whitespace-pre-wrap break-words border border-[#E1E3EB] bg-white p-4 font-sans text-sm leading-relaxed">{buildSummaryText()}</pre>
                   <div className="mt-3 flex flex-wrap gap-3">
                     <a
                       href={mailtoHref}
