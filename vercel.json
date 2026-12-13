@@ -1,6 +1,38 @@
 {
   "rewrites": [
     {
+      "source": "/archive",
+      "destination": "/route-pages/archive.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/route-pages/contact.html"
+    },
+    {
+      "source": "/portfolio/zync-socials",
+      "destination": "/route-pages/portfolio/zync-socials.html"
+    },
+    {
+      "source": "/portfolio/the-artisans-table",
+      "destination": "/route-pages/portfolio/the-artisans-table.html"
+    },
+    {
+      "source": "/portfolio/nuno-clothing",
+      "destination": "/route-pages/portfolio/nuno-clothing.html"
+    },
+    {
+      "source": "/portfolio/hazelwolf",
+      "destination": "/route-pages/portfolio/hazelwolf.html"
+    },
+    {
+      "source": "/portfolio/solevo",
+      "destination": "/route-pages/portfolio/solevo.html"
+    },
+    {
+      "source": "/portfolio/jk-shah-classes",
+      "destination": "/route-pages/portfolio/jk-shah-classes.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
