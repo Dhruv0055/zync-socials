@@ -11,8 +11,7 @@ export function CameraController({
 }) {
   const { camera } = useThree()
 
-  useFrame((_, delta) => {
-    const dt = Math.min(0.05, delta)
+  useFrame(() => {
     const kf = sampleCameraKeyframe(motionDirectorState.cinematicProgress)
     const px = reducedMotion || isMobile ? 0 : motionDirectorState.pointerX
     const py = reducedMotion || isMobile ? 0 : motionDirectorState.pointerY
@@ -21,14 +20,13 @@ export function CameraController({
     const targetY = kf.y + py * 0.08
     const targetZ = kf.z
 
-    camera.position.x = THREE.MathUtils.damp(camera.position.x, targetX, 6.5, dt)
-    camera.position.y = THREE.MathUtils.damp(camera.position.y, targetY, 6.5, dt)
-    camera.position.z = THREE.MathUtils.damp(camera.position.z, targetZ, 6.5, dt)
-
+    camera.position.set(targetX, targetY, targetZ)
     if (camera instanceof THREE.PerspectiveCamera) {
-      const nextFov = THREE.MathUtils.damp(camera.fov, kf.fov, 6.0, dt)
-      if (Math.abs(nextFov - camera.fov) > 0.01) {
-        camera.fov = nextFov
+      const fov = THREE.MathUtils.radToDeg(2 * Math.atan(
+        Math.tan(THREE.MathUtils.degToRad(kf.fov / 2)) * Math.max(1, 1.62 / camera.aspect)
+      ))
+      if (Math.abs(fov - camera.fov) > 0.01) {
+        camera.fov = fov
         camera.updateProjectionMatrix()
       }
     }
