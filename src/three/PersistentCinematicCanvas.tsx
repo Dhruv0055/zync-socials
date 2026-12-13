@@ -9,7 +9,6 @@ import { CameraController } from './CameraController'
 import { SceneLighting } from './SceneLighting'
 import {
   createUnitArtworkPlaneGeometry,
-  createUnitCardBackingGeometry,
 } from './roundedCardGeometry'
 
 declare global {
@@ -65,15 +64,13 @@ function CinematicSceneContent({
     canvas.addEventListener('webglcontextlost', lost)
     return () => canvas.removeEventListener('webglcontextlost', lost)
   }, [gl, onFailure])
-  const backingGeometry = useMemo(() => createUnitCardBackingGeometry(), [])
   const planeGeometry = useMemo(() => createUnitArtworkPlaneGeometry(), [])
 
   useEffect(() => {
     return () => {
-      backingGeometry.dispose()
       planeGeometry.dispose()
     }
-  }, [backingGeometry, planeGeometry])
+  }, [planeGeometry])
 
   return (
     <>
@@ -89,7 +86,6 @@ function CinematicSceneContent({
               key={item.id}
               item={item}
               index={idx}
-              backingGeometry={backingGeometry}
               planeGeometry={planeGeometry}
               reducedMotion={reducedMotion}
               isMobile={isMobile}

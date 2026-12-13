@@ -47,7 +47,7 @@ export function createUnitCardBackingGeometry(): THREE.ExtrudeGeometry {
  * so textures map edge-to-edge without distortion.
  */
 export function createUnitArtworkPlaneGeometry(): THREE.ShapeGeometry {
-  const shape = createRoundedRectShape(0.985, 0.985, 0.06)
+  const shape = createRoundedRectShape(1, 1, 0)
   const geometry = new THREE.ShapeGeometry(shape, 6)
 
   const pos = geometry.attributes.position
@@ -55,8 +55,8 @@ export function createUnitArtworkPlaneGeometry(): THREE.ShapeGeometry {
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i)
     const y = pos.getY(i)
-    uv[i * 2] = (x + 0.4925) / 0.985
-    uv[i * 2 + 1] = (y + 0.4925) / 0.985
+    uv[i * 2] = x + 0.5
+    uv[i * 2 + 1] = y + 0.5
   }
   geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2))
   return geometry

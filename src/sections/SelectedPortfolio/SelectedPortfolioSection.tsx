@@ -35,7 +35,7 @@ export function SelectedPortfolioSection() {
       ref={sectionRef}
       data-motion-entry="scroll-linked"
       aria-labelledby="selected-portfolio-heading"
-      className="relative bg-[#FAF9F8]/55 py-16 md:py-24"
+      className="relative bg-transparent py-16 md:py-24"
     >
       <div className="mx-auto max-w-[1440px] px-5 md:px-12">
         <div data-index-intro className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -53,16 +53,15 @@ export function SelectedPortfolioSection() {
         </div>
 
         {/* Mixed Editorial Exhibition Layout (Landscape & Portrait) */}
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-12">
+        <div className="mt-12 grid grid-cols-1 gap-x-12 gap-y-16 md:grid-cols-12">
           {CANVA_CASE_STUDIES.map((study, idx) => {
             const isWide = idx === 0 || idx === 3 || idx === 5
-            const secondaryImg = study.galleryImages[1]?.url ?? study.gridImage
 
             return (
               <article
                 key={study.id}
                 data-index-card
-                className={`group relative overflow-hidden rounded-3xl border border-[#E1E3EB] bg-white transition-shadow hover:shadow-xl ${
+                className={`group relative ${
                   isWide ? 'md:col-span-7' : 'md:col-span-5'
                 }`}
               >
@@ -71,28 +70,20 @@ export function SelectedPortfolioSection() {
                   className="flex h-full flex-col justify-between"
                 >
                   <div
-                    className={`relative w-full overflow-hidden bg-[#F3F5FF] ${
+                    className={`relative w-full ${
                       isWide ? 'aspect-[16/10]' : 'aspect-[4/4]'
                     }`}
                   >
                     <img
-                      src={study.coverImage}
-                      alt={`${study.name} — ${study.category}`}
+                      src={study.gridImage}
+                      alt={`${study.name} — complete social media grid`}
                       loading="lazy"
                       className="h-full w-full object-contain transition-transform duration-500 "
-                    />
-                    {/* Secondary creative subtle reveal on hover */}
-                    <img
-                      src={secondaryImg}
-                      alt=""
-                      aria-hidden="true"
-                      loading="lazy"
-                      className="absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-500 group-hover:opacity-95"
                     />
  
                   </div>
 
-                  <div className="flex flex-1 flex-col justify-between p-6 md:p-7">
+                  <div className="flex flex-1 flex-col justify-between pt-5 pb-8">
                     <div>
                       <p className="text-xs font-semibold tracking-wider text-[#2347D9] uppercase">
                         {study.category}
@@ -103,18 +94,9 @@ export function SelectedPortfolioSection() {
                       <p className="mt-2 line-clamp-2 text-sm text-[#62636C]">{study.objective}</p>
                     </div>
 
-                    <div className="mt-5 flex items-center justify-between border-t border-[#E1E3EB] pt-4">
-                      <div className="flex flex-wrap gap-1.5">
-                        {study.personality.slice(0, 3).map((trait) => (
-                          <span
-                            key={trait}
-                            className="rounded-full bg-[#F3F5FF] px-2.5 py-0.5 text-[11px] font-medium text-[#171717]"
-                          >
-                            {trait}
-                          </span>
-                        ))}
-                      </div>
-                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F3F5FF] text-[#2347D9] transition-colors group-hover:bg-[#2347D9] group-hover:text-white">
+                    <div className="mt-5 flex items-center justify-between pt-2">
+                      <span className="text-sm font-semibold text-[#2347D9]">Explore case study</span>
+                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center text-[#2347D9] transition-transform group-hover:translate-x-1">
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </span>
                     </div>

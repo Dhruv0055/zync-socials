@@ -9,7 +9,6 @@ import { artworkHeightLimit, campaignFrame, motionDirectorState, sampleCardTrans
 interface ArtworkCardProps {
   item: HeroArtworkItem
   index: number
-  backingGeometry: THREE.ExtrudeGeometry
   planeGeometry: THREE.ShapeGeometry
   reducedMotion: boolean
   isMobile: boolean
@@ -28,7 +27,6 @@ const _frameTarget = new THREE.Vector3()
 export function ArtworkCard({
   item,
   index,
-  backingGeometry,
   planeGeometry,
   reducedMotion,
   isMobile,
@@ -36,7 +34,6 @@ export function ArtworkCard({
   onHoverChange,
 }: ArtworkCardProps) {
   const groupRef = useRef<THREE.Group>(null)
-  const backingMatRef = useRef<THREE.MeshStandardMaterial>(null)
   const frontMatRef = useRef<THREE.MeshBasicMaterial>(null)
   const hoverAmount = useRef(0)
 
@@ -138,10 +135,6 @@ export function ArtworkCard({
     group.visible = isVisible
     // Keep a stable shader variant across opacity changes.
 
-    if (backingMatRef.current) {
-      backingMatRef.current.opacity = visibleOpacity
-
-    }
     if (frontMatRef.current) {
       frontMatRef.current.opacity = visibleOpacity
 
@@ -172,19 +165,8 @@ export function ArtworkCard({
         document.body.style.cursor = 'auto'
       }}
     >
-      <mesh geometry={backingGeometry}>
-        <meshStandardMaterial
-          ref={backingMatRef}
-          opacity={0}
-          transparent
-          depthWrite={false}
-          color="#F7F8FC"
-          roughness={0.55}
-          metalness={0.04}
-        />
-      </mesh>
 
-      <mesh geometry={planeGeometry} position={[0, 0, 0.02]}>
+      <mesh geometry={planeGeometry} position={[0, 0, 0]}>
         <meshBasicMaterial
           ref={frontMatRef}
           opacity={0}

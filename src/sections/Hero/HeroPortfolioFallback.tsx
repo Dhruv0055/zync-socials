@@ -80,9 +80,9 @@ export function HeroPortfolioFallback({animated,onSelectCard}: HeroPortfolioFall
     return()=>{gsap.ticker.remove(tick);resize.disconnect();node.removeEventListener('load',onLoad,true)}
   },[animated])
   if(!animated)return <div data-testid="webgl-fallback" className="pointer-events-auto flex w-full items-center justify-center gap-1 py-4 md:gap-3">
-    {HERO_CANVA_CARDS.map((card,i)=><button key={card.id} type="button" onClick={()=>onSelectCard(card)} className="min-w-0 flex-1 rounded-md bg-white shadow-sm md:rounded-xl" style={{transform:`rotate(${[12,8,4,0,-4,-8,-12][i]}deg)`}}><img src={card.imageUrl} alt={card.altText} className="block h-auto max-h-[32svh] w-full rounded-md object-contain md:rounded-xl"/></button>)}
+    {HERO_CANVA_CARDS.map((card,i)=><button key={card.id} type="button" onClick={()=>onSelectCard(card)} className="min-w-0 flex-1 bg-transparent" style={{transform:`rotate(${[12,8,4,0,-4,-8,-12][i]}deg)`}}><img src={card.imageUrl} alt={card.altText} className="block h-auto max-h-[32svh] w-full object-contain"/></button>)}
   </div>
   return <div ref={root} data-testid="webgl-fallback" className="pointer-events-none absolute inset-0 z-[5]">
-    {CINEMATIC_ARTWORKS.map((card,i)=><button key={card.id} ref={el=>{cards.current[i]=el}} type="button" tabIndex={-1} onClick={()=>onSelectCard(card)} style={{visibility:'hidden'}} className="absolute left-0 top-0 rounded-xl bg-white shadow-lg will-change-transform"><img src={card.imageUrl} alt={card.altText} draggable={false} className="block h-full w-full rounded-xl object-contain"/></button>)}
+    {CINEMATIC_ARTWORKS.map((card,i)=><button key={card.id} ref={el=>{cards.current[i]=el}} type="button" tabIndex={-1} onClick={()=>onSelectCard(card)} style={{visibility:'hidden'}} className="absolute left-0 top-0 bg-transparent will-change-transform"><img src={card.imageUrl} alt={card.altText} draggable={false} className="block h-full w-full object-contain"/></button>)}
   </div>
 }

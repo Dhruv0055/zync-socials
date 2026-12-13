@@ -85,7 +85,7 @@ export function CinematicPortfolioStage({webglSupported,reducedMotion,isMobile,a
   }
   return (
     <section id="hero" ref={stageRef} aria-label="Hero and continuous campaign portfolio"
-      data-motion-mode={cinematic ? (webglSupported ? 'webgl' : 'dom') : 'reduced'} data-motion-version="framed-v4"
+      data-motion-mode={cinematic ? (webglSupported ? 'webgl' : 'dom') : 'reduced'} data-motion-version="editorial-v5"
       className={cinematic?(isMobile?'relative w-full h-[640svh] cinematic-compact':'relative w-full h-[820svh]'):'relative w-full min-h-[100svh]'}>
       <div className={cinematic?'sticky top-0 h-[100svh] w-full':'relative min-h-[100svh] w-full'}>
         <div ref={glowRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1]"
@@ -98,7 +98,7 @@ export function CinematicPortfolioStage({webglSupported,reducedMotion,isMobile,a
         {cinematic && !webglSupported && <HeroPortfolioFallback animated onSelectCard={item=>navigate('/portfolio/'+item.slug)} />}
         <div ref={heroRef} className={`cinematic-hero-overlay pointer-events-none relative z-20 mx-auto flex w-full max-w-[1440px] flex-col items-center justify-between px-5 pb-6 pt-24 md:px-12 ${cinematic?'h-full':'min-h-[100svh] gap-5'}`}>
           <div className="text-center">
-            <span className="inline-flex rounded-full border border-[#E1E3EB] bg-[#F3F5FF] px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2347D9]">Creator-led agency / Surat, India</span>
+            
             <h1 className="hero-display mt-4 text-[#171717]">Good work.<span className="block text-[#2347D9]">Made to move.</span></h1>
           </div>
           {!cinematic && <HeroPortfolioFallback animated={false} onSelectCard={item=>navigate('/portfolio/'+item.slug)} />}
@@ -122,7 +122,7 @@ export function CinematicPortfolioStage({webglSupported,reducedMotion,isMobile,a
               <h2 className="section-display mt-2">Six different worlds.</h2>
               <p className="mt-2 max-w-md text-sm text-[#62636C]">Scroll through our campaign environments, or choose a project.</p>
             </header>
-            <div className="flex flex-wrap gap-2">{CANVA_CASE_STUDIES.map(study=><Link key={study.id} to={'/portfolio/'+study.slug} className="pointer-events-auto rounded-full border border-[#E1E3EB] bg-white px-3.5 py-2 text-xs font-semibold hover:text-[#2347D9]">{study.name}</Link>)}</div>
+            <div className="flex flex-wrap gap-2">{CANVA_CASE_STUDIES.map(study=><Link key={study.id} to={'/portfolio/'+study.slug} className="pointer-events-auto py-2 text-xs font-semibold underline underline-offset-4 hover:text-[#2347D9]">{study.name}</Link>)}</div>
           </div>
           {CANVA_CASE_STUDIES.map((study,i)=><div key={study.id} ref={el=>{projectRefs.current[i]=el}} inert style={{opacity:0}} className="cinematic-project-overlay cinematic-campaign pointer-events-none absolute inset-0 z-20 mx-auto flex w-full max-w-[1440px] flex-col justify-between px-5 pb-12 pt-24 md:px-12">
             <header className={i%2?'text-right':''}>
@@ -131,7 +131,7 @@ export function CinematicPortfolioStage({webglSupported,reducedMotion,isMobile,a
             <div className="cinematic-project-footer flex flex-col items-start justify-between gap-2 border-t border-[#E1E3EB]/80 pt-3 sm:flex-row sm:items-end sm:gap-5">
               <div className="cinematic-project-copy max-w-2xl">
                 <p className="cinematic-description text-base font-medium leading-snug text-[#171717] md:text-lg">{study.objective}</p>
-                <p className="cinematic-personality mt-2 text-xs font-medium text-[#62636C] md:text-sm">{study.personality.slice(0,4).join(' · ')}</p>
+                
               </div>
               <Link to={'/portfolio/'+study.slug} className="pointer-events-auto inline-flex shrink-0 items-center gap-2 rounded-full bg-[#2347D9] px-4 py-2 text-xs font-semibold text-white sm:px-5 sm:py-3 sm:text-sm">View project <ArrowUpRight className="h-4 w-4"/></Link>
             </div>

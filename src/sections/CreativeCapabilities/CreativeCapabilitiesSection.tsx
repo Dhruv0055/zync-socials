@@ -19,7 +19,7 @@ export function CreativeCapabilitiesSection() {
     <section
       id="capabilities"
       aria-labelledby="capabilities-heading"
-      className="border-t border-[#E1E3EB]/80 bg-[#F3F5FF]/45 py-20 md:py-28"
+      className="bg-transparent py-20 md:py-28"
     >
       <div className="mx-auto max-w-[1440px] px-5 md:px-12">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
@@ -40,7 +40,7 @@ export function CreativeCapabilitiesSection() {
             {CANVA_CAPABILITY_FORMATS.map((format) => (
               <span
                 key={format}
-                className="rounded-full border border-[#E1E3EB] bg-[#F3F5FF] px-3.5 py-1.5 text-xs font-medium text-[#171717]"
+                className="text-sm font-medium text-[#171717]"
               >
                 {format}
               </span>
@@ -49,7 +49,7 @@ export function CreativeCapabilitiesSection() {
         </div>
 
         {/* Canva-only Editorial Capabilities Wall */}
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-1 gap-x-12 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
           {CANVA_CAPABILITY_WALL.map((item, idx) => (
             <motion.article
               key={item.id}
@@ -57,11 +57,11 @@ export function CreativeCapabilitiesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.12 }}
               transition={{ duration: 0.45, delay: (idx % 4) * 0.06 }}
-              className={`group relative overflow-hidden rounded-2xl border border-[#E1E3EB] bg-[#F3F5FF] ${
+              className={`group relative ${
                 item.aspect === 'landscape' ? 'sm:col-span-2' : ''
               }`}
             >
-              <div className={`flex w-full items-center justify-center overflow-hidden bg-white p-2 ${ASPECT_CLASS[item.aspect]}`}>
+              <div className={`flex w-full items-center justify-center ${ASPECT_CLASS[item.aspect]}`}>
                 <img
                   src={item.imageUrl}
                   alt={`${item.title} — ${item.format}`}
@@ -70,12 +70,12 @@ export function CreativeCapabilitiesSection() {
                 />
               </div>
 
-              <div className="flex items-center justify-between gap-3 bg-white p-4">
+              <div className="flex flex-wrap items-start justify-between gap-3 pt-4">
                 <div className="min-w-0">
                   <p className="text-[11px] font-bold tracking-wider text-[#2347D9] uppercase">
                     {item.format}
                   </p>
-                  <p className="mt-0.5 truncate text-sm font-semibold text-[#171717]">
+                  <p className="mt-0.5 text-sm font-semibold text-[#171717]">
                     {item.title}
                   </p>
                 </div>
@@ -85,7 +85,7 @@ export function CreativeCapabilitiesSection() {
           ))}
         </div>
 
-        <div className="mt-10 flex items-center justify-between rounded-2xl border border-[#E1E3EB] bg-[#F3F5FF] p-5 md:p-6">
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 py-4">
           <div>
             <p className="text-sm font-bold text-[#171717]">
               Looking for our broader Cosmos visual archive?
