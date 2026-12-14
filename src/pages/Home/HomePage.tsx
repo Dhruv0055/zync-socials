@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { ArchiveShelf } from '../../sections/Hero/ArchiveShelf'
 import { ServicesSection } from '../../sections/Services/ServicesSection'
@@ -12,7 +12,30 @@ import { ContactSection } from '../../sections/Contact/ContactSection'
 import { FooterSection } from '../../sections/Footer/FooterSection'
 import './gradientMesh.css'
 
-function MeshTransition(){return <div className="zs-mesh-transition" aria-hidden="true"/>}
+function MeshTransition(){
+ const id=useId()
+ return <div className="zs-mesh-transition" aria-hidden="true">
+  <svg className="zs-mesh-wave" viewBox="0 0 1440 150" preserveAspectRatio="none" focusable="false">
+   <defs>
+    <linearGradient id={id+'-back'} x1="0%" y1="15%" x2="100%" y2="70%">
+     <stop offset="0%" stopColor="#ece8e0" stopOpacity="0"/>
+     <stop offset="38%" stopColor="#b4c2ec" stopOpacity=".35"/>
+     <stop offset="78%" stopColor="#6c83d4" stopOpacity=".68"/>
+     <stop offset="100%" stopColor="#1f3fb0" stopOpacity=".42"/>
+    </linearGradient>
+    <linearGradient id={id+'-front'} x1="0%" y1="80%" x2="100%" y2="10%">
+     <stop offset="0%" stopColor="#ece8e0" stopOpacity="0"/>
+     <stop offset="30%" stopColor="#d4d9ed" stopOpacity=".24"/>
+     <stop offset="68%" stopColor="#7790e0" stopOpacity=".72"/>
+     <stop offset="88%" stopColor="#1f3fb0" stopOpacity=".9"/>
+     <stop offset="100%" stopColor="#4965c3" stopOpacity=".7"/>
+    </linearGradient>
+   </defs>
+   <path d="M-100 122 C210 126 370 154 650 83 S1175 -7 1540 37 L1540 138 C1230 102 1030 122 785 142 S260 151 -100 150 Z" fill={'url(#'+id+'-back)'}/>
+   <path d="M-100 140 C250 174 530 110 790 58 S1240 35 1540 90 L1540 154 C1230 105 1080 79 825 108 S300 179 -100 150 Z" fill={'url(#'+id+'-front)'}/>
+  </svg>
+ </div>
+}
 
 export function HomePage(){
  const location=useLocation()

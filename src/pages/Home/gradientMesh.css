@@ -1,40 +1,38 @@
-/* Option 06: a restrained, atmospheric mesh in place of horizontal rules.
-   Standalone decorative elements preserve existing sticky and scroll motion. */
+/* Sculptural gradient curves, not a border or a separate content section. */
 .archive-site #main-content > .zs-mesh-transition{
  position:relative;
- height:clamp(64px,7vw,112px);
+ height:clamp(84px,9vw,146px);
  overflow:hidden;
  isolation:isolate;
  pointer-events:none;
- --mesh-x:84%;
  background:var(--archive-paper,#ece8e0);
+ --wave-direction:1;
 }
-.archive-site #main-content > .zs-mesh-transition:nth-of-type(even){--mesh-x:16%}
-.archive-site #main-content > .zs-mesh-transition::before{
- content:"";
+.archive-site #main-content > .zs-mesh-transition:nth-of-type(even){--wave-direction:-1}
+.archive-site #main-content > .zs-mesh-transition .zs-mesh-wave{
  position:absolute;
- inset:0;
- background:
- radial-gradient(ellipse 29% 75% at var(--mesh-x) 53%,#1f3fb04d 0%,#5270cf24 40%,transparent 100%),
- radial-gradient(ellipse 22% 80% at var(--mesh-x) 48%,#a2b3f13b,transparent 100%);
- mask-image:linear-gradient(to bottom,transparent 0%,#000 31%,#000 65%,transparent 100%);
+ display:block;
+ inset:0 -5%;
+ width:110%;
+ height:100%;
+ overflow:visible;
+ transform:scaleX(var(--wave-direction));
+ mask-image:linear-gradient(to bottom,transparent 0%,#000 24%,#000 62%,transparent 100%);
 }
 @supports(animation-timeline:view()){
  @media(prefers-reduced-motion:no-preference){
-  .archive-site #main-content > .zs-mesh-transition::before{
-   animation:zs-mesh-drift linear both;
+  .archive-site #main-content > .zs-mesh-transition .zs-mesh-wave{
+   animation:zs-wave-flow linear both;
    animation-timeline:view();
    animation-range:entry 0% exit 100%;
   }
-  @keyframes zs-mesh-drift{
-   from{transform:translateX(-3%) scale(1.04);opacity:.75}
-   to{transform:translateX(3%) scale(1.12);opacity:1}
+  @keyframes zs-wave-flow{
+   from{transform:scaleX(var(--wave-direction)) translateX(-2%) scaleY(.85);opacity:.78}
+   to{transform:scaleX(var(--wave-direction)) translateX(2%) scaleY(1.1);opacity:1}
   }
  }
 }
 @media(max-width:767px){
- .archive-site #main-content > .zs-mesh-transition{height:56px}
- .archive-site #main-content > .zs-mesh-transition::before{
-  background:radial-gradient(ellipse 45% 80% at var(--mesh-x) 53%,#1f3fb045,#8297df24 45%,transparent 100%);
- }
+ .archive-site #main-content > .zs-mesh-transition{height:clamp(58px,15vw,85px)}
+ .archive-site #main-content > .zs-mesh-transition .zs-mesh-wave{width:125%;inset-inline:-12.5%}
 }
