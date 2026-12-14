@@ -184,3 +184,33 @@
   .archive-hero>.archive-shelf{height:min(calc(100% - 32px),var(--tape-h))}
   .archive-hero>.archive-kicker{align-items:start}
 }
+
+/* Site-wide editorial cleanup: remove decorative horizontal divider rules.
+   Keep functional form borders, focus indicators, card frames and ribbon artwork. */
+.archive-site #main-content > section:not(.archive-hero),
+.archive-site #main-content .zs-story-chapter,
+.archive-site #main-content .zs-story-identity,
+.archive-site #main-content .zs-story-closing,
+.archive-site #main-content .zs-film-caption,
+.archive-site #main-content .zs-film-description,
+.archive-site #main-content .zs-cl-panel-index,
+.archive-site #main-content .zs-cl-paper-top,
+.archive-site #main-content .zs-cl-paper-end,
+.archive-site #main-content .archive-editorial-row,
+.archive-site #main-content .archive-project-list a,
+.archive-site #main-content .archive-plans article,
+.archive-site #main-content .archive-people article,
+.archive-site #main-content .archive-logo-grid > div,
+.archive-site #main-content #testimonials .testimonial-editorial,
+.archive-site #main-content .zs-editorial-list button,
+.archive-site #main-content .zs-editorial-list button[aria-pressed=true],
+.archive-site #main-content .archive-ruler,
+.archive-site .archive-nav,
+.archive-site .archive-mobile-menu,
+.archive-site .archive-mobile-menu a,
+.archive-site footer,
+.archive-site footer .border-t {
+ border-top-width:0 !important;
+ border-bottom-width:0 !important;
+}
+.archive-site #main-content hr { display:none; }
