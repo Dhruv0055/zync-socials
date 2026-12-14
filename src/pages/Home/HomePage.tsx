@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
 import { ArchiveShelf } from '../../sections/Hero/ArchiveShelf'
 import { ServicesSection } from '../../sections/Services/ServicesSection'
-import { CANVA_CASE_STUDIES } from '../../data/canvaPortfolio'
+import { EditorialProjectIndex } from '../../sections/SelectedPortfolio/EditorialProjectIndex'
 import { CLIENT_LOGOS } from '../../data/clientLogos'
 import { PeopleBehindWork } from '../../sections/Team/PeopleBehindWork'
 import { PACKAGES } from '../../data/packages'
@@ -25,15 +25,11 @@ export function HomePage(){
  return <main id="main-content">
   <ArchiveShelf/>
   <ServicesSection/>
+  <EditorialProjectIndex/>
   <section id="client-work" className="archive-section">
     <p className="archive-label">02 / Brand experience</p><h2>Good company.</h2>
     <p className="archive-intro">Selected brands from Hasti’s professional portfolio, including client work and individual projects.</p>
     <div className="archive-logo-grid">{CLIENT_LOGOS.map(logo=><Logo key={logo.slug} logo={logo}/>)}</div>
-  </section>
-  <section id="work-index" className="archive-section">
-    <p className="archive-label">03 / Project index</p><h2>Selected work.</h2>
-    <div className="archive-project-list">{CANVA_CASE_STUDIES.map(p=><Link key={p.slug} to={'/portfolio/'+p.slug}><span className="archive-label">{p.number}</span><div><h3>{p.name}</h3><p className="mt-2 text-sm text-[#6D6A63]">{p.category}</p></div><img src={p.coverImage} loading="lazy" alt=""/><span className="text-xl text-[#1F3FB0]">↗</span></Link>)}</div>
-    <Link to="/archive" className="archive-outline mt-8">Explore the creative archive ↗</Link>
   </section>
   <CollaborationsSection/>
   <TestimonialsSection/>
