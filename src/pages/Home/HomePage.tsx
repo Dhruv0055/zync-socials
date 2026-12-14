@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { ArchiveShelf } from '../../sections/Hero/ArchiveShelf'
 import { CANVA_CASE_STUDIES } from '../../data/canvaPortfolio'
 import { CLIENT_LOGOS } from '../../data/clientLogos'
-import { TEAM_MEMBERS } from '../../data/team'
+import { PeopleBehindWork } from '../../sections/Team/PeopleBehindWork'
 import { PACKAGES } from '../../data/packages'
 import { CollaborationsSection } from '../../sections/Collaborations/CollaborationsSection'
 import { TestimonialsSection } from '../../sections/Testimonials/TestimonialsSection'
@@ -48,10 +48,7 @@ export function HomePage(){
   </section>
   <CollaborationsSection/>
   <TestimonialsSection/>
-  <section id="team" className="archive-section">
-    <span id="studio"/><p className="archive-label">04 / The studio</p><h2>People behind<br/>the work.</h2>
-    <div className="archive-people">{TEAM_MEMBERS.map((p,i)=><article key={p.id} id={p.id}><p className="archive-label mb-3">Studio / 0{i+1}</p>{p.portraitUrl?<img src={p.portraitUrl} loading="lazy" alt={p.name}/>:<div className="archive-person-initials" aria-hidden="true">{p.initials}.</div>}<h3>{p.name}</h3><p className="archive-label">{p.role}</p><p className="bio">{p.bio}</p><a href={p.instagramUrl} target="_blank" rel="noreferrer">{p.instagram} ↗</a></article>)}</div>
-  </section>
+  <PeopleBehindWork/>
   <section id="packages" className="archive-section">
     <p className="archive-label">05 / Monthly retainers</p><h2>Make it<br/>consistent.</h2><p className="archive-intro">Three levels of ongoing social media support. Pricing is tailored to your brand.</p>
     <div className="archive-plans">{PACKAGES.map((p,i)=><article key={p.id}><div><p className="archive-label">Plan / 0{i+1}</p><h3 className="mt-3">{p.name}</h3><p className="mt-3 font-semibold text-[#1F3FB0]">{p.postsLabel}</p></div><div><p className="mb-4 text-sm leading-relaxed">{p.description}</p><details><summary>View all inclusions</summary><ul>{p.inclusions.map(item=><li key={item}>{item}</li>)}</ul></details></div><button className="archive-outline justify-between" onClick={()=>{setSelectedPackage(p.name+' ('+p.postsLabel+')');document.getElementById('contact')?.scrollIntoView({block:'start',behavior:'smooth'})}}>Request pricing ↗</button></article>)}</div>
