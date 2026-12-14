@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ArchiveShelf } from '../../sections/Hero/ArchiveShelf'
+import { ServicesSection } from '../../sections/Services/ServicesSection'
 import { CANVA_CASE_STUDIES } from '../../data/canvaPortfolio'
 import { CLIENT_LOGOS } from '../../data/clientLogos'
 import { PeopleBehindWork } from '../../sections/Team/PeopleBehindWork'
@@ -10,14 +11,6 @@ import { TestimonialsSection } from '../../sections/Testimonials/TestimonialsSec
 import { ContactSection } from '../../sections/Contact/ContactSection'
 import { FooterSection } from '../../sections/Footer/FooterSection'
 
-const capabilities=[
- ['Brand identity','Brand strategy, visual identity, packaging and design systems.'],
- ['Social media','Content strategy, creative planning, monthly management and audience engagement.'],
- ['Creative direction','Campaign concepts, editorial direction and visual storytelling.'],
- ['Content production','Shoot coordination, photography, reels and digital campaign artwork.'],
- ['Influencer marketing','Creator partnerships, campaign coordination and influencer management.'],
- ['Design & motion','Graphic design, presentations, illustration, animation and video editing.'],
-]
 function Logo({logo}:{logo:typeof CLIENT_LOGOS[number]}){
  const [fallback,setFallback]=useState(0)
  return <div>{fallback>=2?<span>{logo.name}</span>:<img loading="lazy" decoding="async" alt={logo.name} src={fallback===0?logo.src:'/assets/client-logos/'+logo.slug+(logo.slug==='aigiri'?'.png':'.webp')} onError={()=>setFallback(v=>v+1)}/>}</div>
@@ -31,11 +24,7 @@ export function HomePage(){
  },[location.hash])
  return <main id="main-content">
   <ArchiveShelf/>
-  <section id="services" className="archive-section">
-    <p className="archive-label">01 / What we do</p><h2>Ideas into<br/>real work.</h2>
-    <p className="archive-intro">We build internet-first brands through creative direction, strategy and content that connects.</p>
-    {capabilities.map(([title,desc],i)=><div className="archive-editorial-row" key={title}><p className="archive-label">0{i+1}</p><h3>{title}</h3><p>{desc}</p></div>)}
-  </section>
+  <ServicesSection/>
   <section id="client-work" className="archive-section">
     <p className="archive-label">02 / Brand experience</p><h2>Good company.</h2>
     <p className="archive-intro">Selected brands from Hasti’s professional portfolio, including client work and individual projects.</p>
