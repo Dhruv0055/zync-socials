@@ -1,132 +1,86 @@
-import { useMemo, useState } from 'react'
-import {
-  CREATOR_COLLABORATIONS,
-  type BrandCollaboration,
-} from '../../data/collaborations'
-import { useMediaQuery } from '../../hooks/useMediaQuery'
-import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { CREATOR_COLLABORATIONS, type BrandCollaboration } from '../../data/collaborations'
+import './collaborationRibbons.css'
 
 const officialLogos: Record<string,string> = {"Fanta":"/assets/official-logos/fanta.jpg","Lenskart":"/assets/official-logos/lenskart.svg","Maybelline":"/assets/official-logos/maybelline.svg","Birds of Paradyes":"/assets/official-logos/birds-of-paradyes.png","GIVA":"/assets/official-logos/giva.png","Himalaya":"/assets/official-logos/himalaya.png","Dot & Key":"/assets/official-logos/dot-and-key.svg","Sanfe":"/assets/official-logos/sanfe.png","Spykar":"/assets/official-logos/spykar.png","Loveearth":"/assets/official-logos/loveearth.png","Azah":"/assets/official-logos/azah.png","SUGAR":"/assets/official-logos/sugar.png","WOW Skin Care":"/assets/official-logos/wow-skin-care.webp","Be Bodywise":"/assets/official-logos/be-bodywise.png"}
-function BrandMark({name}:{name:string}) {
+const groups=Array.from({length:3},(_,row)=>CREATOR_COLLABORATIONS.filter((_,i)=>i%3===row))
+const clamp=(v:number)=>Math.min(1,Math.max(0,v))
+
+function BrandMark({brand,moving=false}:{brand:BrandCollaboration;moving?:boolean}){
  const [failed,setFailed]=useState(false)
- return officialLogos[name]&&!failed?<img src={officialLogos[name]} alt={name} className="creator-brand-logo" decoding="async" onError={()=>setFailed(true)}/>:<span>{name}</span>
-}
-function distributeIntoColumns(items: BrandCollaboration[], numCols: number) {
-  const cols: BrandCollaboration[][] = Array.from({ length: numCols }, () => [])
-  items.forEach((item, idx) => {
-    cols[idx % numCols].push(item)
-  })
-  return cols
+ const visual=officialLogos[brand.name]&&!failed
+  ? <img src={officialLogos[brand.name]} alt={brand.name} decoding="async" draggable={false} onError={()=>setFailed(true)}/>
+  : <span className="zs-collab-word">{brand.name}</span>
+ return brand.portfolioUrl
+  ? <a className="zs-collab-mark" href={brand.portfolioUrl} target="_blank" rel="noopener noreferrer" aria-label={brand.name+' — original campaign'} tabIndex={moving?-1:undefined}>{visual}</a>
+  : <span className="zs-collab-mark">{visual}</span>
 }
 
-export function CollaborationsSection() {
-  const reducedMotion = useReducedMotion()
-  const isDesktop = useMediaQuery('(min-width: 1024px)')
-  const isTablet = useMediaQuery('(min-width: 640px)')
-
-  const numCols = isDesktop ? 5 : isTablet ? 3 : 2
-  const columns = useMemo(
-    () => distributeIntoColumns(CREATOR_COLLABORATIONS, numCols),
-    [numCols],
-  )
-
-  return (
-    <section
-      id="collaborations"
-      aria-labelledby="collaborations-heading"
-      className="bg-transparent py-20 md:py-28"
-    >
-      <div className="mx-auto max-w-[1440px] px-5 md:px-12">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <span className="text-xs font-bold tracking-[0.16em] text-[#2347D9] uppercase">
-              Collaborations
-            </span>
-            <h2 id="collaborations-heading" className="section-display mt-2 text-[#171717]">
-              Collaborations
-            </h2>
-            <p className="mt-3 max-w-xl text-sm text-[#62636C] md:text-base">
-              A creator-led marketing & social media agency. Explore the campaign links included in the original portfolio.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[#62636C]">
-            <span className="font-semibold text-[#2347D9]">
-              43 Creator Collaborations
-            </span>
-
-          </div>
-        </div>
-
-        {/* Accessible Static Fallback for Reduced Motion */}
-        {reducedMotion ? (
-          <div
-            data-testid="collaborations-static-grid"
-            className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
-          >
-            {CREATOR_COLLABORATIONS.map((brand) => (
-              <div
-                key={brand.name}
-                className="flex min-h-[76px] flex-col items-center justify-center px-2 py-3 text-center"
-              >
-                {brand.portfolioUrl?<a href={brand.portfolioUrl} target="_blank" rel="noreferrer" className="text-lg font-bold text-[#171717] underline underline-offset-4 hover:text-[#2347D9]"><BrandMark name={brand.name}/></a>:<span className="text-lg font-bold text-[#171717]"><BrandMark name={brand.name}/></span>}
-                <span className="mt-0.5 text-[10px] font-medium text-[#62636C]">
-                  {brand.category}
-                </span>
-              </div>
-            ))}
-          </div>
-        ) : (
-          /* InfiniteSliderVertical: 5 cols desktop, 3 cols tablet, 2 cols mobile */
-          <div
-            className="relative mt-10 h-[420px] overflow-hidden px-3 md:h-[480px] md:px-5"
-            aria-label="Creator brand collaborations slider"
-          >
-
-            <div
-              className="grid h-full gap-3 md:gap-4"
-              style={{
-                gridTemplateColumns: `repeat(${numCols}, minmax(0, 1fr))`,
-              }}
-            >
-              {columns.map((colItems, colIdx) => {
-                const isUp = colIdx % 2 === 0
-                const duration = 28 + (colIdx % 3) * 6
-
-                return (
-                  <div
-                    key={`col-${colIdx}`}
-                    className="marquee-column relative h-full overflow-hidden"
-                    tabIndex={0}
-                    aria-label={`Brand collaborations column ${colIdx + 1}`}
-                  >
-                    <div
-                      className={isUp ? 'animate-marquee-up' : 'animate-marquee-down'}
-                      style={{ ['--marquee-duration' as string]: `${duration}s` }}
-                    >
-                      {[0, 1].map((dup) => (
-                        <div key={dup} aria-hidden={dup!==0} className="flex flex-col gap-3 pb-3 md:gap-4 md:pb-4">
-                          {colItems.map((brand) => (
-                            <div
-                              key={`${dup}-${brand.name}`}
-                              className="flex min-h-[82px] flex-col items-center justify-center px-2 py-4 text-center transition-colors hover:text-[#2347D9]"
-                            >
-                              {brand.portfolioUrl?<a href={brand.portfolioUrl} target="_blank" rel="noreferrer" className="text-lg font-bold tracking-tight text-[#171717] underline underline-offset-4 hover:text-[#2347D9]" tabIndex={dup===0?0:-1}><BrandMark name={brand.name}/></a>:<span className="text-lg font-bold tracking-tight text-[#171717]"><BrandMark name={brand.name}/></span>}
-                              <span className="mt-1 text-[10px] font-medium text-[#62636C]">
-                                {brand.category}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-        )}
-      </div>
-    </section>
-  )
+export function CollaborationsSection(){
+ const root=useRef<HTMLElement>(null)
+ const track=useRef<HTMLDivElement>(null)
+ const stage=useRef<HTMLDivElement>(null)
+ const belts=useRef<(HTMLDivElement|null)[]>([])
+ const [copies,setCopies]=useState(2)
+ useLayoutEffect(()=>{
+  const section=root.current, path=track.current, panel=stage.current
+  if(!section||!path||!panel)return
+  const mobile=matchMedia('(max-width:767px)')
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)')
+  const compact=matchMedia('(max-height:600px), (max-width:767px) and (max-height:720px)')
+  let raf=0,enabled=false
+  const paint=()=>{
+   raf=0
+   if(!enabled)return
+   const nav=mobile.matches?60:76
+   const distance=Math.max(1,path.offsetHeight-panel.offsetHeight)
+   const p=clamp((nav-path.getBoundingClientRect().top)/distance)
+   const cell=mobile.matches?128:175
+   belts.current.forEach((belt,i)=>{
+    if(!belt)return
+    const span=groups[i].length*cell
+    const phase=span*(i===1?.42:.15*i)
+    const x=((phase+p*span*(i===1?-1:1))%span+span)%span
+    belt.style.transform='translate3d('+(-x).toFixed(2)+'px,0,0)'
+   })
+  }
+  const schedule=()=>{if(enabled&&!raf)raf=requestAnimationFrame(paint)}
+  const configure=()=>{
+   enabled=!reduce.matches&&!compact.matches
+   section.classList.toggle('zs-collab-motion',enabled)
+   const cell=mobile.matches?128:175
+   const smallest=Math.min(...groups.map(g=>g.length))
+   // Extra complete groups cover the viewport, including the offscreen edges.
+   setCopies(Math.max(2,Math.ceil((section.clientWidth+320)/(smallest*cell))+1))
+   if(enabled)paint()
+  }
+  window.addEventListener('scroll',schedule,{passive:true})
+  window.addEventListener('resize',configure,{passive:true})
+  reduce.addEventListener('change',configure)
+  compact.addEventListener('change',configure)
+  configure()
+  return()=>{
+   cancelAnimationFrame(raf)
+   window.removeEventListener('scroll',schedule)
+   window.removeEventListener('resize',configure)
+   reduce.removeEventListener('change',configure)
+   compact.removeEventListener('change',configure)
+   section.classList.remove('zs-collab-motion')
+  }
+ },[])
+ return <section ref={root} id="collaborations" className="zs-collab" aria-labelledby="collaborations-heading">
+  <div ref={track} className="zs-collab-track">
+   <div ref={stage} className="zs-collab-stage">
+    <div className="zs-collab-heading">
+     <div><p className="archive-label">{CREATOR_COLLABORATIONS.length} creator collaborations</p><h2 id="collaborations-heading">Creator<br/><em>Collaborations.</em></h2></div>
+     <p>Explore creator collaborations from the original portfolio across fashion, beauty, food, technology and entertainment.</p>
+    </div>
+    <div className="zs-collab-scene" aria-hidden="true">
+     {groups.map((group,i)=><div key={i} className="zs-collab-band"><div ref={el=>{belts.current[i]=el}} className="zs-collab-belt">{Array.from({length:copies},(_,copy)=><div key={copy} className="zs-collab-copy">{group.map(brand=><BrandMark key={brand.name} brand={brand} moving/>)}</div>)}</div></div>)}
+    </div>
+    <div className="zs-collab-static" data-testid="collaborations-static-grid">{CREATOR_COLLABORATIONS.map(brand=><BrandMark key={brand.name} brand={brand}/>)}</div>
+   </div>
+  </div>
+  <details className="zs-collab-browse"><summary>Browse all {CREATOR_COLLABORATIONS.length} collaborations</summary><div className="zs-collab-browse-list">{CREATOR_COLLABORATIONS.map(brand=>brand.portfolioUrl?<a key={brand.name} href={brand.portfolioUrl} target="_blank" rel="noopener noreferrer">{brand.name}</a>:<span key={brand.name}>{brand.name}</span>)}</div></details>
+ </section>
 }
