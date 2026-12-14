@@ -12,13 +12,11 @@ const ease=(x:number)=>x*x*(3-2*x)
 export function PeopleBehindWork(){
  const root=useRef<HTMLElement>(null)
  const openingRef=useRef<HTMLDivElement>(null)
- const closingRef=useRef<HTMLDivElement>(null)
  const chapterRefs=useRef<(HTMLElement|null)[]>([])
  useEffect(()=>{
   const section=root.current
   const opening=openingRef.current
-  const closing=closingRef.current
-  if(!section||!opening||!closing)return
+  if(!section||!opening)return
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)')
   let frame=0
   const draw=()=>{
@@ -29,11 +27,6 @@ export function PeopleBehindWork(){
    const nav=desktop?76:0
    const bounds=section.getBoundingClientRect()
    if(bounds.bottom<0||bounds.top>h)return
-   const start=clamp((nav-opening.getBoundingClientRect().top)/Math.max(1,opening.offsetHeight))
-   opening.style.setProperty('--title-y',(-start*70)+'px')
-   opening.style.setProperty('--title-alpha',String(1-start*.5))
-   opening.style.setProperty('--parallax',(start*130)+'px')
-   opening.style.setProperty('--orb-scale',String(1+start*.15))
    chapterRefs.current.forEach((c,i)=>{
     if(!c)return
     const r=c.getBoundingClientRect()
@@ -51,8 +44,6 @@ export function PeopleBehindWork(){
     c.style.setProperty('--copy-opacity',String(.35+.65*p))
     c.style.setProperty('--number-y',((drift-.5)*65)+'px')
    })
-   const end=ease(clamp((h-closing.getBoundingClientRect().top)/(h*.7)))
-   closing.style.setProperty('--end-y',((1-end)*30)+'px')
   }
   const schedule=()=>{if(!frame&&!reduced.matches)frame=window.requestAnimationFrame(draw)}
   const setup=()=>{section.classList.toggle('zs-story-scrub',!reduced.matches);schedule()}
@@ -65,9 +56,8 @@ export function PeopleBehindWork(){
  return <section ref={root} id="team" className="zs-studio-story" aria-labelledby="zs-people-heading">
   <span id="studio"/>
   <div ref={openingRef} className="zs-story-opening">
-   <span className="zs-story-orb" aria-hidden="true"/>
    <p className="zs-story-eyebrow">04 / The studio</p>
-   <h2 id="zs-people-heading">People behind<br/><em>the work.</em></h2>
+   <h2 id="zs-people-heading">People behind <em>the work.</em></h2>
    <p>Meet the creative minds and the people who make it happen.</p>
   </div>
   {chapters.map((chapter,i)=>{
@@ -94,10 +84,5 @@ export function PeopleBehindWork(){
     </div>
    </article>
   })}
-  <div ref={closingRef} className="zs-story-closing">
-   <p className="zs-story-eyebrow">The studio / Together</p>
-   <h3>Two perspectives.<br/><em>One creative team.</em></h3>
-   <a href="#contact">Start a project ↗</a>
-  </div>
  </section>
 }
