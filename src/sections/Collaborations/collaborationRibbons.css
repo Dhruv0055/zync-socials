@@ -1,4 +1,4 @@
-/* Scoped to creator collaborations. Full-bleed ribbons follow vertical scroll. */
+/* Scoped to creator collaborations. Full-bleed ribbons loop continuously. */
 #main-content #collaborations.zs-collab{position:relative;scroll-margin-top:76px;color:var(--archive-ink,#141414);--cell:175px}
 .zs-collab-track{position:relative}
 .zs-collab-stage{display:flex;flex-direction:column;justify-content:center;padding:clamp(30px,5vw,70px) 0}
@@ -23,11 +23,21 @@
 .zs-collab-browse summary{cursor:pointer;color:var(--archive-blue,#1f3fb0);font-weight:600}
 .zs-collab-browse-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .zs-collab-browse-list>*{padding:8px 11px;border:1px solid #1f3fb035;text-decoration:none;color:inherit}
-.zs-collab-motion .zs-collab-track{height:250svh}
-.zs-collab-motion .zs-collab-stage{position:sticky;top:76px;height:calc(100svh - 76px);padding:16px 0;overflow:hidden}
 .zs-collab-motion .zs-collab-scene{display:flex}
 .zs-collab-motion .zs-collab-static{display:none}
 .zs-collab-motion .zs-collab-browse{display:block}
-@media(max-width:767px){#main-content #collaborations.zs-collab{scroll-margin-top:60px;--cell:128px}.zs-collab-heading{grid-template-columns:1fr;gap:15px;padding:0 20px}.zs-collab-heading h2{font-size:clamp(40px,10vw,68px)}.zs-collab-heading>p{justify-self:start;font-size:15px}.zs-collab-scene{padding:25px 0;gap:12px}.zs-collab-band{width:calc(100% + 160px);margin-left:-80px;border-bottom-width:5px}.zs-collab-mark{height:clamp(58px,10vh,88px);padding:12px 15px}.zs-collab-mark img{max-height:54px}.zs-collab-word{font-size:19px}.zs-collab-motion .zs-collab-track{height:240svh}.zs-collab-motion .zs-collab-stage{top:60px;height:calc(100svh - 60px)}.zs-collab-static{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.zs-collab-static .zs-collab-mark{height:84px;padding:8px}}
+@media(max-width:767px){#main-content #collaborations.zs-collab{scroll-margin-top:60px;--cell:128px}.zs-collab-heading{grid-template-columns:1fr;gap:15px;padding:0 20px}.zs-collab-heading h2{font-size:clamp(40px,10vw,68px)}.zs-collab-heading>p{justify-self:start;font-size:15px}.zs-collab-scene{padding:25px 0;gap:12px}.zs-collab-band{width:calc(100% + 160px);margin-left:-80px;border-bottom-width:5px}.zs-collab-mark{height:clamp(58px,10vh,88px);padding:12px 15px}.zs-collab-mark img{max-height:54px}.zs-collab-word{font-size:19px}.zs-collab-static{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.zs-collab-static .zs-collab-mark{height:84px;padding:8px}}
 @media(min-width:768px) and (max-height:760px){.zs-collab-heading h2{font-size:clamp(42px,6.3vw,82px)}.zs-collab-scene{padding:30px 0;gap:13px}.zs-collab-mark{height:76px;padding-block:10px}}
 @media(prefers-reduced-motion:reduce){.zs-collab-motion .zs-collab-track{height:auto}.zs-collab-motion .zs-collab-stage{position:relative;top:auto;height:auto;overflow:visible}.zs-collab-motion .zs-collab-scene,.zs-collab-motion .zs-collab-browse{display:none}.zs-collab-motion .zs-collab-static{display:grid}}
+
+/* Each repeat spans exactly one complete brand group; extra copies fill wide screens. */
+@keyframes zs-collab-loop{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--zs-loop-distance,-2450px),0,0)}}
+.zs-collab-motion .zs-collab-belt{animation:zs-collab-loop var(--zs-loop-duration,36s) linear infinite}
+.zs-collab-motion .zs-collab-band:nth-child(2) .zs-collab-belt{animation-direction:reverse}
+.zs-collab-motion[data-paused="true"] .zs-collab-belt,.zs-collab-motion.zs-collab-offscreen .zs-collab-belt,.zs-collab-band:focus-within .zs-collab-belt{animation-play-state:paused}
+@media(hover:hover){.zs-collab-band:hover .zs-collab-belt{animation-play-state:paused}}
+.zs-collab-tools{display:none}
+.zs-collab-motion .zs-collab-tools{display:flex;align-items:flex-start;gap:12px;justify-content:space-between;width:100%;max-width:1440px;margin:auto;padding:0 5% 28px}
+.zs-collab-tools .zs-collab-browse{flex:1;margin:0;padding:0;min-width:0}
+.zs-collab-pause{background:transparent;border:0;min-height:32px;padding:4px 0;cursor:pointer;font-size:12px;color:var(--archive-blue,#1f3fb0);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.zs-collab-motion .zs-collab-tools{display:none}.zs-collab-motion .zs-collab-belt{animation:none}}
