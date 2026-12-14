@@ -1,0 +1,42 @@
+/* Scoped to Skills & Services; no changes to other homepage sections. */
+#main-content #services.zs-film-services{position:relative;height:340svh;background:#ece8e0;color:#171717;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;scroll-margin-top:0}
+.zs-film-stage{position:sticky;top:0;height:100svh;max-width:1440px;margin:0 auto;padding:max(5.6rem,10svh) clamp(20px,3.7vw,54px) 24px;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2vh,24px);overflow:hidden}
+.zs-film-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.65fr);align-items:end;gap:clamp(20px,5vw,72px);flex-shrink:0}
+.zs-film-intro>div>p{font-size:14px;line-height:1.4;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#2347D9;margin:0 0 12px}
+.zs-film-intro h2{font-size:clamp(2.125rem,4.2vw,3.75rem);line-height:1.06;letter-spacing:-.03em;font-weight:700;margin:0;color:#171717}
+.zs-film-subtitle{font-size:clamp(16px,1.45vw,20px);font-weight:400;line-height:1.5;color:#62636C;max-width:32ch;justify-self:end}
+.zs-film-window{overflow:hidden;touch-action:pan-y;cursor:grab;margin:0 -12px;padding:24px 12px 18px;flex-shrink:0}
+.zs-film-window:active{cursor:grabbing}
+.zs-film-rail{position:relative;width:100%;height:var(--film-height,350px);transform:rotate(-1.5deg);transform-origin:center;isolation:isolate}
+.zs-film-card{position:absolute;top:0;left:0;width:18%;height:90%;display:flex;flex-direction:column;overflow:hidden;min-width:0;padding:0;text-align:left;background:#f5f1e9;border:1px solid #251b1726;border-radius:5px;box-shadow:0 5px 12px #201a1514;contain:layout paint;color:#171717;cursor:pointer}
+.zs-film-card.is-active{border-color:#2347D980}
+.zs-film-label{height:24px;flex-shrink:0;display:flex;justify-content:space-between;align-items:center;gap:4px;padding:0 9px;background:#191819;color:#f5f1e9;font-size:9px;font-weight:700;letter-spacing:.11em;white-space:nowrap}
+.zs-film-media{position:relative;display:block;flex:1;min-height:0;width:100%;background:#e4dfd6;overflow:hidden}
+.zs-film-media img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:none;transform:none}
+.zs-film-caption{height:62px;flex-shrink:0;display:flex;align-items:center;padding:8px 10px;font-size:clamp(13px,1.15vw,19px);line-height:1.12;font-weight:700;letter-spacing:-.015em;color:#211b21;border-top:1px solid #2347D925}
+.zs-film-card.is-active .zs-film-caption{color:#2347D9}
+.zs-film-description{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:18px;min-height:60px;border-top:1px solid #2347D935;padding:10px 0;flex-shrink:0}
+.zs-film-description strong{font-size:clamp(15px,1.45vw,21px);font-weight:700;color:#2347D9;line-height:1.15}
+.zs-film-description>span{font-size:clamp(13px,1.15vw,17px);line-height:1.4;max-width:64ch}
+.zs-film-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-shrink:0;color:#2347D9}
+.zs-film-hint{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.zs-film-timeline{display:flex;align-items:center;gap:16px;width:min(42%,510px);font-size:14px;font-weight:600}
+.zs-film-markers{position:relative;display:flex;justify-content:space-between;flex:1;align-items:center;height:34px}
+.zs-film-markers:before,.zs-film-progress{position:absolute;left:12px;right:12px;height:1px;top:50%;background:#2347D960;content:""}
+.zs-film-progress{background:#2347D9;transform:scaleX(0);transform-origin:left}
+.zs-film-markers button{position:relative;display:grid;place-items:center;width:24px;height:34px;cursor:pointer}
+.zs-film-markers button:after{content:"";height:12px;width:12px;border:1px solid #2347D9;background:#ece8e0;border-radius:50%}
+.zs-film-markers button[aria-current=true]:after{background:#2347D9}
+.zs-film-controls{display:flex;gap:10px}
+.zs-film-controls button{display:grid;place-items:center;width:48px;height:48px;border:1px solid #2347D980;border-radius:50%;color:#2347D9}
+.zs-film-controls button:last-child{background:#2347D9;color:white}
+.zs-film-controls button:disabled{opacity:.4;cursor:default}
+#main-content #services.zs-film-static{height:auto}
+.zs-film-static .zs-film-stage{position:relative;height:auto;padding-block:80px}
+.zs-film-static .zs-film-window{overflow:visible;cursor:auto}
+.zs-film-static .zs-film-rail{height:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;transform:none}
+.zs-film-static .zs-film-card{position:relative;width:100%;height:350px;transform:none}
+.zs-film-static .zs-film-hint{visibility:hidden}
+@media(min-width:768px) and (max-height:780px){.zs-film-stage{padding-top:80px;padding-bottom:14px;gap:9px}.zs-film-window{padding-top:16px;padding-bottom:12px}.zs-film-description{min-height:50px;padding:8px 0}.zs-film-controls button{width:42px;height:42px}}
+@media(max-width:767px){#main-content #services.zs-film-services{height:320svh}.zs-film-stage{padding:76px 20px 14px;justify-content:flex-start;gap:10px}.zs-film-intro{grid-template-columns:1fr;gap:8px}.zs-film-intro>div>p{font-size:11px;margin-bottom:8px}.zs-film-intro h2{font-size:clamp(2.125rem,7vw,3rem)}.zs-film-subtitle{justify-self:start;font-size:14px}.zs-film-window{padding:10px 12px 9px}.zs-film-rail{transform:none}.zs-film-caption{font-size:18px;height:56px}.zs-film-description{grid-template-columns:1fr;gap:5px;min-height:80px;padding:8px 0}.zs-film-description strong{font-size:16px}.zs-film-description>span{font-size:13px}.zs-film-footer{gap:8px;flex-wrap:wrap}.zs-film-hint{order:3;font-size:9px}.zs-film-timeline{flex:1;width:auto;gap:7px}.zs-film-controls{gap:6px}.zs-film-controls button{width:40px;height:40px}#main-content #services.zs-film-static{height:auto}.zs-film-static .zs-film-rail{grid-template-columns:repeat(2,minmax(0,1fr))}.zs-film-static .zs-film-card{height:250px}.zs-film-static .zs-film-caption{font-size:14px}}
+@media(max-height:540px) and (orientation:landscape){#main-content #services.zs-film-services{height:auto}.zs-film-stage{position:relative;height:auto;padding-block:80px 24px}.zs-film-window{overflow:visible}.zs-film-rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:auto;gap:8px;transform:none}.zs-film-card{position:relative;width:100%;height:230px}.zs-film-hint{visibility:hidden}}
