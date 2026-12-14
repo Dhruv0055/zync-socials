@@ -1,38 +1,66 @@
-/* Sculptural gradient curves, not a border or a separate content section. */
+/* Feathered cobalt mesh curves — no hard divider edges. */
 .archive-site #main-content > .zs-mesh-transition{
  position:relative;
- height:clamp(84px,9vw,146px);
+ height:clamp(92px,10vw,156px);
  overflow:hidden;
  isolation:isolate;
  pointer-events:none;
  background:var(--archive-paper,#ece8e0);
  --wave-direction:1;
+ --glow-x:78%;
+ --wave-blur:clamp(7px,1.1vw,18px);
+ mask-image:linear-gradient(to bottom,transparent 0%,#000 24%,#000 65%,transparent 100%);
 }
-.archive-site #main-content > .zs-mesh-transition:nth-of-type(even){--wave-direction:-1}
+.archive-site #main-content > .zs-mesh-transition:nth-of-type(even){
+ --wave-direction:-1;
+ --glow-x:22%;
+}
+/* Soft ambient gradient blends the two curved layers into the paper. */
+.archive-site #main-content > .zs-mesh-transition::before{
+ content:"";
+ position:absolute;
+ inset:-25% -5%;
+ background:
+ radial-gradient(ellipse 30% 44% at var(--glow-x) 49%,#6682d94d 0%,#9cafe63b 38%,transparent 100%),
+ radial-gradient(ellipse 43% 55% at var(--glow-x) 61%,#b7bce82e 0%,transparent 100%);
+ filter:blur(clamp(10px,1.7vw,28px));
+}
 .archive-site #main-content > .zs-mesh-transition .zs-mesh-wave{
  position:absolute;
  display:block;
- inset:0 -5%;
- width:110%;
- height:100%;
+ inset:-8% -7%;
+ width:114%;
+ height:116%;
  overflow:visible;
  transform:scaleX(var(--wave-direction));
- mask-image:linear-gradient(to bottom,transparent 0%,#000 24%,#000 62%,transparent 100%);
+ opacity:.78;
+ filter:blur(var(--wave-blur));
+}
+.archive-site #main-content > .zs-mesh-transition .zs-mesh-wave path:first-of-type{
+ opacity:.72;
+}
+.archive-site #main-content > .zs-mesh-transition .zs-mesh-wave path:last-of-type{
+ opacity:.92;
 }
 @supports(animation-timeline:view()){
  @media(prefers-reduced-motion:no-preference){
   .archive-site #main-content > .zs-mesh-transition .zs-mesh-wave{
-   animation:zs-wave-flow linear both;
+   animation:zs-wave-flow ease-in-out both;
    animation-timeline:view();
    animation-range:entry 0% exit 100%;
   }
   @keyframes zs-wave-flow{
-   from{transform:scaleX(var(--wave-direction)) translateX(-2%) scaleY(.85);opacity:.78}
-   to{transform:scaleX(var(--wave-direction)) translateX(2%) scaleY(1.1);opacity:1}
+   0%{transform:scaleX(var(--wave-direction)) translate3d(-2%,2%,0) scaleY(.92);opacity:.64}
+   50%{transform:scaleX(var(--wave-direction)) translate3d(0,0,0) scaleY(1);opacity:.82}
+   100%{transform:scaleX(var(--wave-direction)) translate3d(2%,-2%,0) scaleY(1.04);opacity:.68}
   }
  }
 }
 @media(max-width:767px){
- .archive-site #main-content > .zs-mesh-transition{height:clamp(58px,15vw,85px)}
+ .archive-site #main-content > .zs-mesh-transition{
+  height:clamp(66px,17vw,94px);
+  --wave-blur:7px;
+ }
  .archive-site #main-content > .zs-mesh-transition .zs-mesh-wave{width:125%;inset-inline:-12.5%}
+ .archive-site #main-content > .zs-mesh-transition::before{filter:blur(12px)}
 }
