@@ -145,3 +145,50 @@
 .archive-site #main-content #client-work,.archive-site #main-content #services,.archive-site #main-content #packages{background:transparent}
 @media(max-width:767px){.archive-nav nav{height:60px;gap:10px}.archive-wordmark{gap:8px;font-size:9px}.archive-wordmark strong{font-size:14px}.archive-wordmark i{width:18px}.archive-nav-links{display:none}.archive-menu-button{display:block}.archive-mobile-menu{display:grid;padding:12px 18px 20px;background:var(--archive-paper);border-top:1px solid var(--archive-rule)}.archive-mobile-menu a{padding:14px 0;border-bottom:1px solid var(--archive-rule);font-size:16px;font-weight:600}.archive-site #contact .section-display{font-size:clamp(36px,9vw,52px)}}
 @media(min-width:768px) and (max-height:760px){.archive-hero{--tape-h:min(35vh,27vw);--shelf-top:44%}.archive-title{top:17%}.archive-caption{top:calc(var(--shelf-top) + var(--tape-h)*.5 + 3vh)}}
+
+/* Hero collision fix: reserve real layout space for the headline and the 3D shelf.
+   The projected cover can extend beyond its untransformed box, so keep a safe
+   vertical inset around the shelf, rather than overlaying it on the headline. */
+.archive-hero{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto auto minmax(180px,1fr) auto auto auto;
+  align-items:center;
+  row-gap:12px;
+  min-height:760px;
+  padding:90px 0 22px;
+}
+.archive-hero>.archive-kicker{
+  position:relative;inset:auto;grid-row:1;grid-column:1;
+  margin:0 clamp(18px,4vw,60px);
+}
+.archive-hero>.archive-title{
+  position:relative;inset:auto;transform:none;grid-row:2;grid-column:1;
+  justify-self:center;width:auto;max-width:calc(100% - 36px);
+  font-size:clamp(28px,4vw,58px);line-height:1.06;
+  margin:0;text-align:center;white-space:normal;
+}
+.archive-hero>.archive-shelf{
+  position:relative;inset:auto;transform:none;grid-row:3;grid-column:1;
+  align-self:center;
+  height:min(calc(100% - 40px),var(--tape-h));
+  min-height:120px;width:100%;
+}
+.archive-hero>.archive-caption{
+  position:relative;inset:auto;transform:none;grid-row:4;grid-column:1;
+  justify-self:center;
+}
+.archive-hero>.archive-ruler{
+  position:relative;inset:auto;grid-row:5;grid-column:1;
+  margin:4px clamp(18px,4vw,60px) 0;
+}
+.archive-hero>.archive-bottom{
+  position:relative;inset:auto;grid-row:6;grid-column:1;
+  margin:0 clamp(18px,4vw,60px);
+}
+@media(max-width:767px){
+  .archive-hero{min-height:700px;max-height:none;padding:76px 0 18px;row-gap:9px;grid-template-rows:auto auto minmax(160px,1fr) auto auto auto}
+  .archive-hero>.archive-title{font-size:clamp(30px,8vw,46px);line-height:1.08}
+  .archive-hero>.archive-shelf{height:min(calc(100% - 32px),var(--tape-h))}
+  .archive-hero>.archive-kicker{align-items:start}
+}
