@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { ArchiveShelf } from '../../sections/Hero/ArchiveShelf'
 import { ServicesSection } from '../../sections/Services/ServicesSection'
 import { EditorialProjectIndex } from '../../sections/SelectedPortfolio/EditorialProjectIndex'
-import { CLIENT_LOGOS } from '../../data/clientLogos'
+import { GoodCompany } from '../../sections/BrandExperience/GoodCompany'
 import { PeopleBehindWork } from '../../sections/Team/PeopleBehindWork'
 import { PACKAGES } from '../../data/packages'
 import { CollaborationsSection } from '../../sections/Collaborations/CollaborationsSection'
@@ -11,10 +11,6 @@ import { TestimonialsSection } from '../../sections/Testimonials/TestimonialsSec
 import { ContactSection } from '../../sections/Contact/ContactSection'
 import { FooterSection } from '../../sections/Footer/FooterSection'
 
-function Logo({logo}:{logo:typeof CLIENT_LOGOS[number]}){
- const [fallback,setFallback]=useState(0)
- return <div>{fallback>=2?<span>{logo.name}</span>:<img loading="lazy" decoding="async" alt={logo.name} src={fallback===0?logo.src:'/assets/client-logos/'+logo.slug+(logo.slug==='aigiri'?'.png':'.webp')} onError={()=>setFallback(v=>v+1)}/>}</div>
-}
 export function HomePage(){
  const location=useLocation()
  const [selectedPackage,setSelectedPackage]=useState<string|null>(null)
@@ -26,11 +22,7 @@ export function HomePage(){
   <ArchiveShelf/>
   <ServicesSection/>
   <EditorialProjectIndex/>
-  <section id="client-work" className="archive-section">
-    <p className="archive-label">02 / Brand experience</p><h2>Good company.</h2>
-    <p className="archive-intro">Selected brands from Hasti’s professional portfolio, including client work and individual projects.</p>
-    <div className="archive-logo-grid">{CLIENT_LOGOS.map(logo=><Logo key={logo.slug} logo={logo}/>)}</div>
-  </section>
+  <GoodCompany/>
   <CollaborationsSection/>
   <TestimonialsSection/>
   <PeopleBehindWork/>
