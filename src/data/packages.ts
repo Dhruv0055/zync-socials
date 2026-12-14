@@ -15,7 +15,7 @@ export const PACKAGES: SocialPackage[] = [
     postsCount: 10,
     postsLabel: '10 posts per month',
     description:
-      'Ideal for small businesses looking to establish a social media presence with essential content and engagement.',
+      'Ideal for small businesses looking to establish a social media presence. Provides essential content and engagement to build your audience.',
     inclusions: [
       '10 high-quality posts per month',
       'Content strategy, planning & execution',
@@ -66,6 +66,7 @@ export const PACKAGES: SocialPackage[] = [
       'Influencer marketing campaigns',
       'Meta management & ad support',
       'Performance tracking, analytics & optimisation',
+      'Engagement-focused captions & strong CTAs',
       'Trend forecasting & content research',
       'Reels strategy for maximum reach',
       'Brand positioning & aesthetic direction',
