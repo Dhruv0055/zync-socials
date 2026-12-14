@@ -70,6 +70,27 @@ html:not(.film-ready) .film-label{width:calc(100% - 24px)}
 @media(max-width:767px){.frame-copy.expanded h2,.frame.active .frame-copy.expanded h2{font-size:clamp(21px,5.5vw,30px)}.frame-copy:not(.expanded){display:none}.service-description{grid-template-columns:1fr;gap:5px;min-height:82px;padding:10px 0}.service-description strong{font-size:16px}.service-description span{font-size:13px}.note{display:none}.film-window{padding-bottom:9px}.footer{gap:8px}}
 html:not(.film-ready) .frame>img{inset:34px 8px 78px;height:calc(100% - 112px);object-fit:contain}
 html:not(.film-ready) .frame-copy{display:flex}
+
+/* Final photo-first editorial filmstrip: native-sized images, no raster scaling. */
+.rail{transform:rotate(-1.5deg)}
+.frame,.frame.active{background:#f5f1e9;color:var(--ink);border:1px solid #251b1726;border-radius:5px;box-shadow:0 5px 12px #201a1514;contain:layout paint;transition:none!important;will-change:transform}
+.frame-media{inset:24px 0 62px;background:#e4dfd6;border-radius:0}
+.frame img,.frame.active img{inset:0;width:100%;height:100%;object-fit:contain;transform:none!important;filter:none!important;image-rendering:auto}
+.frame-media:after,.frame-dim{display:none}
+.film-label{top:0;left:0;right:0;width:auto;height:24px;padding:0 9px;align-items:center;background:#191819;color:#f5f1e9;font-size:9px;letter-spacing:.11em;transform:none!important}
+.frame-copy,.frame.active .frame-copy{bottom:0;left:0;right:0;width:auto;height:62px;padding:8px 10px;display:flex;align-items:center;transform:none!important;background:#f5f1e9;border-top:1px solid #24108d25;opacity:1!important}
+.frame-copy.expanded{display:none!important}
+.frame-copy h2,.frame.active .frame-copy h2{font:700 clamp(13px,1.15vw,19px)/1.12 "Inter Tight",Arial,sans-serif;letter-spacing:-.015em;text-transform:none;max-width:none;margin:0;color:#211b21;overflow-wrap:normal}
+.frame.active .frame-copy h2{color:var(--blue)}
+.frame-copy .number,.frame-copy .frame-arrow,.frame-copy p{display:none}
+.frame.active{border-color:#24108d70}
+.film-window{padding-top:24px;padding-bottom:23px}
+.service-description{padding:12px 0;min-height:60px}
+@media(max-width:767px){.rail{transform:none}.frame-copy,.frame.active .frame-copy{display:flex}.frame-copy h2,.frame.active .frame-copy h2{font-size:19px}.film-window{padding-top:10px;padding-bottom:12px}.frame-media{inset:24px 0 62px}}
+@media(min-width:768px) and (max-height:780px){.film-window{padding-top:13px;padding-bottom:14px}.service-description{min-height:50px;padding:8px 0}}
+html:not(.film-ready) .frame>img{inset:24px 0 62px;width:100%;height:calc(100% - 86px);object-fit:contain}
+html:not(.film-ready) .frame-copy{width:auto}
+
 </style></head><body><div class="scroll-track" id="scroll-track"><div class="scroll-stage" id="scroll-stage"><header><div class="brand">ZYNC<br>SOCIALS<small> ®</small></div><span>Motion study / Skills &amp; Services</span><a href="https://zync-socials.vercel.app/">Original site ↗</a></header><main><section class="intro"><div><p class="eyebrow">Creative services —</p><h1 class="title">Skills &amp;<span>Services</span></h1></div><div class="script">Professional<br>Expertise</div><p class="intro-copy">Building internet-first brands &amp; digital experiences.</p></section><div class="film-window" id="window"><div class="rail" id="rail">
 <button class="frame active" type="button" aria-pressed="true"><img src="/assets/canva/zync-mockup-icecream.png" alt="Zync original brand identity campaign" draggable="false"><span class="film-label"><span>ZYNC 400</span><span>▸ 01</span></span><div class="frame-copy"><span class="number">01 / 05</span><h2>Brand identity design</h2><p>From strategy to visual systems, we build brands with personality and purpose.</p><span class="frame-arrow">→</span></div></button>
 <button class="frame" type="button" aria-pressed="false"><img src="/assets/canva/artisans-sharing.jpg" alt="The Artisans Table original lifestyle creative" draggable="false"><span class="film-label"><span>ZYNC 400</span><span>▸ 02</span></span><div class="frame-copy"><span class="number">02 / 05</span><h2>Social media content creation</h2><p>Platform-native content that connects, engages and converts.</p><span class="frame-arrow">→</span></div></button>
@@ -93,10 +114,10 @@ const parts=frames.map((f,i)=>{
 });
 function measure(){
  W=rail.clientWidth;gap=mobile.matches?10:Math.min(12,Math.max(7,W*.009));
- baseW=mobile.matches?Math.min(340,window.innerWidth*.72):(W-gap*(N-1))/(N-1+2.05);
- wideW=mobile.matches?baseW:baseW*2.05;
- baseH=mobile.matches?clamp(window.innerHeight*.36,210,350):clamp(window.innerHeight*.36,230,455);
- wideH=mobile.matches?baseH:baseH*1.13;
+ baseW=mobile.matches?Math.min(340,window.innerWidth*.72):(W-gap*(N-1))/(N-1+1.48);
+ wideW=mobile.matches?baseW:baseW*1.48;
+ baseH=mobile.matches?clamp(window.innerHeight*.40,235,380):clamp(window.innerHeight*.39,245,455);
+ wideH=mobile.matches?baseH:baseH*1.18;
  rail.style.setProperty('--base-w',baseW+'px');rail.style.setProperty('--wide-w',wideW+'px');rail.style.setProperty('--base-h',baseH+'px');rail.style.setProperty('--rail-h',wideH+12+'px');
  trackTop=track.getBoundingClientRect().top+window.scrollY;travel=Math.max(0,track.offsetHeight-stage.offsetHeight);
  goal=travel>0?clamp((window.scrollY-trackTop)/travel,0,1)*(N-1):goal;
@@ -108,20 +129,16 @@ function paint(){
  for(let i=0;i<N;i++){
   const a=(i===lo?1-t:0)+(i===hi?t:0),w=mix(baseW,wideW,a),h=mix(baseH,wideH,a),sx=w/baseW,sy=h/baseH,y=(wideH-h)/2;
   const {f,dim,copy,big,label,img}=parts[i];
-  f.style.transform='translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0) scale('+sx.toFixed(4)+','+sy.toFixed(4)+')';
-  const inverse='scale('+(1/sx).toFixed(4)+','+(1/sy).toFixed(4)+')';
-  copy.style.transform=inverse;big.style.transform=inverse;label.style.transform=inverse;
-  copy.style.opacity=mobile.matches?'0':String(1-a);big.style.opacity=mobile.matches?'1':String(a);
-  dim.style.opacity=String(.24*(1-a));
-  // Crop against a stable source instead of animating a CSS filter or changing image dimensions.
-  const mw=Math.max(1,baseW-16),mh=Math.max(1,baseH-112);
-  const nw=img.naturalWidth||mw,nh=img.naturalHeight||mh;
-  const baseFit=Math.min(mw/nw,mh/nh),fit=Math.min(mw*sx/nw,mh*sy/nh),factor=fit/baseFit;
-  img.style.transform='scale('+(factor/sx).toFixed(4)+','+(factor/sy).toFixed(4)+')';
+  // Render the photograph at its real display size, not as a scaled thumbnail.
+  f.style.width=w.toFixed(2)+'px';
+  f.style.height=h.toFixed(2)+'px';
+  f.style.transform='translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0)';
+  copy.style.opacity='1';
+  big.style.opacity='0';
   x+=w+gap;
  }
  const next=clamp(Math.round(pos),0,N-1);
- if(next!==active){active=next;parts.forEach(({f,copy,big},i)=>{f.classList.toggle('active',i===active);f.setAttribute('aria-pressed',String(i===active));copy.setAttribute('aria-hidden',String(i===active));big.setAttribute('aria-hidden',String(i!==active));markers.children[i].setAttribute('aria-current',String(i===active))});document.getElementById('index').textContent=String(active+1).padStart(2,'0');document.getElementById('service-title').textContent=parts[active].title;document.getElementById('service-summary').textContent=parts[active].description}
+ if(next!==active){active=next;parts.forEach(({f,copy,big},i)=>{f.classList.toggle('active',i===active);f.setAttribute('aria-pressed',String(i===active));copy.setAttribute('aria-hidden','false');big.setAttribute('aria-hidden','true');markers.children[i].setAttribute('aria-current',String(i===active))});document.getElementById('index').textContent=String(active+1).padStart(2,'0');document.getElementById('service-title').textContent=parts[active].title;document.getElementById('service-summary').textContent=parts[active].description}
  markers.style.setProperty('--progress',String(pos/(N-1)));
 }
 function tick(now){
