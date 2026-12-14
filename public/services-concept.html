@@ -19,7 +19,7 @@ header{height:76px;display:flex;align-items:center;justify-content:space-between
 .film-window{position:relative;overflow:hidden;touch-action:pan-y;scroll-snap-type:none;scrollbar-width:none}
 .rail{position:relative;display:block;width:100%;height:var(--rail-h,440px);transform:rotate(-2.8deg);transform-origin:center;overflow:visible}
 .frame,.frame.active{position:absolute;left:0;top:0;display:block;width:var(--base-w,200px);height:var(--base-h,360px);padding:0;min-width:0;max-width:none;flex:none;overflow:hidden;transform-origin:0 0;transition:none!important;will-change:transform;box-shadow:none;border-radius:9px;contain:layout paint style;isolation:isolate}
-.frame img,.frame.active img{position:absolute;top:0;left:0;inset:auto;width:100%;height:100%;object-fit:cover;border-radius:0;filter:none!important;transition:none;z-index:0}
+.frame img,.frame.active img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;filter:none!important;transition:none;z-index:0}
 .frame:after{content:none}
 .frame-media{position:absolute;inset:34px 8px 8px;overflow:hidden;border-radius:5px;pointer-events:none;background:#282523}
 .frame-media:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 18%,#12121226 38%,#141414c9 74%,#121212ed);z-index:1}
@@ -39,6 +39,15 @@ header{height:76px;display:flex;align-items:center;justify-content:space-between
 @media(max-width:767px){.rail{transform:none}.film-window{overflow:hidden}.frame,.frame.active{border-radius:9px}.frame-copy h2,.frame.active .frame-copy h2,.frame-copy.expanded h2,.frame.active .frame-copy.expanded h2{font-size:clamp(30px,9vw,43px)}.frame-copy.expanded p{font-size:14px}.scroll-stage{justify-content:flex-start}.frame-copy:not(.expanded){display:none}}
 @media(max-height:500px) and (orientation:landscape){.scroll-stage{position:relative;height:auto;min-height:0;overflow:visible}.scroll-track{height:auto}}
 @media(prefers-reduced-motion:reduce){.frame,.frame-copy,.frame-dim{will-change:auto}}
+
+/* Keep all five cards visible even if script is disabled or initialization fails. */
+html:not(.film-ready) .rail{display:flex;align-items:center;gap:12px;height:auto}
+html:not(.film-ready) .frame{position:relative;flex:1 1 0;width:auto;min-width:0;height:clamp(230px,39vh,490px);transform:none}
+html:not(.film-ready) .frame.active{flex-grow:2.05}
+html:not(.film-ready) .frame>img{inset:34px 8px 8px;width:calc(100% - 16px);height:calc(100% - 42px)}
+html:not(.film-ready) .frame-copy{width:calc(100% - 24px)}
+html:not(.film-ready) .film-label{width:calc(100% - 24px)}
+@media(max-width:767px){html:not(.film-ready) .rail{width:max-content;transform:none}html:not(.film-ready) .film-window{overflow-x:auto}html:not(.film-ready) .frame{flex:none;width:72vw;max-width:340px}}
 </style></head><body><div class="scroll-track" id="scroll-track"><div class="scroll-stage" id="scroll-stage"><header><div class="brand">ZYNC<br>SOCIALS<small> ®</small></div><span>Motion study / Skills &amp; Services</span><a href="https://zync-socials.vercel.app/">Original site ↗</a></header><main><section class="intro"><div><p class="eyebrow">Creative services —</p><h1 class="title">Skills &amp;<span>Services</span></h1></div><div class="script">Professional<br>Expertise</div><p class="intro-copy">Building internet-first brands &amp; digital experiences.</p></section><div class="film-window" id="window"><div class="rail" id="rail">
 <button class="frame active" type="button" aria-pressed="true"><img src="/assets/canva/zync-mockup-icecream.png" alt="Zync original brand identity campaign" draggable="false"><span class="film-label"><span>ZYNC 400</span><span>▸ 01</span></span><div class="frame-copy"><span class="number">01 / 05</span><h2>Brand identity design</h2><p>From strategy to visual systems, we build brands with personality and purpose.</p><span class="frame-arrow">→</span></div></button>
 <button class="frame" type="button" aria-pressed="false"><img src="/assets/canva/artisans-sharing.jpg" alt="The Artisans Table original lifestyle creative" draggable="false"><span class="film-label"><span>ZYNC 400</span><span>▸ 02</span></span><div class="frame-copy"><span class="number">02 / 05</span><h2>Social media content creation</h2><p>Platform-native content that connects, engages and converts.</p><span class="frame-arrow">→</span></div></button>
@@ -46,9 +55,11 @@ header{height:76px;display:flex;align-items:center;justify-content:space-between
 <button class="frame" type="button" aria-pressed="false"><img src="/assets/canva/jkshah-mothers-day.jpg" alt="JK Shah Classes original campaign artwork" draggable="false"><span class="film-label"><span>ZYNC 400</span><span>▸ 04</span></span><div class="frame-copy"><span class="number">04 / 05</span><h2>Marketing campaign support</h2><p>Creative direction and execution support for brand campaigns.</p><span class="frame-arrow">→</span></div></button>
 <button class="frame" type="button" aria-pressed="false"><img src="/assets/canva/hazelwolf-patience.png" alt="Hazelwolf original editorial creative" draggable="false"><span class="film-label"><span>ZYNC 400</span><span>▸ 05</span></span><div class="frame-copy"><span class="number">05 / 05</span><h2>Creative strategy development</h2><p>Big-picture thinking, creative direction and brand growth strategy.</p><span class="frame-arrow">→</span></div></button>
 </div></div><div class="footer"><div class="hint">Scroll to explore / ← →</div><div class="timeline"><em id="index">01</em><div class="markers" id="markers"></div><em>05</em></div><div class="controls"><button id="prev" type="button" aria-label="Previous service">←</button><button id="next" type="button" aria-label="Next service">→</button></div></div><p class="note">Interactive concept only · original portfolio assets · not yet integrated into the website</p></main></div></div><div class="scroll-exit">End of services / scroll back to replay ↑</div><script>
+(() => {
+"use strict";
 const frames=[...document.querySelectorAll('.frame')],markers=document.getElementById('markers'),win=document.getElementById('window'),rail=document.getElementById('rail'),track=document.getElementById('scroll-track'),stage=document.getElementById('scroll-stage'),mobile=matchMedia('(max-width:767px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
 const N=frames.length,clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
-let active=-1,goal=0,pos=0,raf=0,last=0,top=0,travel=0,W=0,baseW=0,wideW=0,baseH=0,wideH=0,gap=0,drag=null,suppressUntil=0,manualUntil=0;
+let active=-1,goal=0,pos=0,raf=0,last=0,trackTop=0,travel=0,W=0,baseW=0,wideW=0,baseH=0,wideH=0,gap=0,drag=null,suppressUntil=0,manualUntil=0;
 const parts=frames.map((f,i)=>{
  const img=f.querySelector('img'),media=document.createElement('div'),dim=document.createElement('div'),copy=f.querySelector('.frame-copy'),big=copy.cloneNode(true);
  media.className='frame-media';dim.className='frame-dim';img.decoding='async';img.loading='eager';media.append(img,dim);f.prepend(media);
@@ -64,8 +75,8 @@ function measure(){
  baseH=mobile.matches?clamp(window.innerHeight*.43,230,380):clamp(window.innerHeight*.39,230,490);
  wideH=mobile.matches?baseH:baseH*1.13;
  rail.style.setProperty('--base-w',baseW+'px');rail.style.setProperty('--wide-w',wideW+'px');rail.style.setProperty('--base-h',baseH+'px');rail.style.setProperty('--rail-h',wideH+12+'px');
- top=track.getBoundingClientRect().top+window.scrollY;travel=Math.max(0,track.offsetHeight-stage.offsetHeight);
- goal=travel>0?clamp((window.scrollY-top)/travel,0,1)*(N-1):goal;
+ trackTop=track.getBoundingClientRect().top+window.scrollY;travel=Math.max(0,track.offsetHeight-stage.offsetHeight);
+ goal=travel>0?clamp((window.scrollY-trackTop)/travel,0,1)*(N-1):goal;
  paint();schedule();
 }
 function paint(){
@@ -94,8 +105,8 @@ function tick(now){
  if(Math.abs(goal-pos)>.001)schedule();else last=0;
 }
 function schedule(){if(!raf)raf=requestAnimationFrame(tick)}
-function readScroll(){if(drag||performance.now()<manualUntil||travel<=0)return;goal=clamp((window.scrollY-top)/travel,0,1)*(N-1);schedule()}
-function select(i){i=(Math.round(i)+N)%N;goal=i;manualUntil=performance.now()+100; if(travel>0)window.scrollTo({top:top+travel*i/(N-1),behavior:'auto'});schedule()}
+function readScroll(){if(drag||performance.now()<manualUntil||travel<=0)return;goal=clamp((window.scrollY-trackTop)/travel,0,1)*(N-1);schedule()}
+function select(i){i=(Math.round(i)+N)%N;goal=i;manualUntil=performance.now()+100; if(travel>0)window.scrollTo({top:trackTop+travel*i/(N-1),behavior:'auto'});schedule()}
 window.addEventListener('scroll',readScroll,{passive:true});
 window.addEventListener('resize',measure,{passive:true});
 window.addEventListener('wheel',()=>{manualUntil=0;},{passive:true});
@@ -105,5 +116,8 @@ win.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={x:e.clientX,
 win.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.horizontal&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){drag.horizontal=true;win.setPointerCapture(e.pointerId)}if(drag.horizontal){goal=clamp(drag.start-dx/(baseW+gap),0,N-1);schedule()}});
 function endDrag(e){if(!drag||e.pointerId!==drag.id)return;const was=drag.horizontal;drag=null;if(was){suppressUntil=performance.now()+250;select(Math.round(goal))}else readScroll()}
 window.addEventListener('pointerup',endDrag);win.addEventListener('pointercancel',endDrag);
-measure();document.fonts.ready.then(measure);
+document.documentElement.classList.add('film-ready');
+measure();pos=goal;paint();
+if(document.fonts)document.fonts.ready.then(measure);
+})();
 </script></body></html>
