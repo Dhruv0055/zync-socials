@@ -31,3 +31,30 @@
 .zs-studio-story .zs-story-copy a,.zs-studio-story .zs-story-closing a{color:inherit;text-decoration:underline}
 .zs-studio-story .zs-story-copy a:focus-visible,.zs-studio-story .zs-story-closing a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
 @media(max-width:767px){#team.zs-studio-story,#team.zs-studio-story #studio{scroll-margin-top:60px}.zs-studio-story .zs-story-opening{min-height:55svh}.zs-studio-story .zs-story-chapter{padding-top:40px}}
+
+/* Override the legacy archive rule which cleared all team article backgrounds.
+   Keep the chapter's foreground and background paired even during scroll. */
+.archive-site #main-content #team.zs-studio-story article.zs-story-chapter-1{
+ background: #ece8e0;
+ color: #141414;
+}
+.archive-site #main-content #team.zs-studio-story article.zs-story-chapter-2{
+ background: #1f3fb0;
+ color: #ece8e0;
+}
+#team.zs-studio-story .zs-story-chapter-2 :is(.zs-story-eyebrow,.zs-story-story-copy h3,.zs-story-identity h4,.zs-story-role,.zs-story-bio,.zs-story-visual-note,.zs-story-story-copy a){
+ color:#ece8e0;
+}
+#team.zs-studio-story .zs-story-story-copy a{color:inherit;text-decoration:underline}
+#team.zs-studio-story .zs-story-chapter-1 .zs-story-story-copy{color:#141414}
+#team.zs-studio-story .zs-story-chapter-1 .zs-story-story-copy h3{color:#1f3fb0}
+/* Keep the copy readable at all scroll positions, not only after the reveal. */
+.zs-story-scrub .zs-story-chapter .zs-story-story-copy{opacity:1}
+/* Crop the black strip from the original Mridul photograph without replacing it. */
+#team.zs-studio-story .zs-story-chapter-2 .zs-story-picture-inner img{
+ object-position:center 48%;
+ transform:translate3d(0,calc(-5% + var(--image-y,0px)),0) scale(calc(var(--photo-scale,1.07) * 1.15));
+}
+@media(prefers-reduced-motion:reduce){
+ #team.zs-studio-story .zs-story-chapter-2 .zs-story-picture-inner img{transform:translateY(-5%) scale(1.23)}
+}
