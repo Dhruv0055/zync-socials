@@ -1,0 +1,33 @@
+/* Scoped to creator collaborations. Full-bleed ribbons follow vertical scroll. */
+#main-content #collaborations.zs-collab{position:relative;scroll-margin-top:76px;color:var(--archive-ink,#141414);--cell:175px}
+.zs-collab-track{position:relative}
+.zs-collab-stage{display:flex;flex-direction:column;justify-content:center;padding:clamp(30px,5vw,70px) 0}
+.zs-collab-heading{width:100%;max-width:1600px;margin:0 auto;padding:0 5%;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:24px;align-items:end;flex-shrink:0}
+.zs-collab-heading h2{font-size:clamp(42px,7.3vw,110px);font-weight:600;line-height:.88;letter-spacing:-.065em;color:var(--archive-blue,#1f3fb0);margin:14px 0 0}
+.zs-collab-heading em{font-family:Newsreader,Georgia,serif;font-weight:400}
+.zs-collab-heading>p{font-size:clamp(15px,1.5vw,22px);line-height:1.4;max-width:34ch;justify-self:end;margin:0}
+.zs-collab-scene{display:none;width:100%;overflow:hidden;isolation:isolate;flex-direction:column;flex-shrink:0;padding:clamp(34px,5vh,66px) 0;gap:clamp(12px,2vh,24px)}
+.zs-collab-band{width:calc(100% + 320px);margin-left:-160px;flex-shrink:0;overflow:hidden;background:#f6f2ea;border-block:1px solid #1f3fb02a;border-bottom:7px solid var(--archive-blue,#1f3fb0);box-shadow:0 9px 17px #251a1514;transform:rotate(-3deg)}
+.zs-collab-band:nth-child(2){transform:rotate(2.5deg)}
+.zs-collab-band:nth-child(3){transform:rotate(-2deg)}
+.zs-collab-belt,.zs-collab-copy{display:flex;width:max-content;flex:none}
+.zs-collab-belt{will-change:transform}
+.zs-collab-mark{width:var(--cell);height:clamp(65px,12vh,108px);flex:none;display:grid;place-items:center;padding:18px 23px;border-right:1px solid #1f3fb035;color:#171717;text-decoration:none;min-width:0}
+.zs-collab-mark img{display:block;width:100%;height:100%;object-fit:contain;max-height:68px;max-width:145px}
+.zs-collab-word{font-size:clamp(17px,2vw,28px);font-weight:700;line-height:1.05;letter-spacing:-.04em;text-align:center;overflow-wrap:anywhere}
+.zs-collab-mark:hover{color:var(--archive-blue,#1f3fb0)}
+.zs-collab-mark:focus-visible,.zs-collab-browse summary:focus-visible,.zs-collab-browse a:focus-visible{outline:2px solid var(--archive-blue,#1f3fb0);outline-offset:-3px}
+.zs-collab-static{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;max-width:1440px;width:100%;margin:28px auto 0;padding:0 5%}
+.zs-collab-static .zs-collab-mark{width:100%;height:100px;border:1px solid #1f3fb035;padding:12px}
+.zs-collab-browse{display:none;max-width:1440px;margin:auto;padding:12px 5% 28px;font-size:13px}
+.zs-collab-browse summary{cursor:pointer;color:var(--archive-blue,#1f3fb0);font-weight:600}
+.zs-collab-browse-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.zs-collab-browse-list>*{padding:8px 11px;border:1px solid #1f3fb035;text-decoration:none;color:inherit}
+.zs-collab-motion .zs-collab-track{height:250svh}
+.zs-collab-motion .zs-collab-stage{position:sticky;top:76px;height:calc(100svh - 76px);padding:16px 0;overflow:hidden}
+.zs-collab-motion .zs-collab-scene{display:flex}
+.zs-collab-motion .zs-collab-static{display:none}
+.zs-collab-motion .zs-collab-browse{display:block}
+@media(max-width:767px){#main-content #collaborations.zs-collab{scroll-margin-top:60px;--cell:128px}.zs-collab-heading{grid-template-columns:1fr;gap:15px;padding:0 20px}.zs-collab-heading h2{font-size:clamp(40px,10vw,68px)}.zs-collab-heading>p{justify-self:start;font-size:15px}.zs-collab-scene{padding:25px 0;gap:12px}.zs-collab-band{width:calc(100% + 160px);margin-left:-80px;border-bottom-width:5px}.zs-collab-mark{height:clamp(58px,10vh,88px);padding:12px 15px}.zs-collab-mark img{max-height:54px}.zs-collab-word{font-size:19px}.zs-collab-motion .zs-collab-track{height:240svh}.zs-collab-motion .zs-collab-stage{top:60px;height:calc(100svh - 60px)}.zs-collab-static{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.zs-collab-static .zs-collab-mark{height:84px;padding:8px}}
+@media(min-width:768px) and (max-height:760px){.zs-collab-heading h2{font-size:clamp(42px,6.3vw,82px)}.zs-collab-scene{padding:30px 0;gap:13px}.zs-collab-mark{height:76px;padding-block:10px}}
+@media(prefers-reduced-motion:reduce){.zs-collab-motion .zs-collab-track{height:auto}.zs-collab-motion .zs-collab-stage{position:relative;top:auto;height:auto;overflow:visible}.zs-collab-motion .zs-collab-scene,.zs-collab-motion .zs-collab-browse{display:none}.zs-collab-motion .zs-collab-static{display:grid}}
