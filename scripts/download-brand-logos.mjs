@@ -120,6 +120,126 @@ const assets=[
     "name": "be-bodywise",
     "url": "https://i.mscwlns.co/media/misc/others/BB%20logo%20black_ciw2ao.png?tr=w-500,c-at_max",
     "file": "be-bodywise.png"
+  },
+  {
+    "name": "burger-king",
+    "url": "https://www.burgerking.in/static/media/home-logo.ac4ab057.png",
+    "file": "burger-king.png"
+  },
+  {
+    "name": "tanishq",
+    "url": "https://www.tanishq.co.in/on/demandware.static/-/Sites-Tanishq-site-catalog/default/dw93daefac/header-mega-menu/thumbnail-icons/tanishq-logo-more-updated.svg",
+    "file": "tanishq.svg"
+  },
+  {
+    "name": "mars-cosmetics",
+    "url": "https://marscosmetics.in/cdn/shop/files/LOGO_WHITE-_MARS_150x@2x.png?v=1633455993",
+    "file": "mars-cosmetics.png"
+  },
+  {
+    "name": "wpl",
+    "url": "https://images.ctfassets.net/vnnp2s7xqnss/5Rrr3JCyZX3v3BN2hRpDfj/ab50046b622441afea181bb1280ca337/WPL_Logo.png",
+    "file": "wpl.png"
+  },
+  {
+    "name": "myntra",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/65c5da9f878952603e370d03_Myntra-Logo_1.svg",
+    "file": "myntra.svg"
+  },
+  {
+    "name": "pizza-hut",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pizza_Hut_logo.svg",
+    "file": "pizza-hut.svg"
+  },
+  {
+    "name": "oneplus",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/OP_LU_Reg_1L_RGB_red_copy-01.svg",
+    "file": "oneplus.svg"
+  },
+  {
+    "name": "oppo",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/OPPO_LOGO_2019.svg",
+    "file": "oppo.svg"
+  },
+  {
+    "name": "garnier",
+    "url": "https://www.garnier.in/-/media/project/loreal/brand-sites/garnier/apac/in/garnier-logo-new-menu.png",
+    "file": "garnier.png"
+  },
+  {
+    "name": "pvr-inox",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/PVR_INOX_logo.svg",
+    "file": "pvr-inox.svg"
+  },
+  {
+    "name": "coke-studio",
+    "url": "https://cokestudio.coke2home.com/coke-studio-logo.png",
+    "file": "coke-studio.png"
+  },
+  {
+    "name": "enrich",
+    "url": "https://www.enrichbeauty.com/logo/enrich-ink.svg",
+    "file": "enrich.svg"
+  },
+  {
+    "name": "miniso",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Miniso_2023.svg",
+    "file": "miniso.svg"
+  },
+  {
+    "name": "yousta",
+    "url": "https://relianceretail.com/img/brands/larg/yousta.jpg",
+    "file": "yousta.jpg"
+  },
+  {
+    "name": "intune",
+    "url": "https://intunefashion.com/cdn/shop/files/INTUNE_logo_Yellow.png?v=1706678828",
+    "file": "intune.png"
+  },
+  {
+    "name": "outzidr",
+    "url": "https://outzidr.com/icons/header/outzidr-logo.svg",
+    "file": "outzidr.svg"
+  },
+  {
+    "name": "starbucks",
+    "url": "https://starbucks.in/assets/icon/logo.png",
+    "file": "starbucks.png"
+  },
+  {
+    "name": "rapido",
+    "url": "https://www.rapido.bike/images/NewLogo.svg",
+    "file": "rapido.svg"
+  },
+  {
+    "name": "realme",
+    "url": "https://image01.realme.net/general/20261214/17972161960002ec5252a67f347b8af5b30f3f03af53a.svg",
+    "file": "realme.svg"
+  },
+  {
+    "name": "apollo-pharmacy",
+    "url": "https://images.apollo247.in/images/pharmacy_logo.svg",
+    "file": "apollo-pharmacy.svg"
+  },
+  {
+    "name": "thums-up",
+    "url": "https://www.coca-cola.com/content/dam/onexp/in/en/brands/thums-up/tup_new_rgb_logo_r1_ctc.png",
+    "file": "thums-up.png"
+  },
+  {
+    "name": "ponds",
+    "url": "https://ponds.in/cdn/shop/files/Pond_s_new_logo_360x.png?v=1717156060",
+    "file": "ponds.png"
+  },
+  {
+    "name": "nykaa",
+    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Nykaa_New_Logo.svg",
+    "file": "nykaa.svg"
+  },
+  {
+    "name": "oreo",
+    "url": "https://cdn.shopify.com/oxygen-v2/29113/15908/32818/5377455/assets/logo-Dw8E8LY5.webp",
+    "file": "oreo.webp"
   }
 ]
 const dir=new URL('../public/assets/official-logos/',import.meta.url)
