@@ -1,0 +1,31 @@
+#team.zs-people{scroll-margin-top:76px}
+.zs-people-heading{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:32px}
+.zs-people-heading h2{margin-bottom:0}
+.zs-people-heading h2 em{font-family:Newsreader,Georgia,serif;font-weight:400}
+.zs-people-heading>p{max-width:28ch;color:#6d6a63;font-size:clamp(15px,1.4vw,19px);line-height:1.5}
+.zs-people-stage{position:relative;isolation:isolate;padding-bottom:20px}
+.zs-people-portraits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.zs-people-portrait{position:relative;display:block;isolation:isolate;aspect-ratio:3/4;overflow:hidden;border:0;padding:0;background:#dcd8cf;cursor:pointer;text-align:left}
+.zs-people-portrait img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 30%;filter:grayscale(1) brightness(.9);transition:filter .5s,transform .65s}
+.zs-people-portrait.is-selected img,.zs-people-portrait:hover img,.zs-people-portrait:focus-visible img{filter:none;transform:scale(1.025)}
+.zs-people-portrait.is-selected{background:#1f3fb0}
+.zs-people-portrait.is-selected::after{content:"";position:absolute;inset:0;pointer-events:none;border:3px solid #1f3fb0}
+.zs-people-portrait:focus-visible{outline-offset:3px;z-index:2}
+.zs-people-number{position:absolute;top:13px;left:13px;z-index:1;background:#ece8e0;color:#1f3fb0;padding:6px 8px;font-size:10px;font-weight:600;letter-spacing:.1em}
+.zs-people-name{position:absolute;bottom:0;left:0;right:0;padding:30px 15px 17px;background:linear-gradient(transparent,#141414b8);color:white;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:clamp(12px,1.6vw,20px);font-weight:600}
+.zs-people-initials{display:grid;place-items:center;height:100%;font-family:Newsreader,Georgia,serif;font-size:clamp(56px,11vw,145px);color:#6d6a63}
+.zs-people-portrait.is-selected .zs-people-initials{color:#ece8e0}
+.zs-people-profile{position:relative;z-index:3;width:min(100%,560px);margin:-12px 0 0 auto;padding:clamp(22px,3vw,40px);background:rgba(250,248,242,.97)!important;border:1px solid #ffffffa0;border-radius:6px;box-shadow:0 12px 45px #14141414;backdrop-filter:blur(12px)}
+.zs-people-profile-top{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #1f3fb030;padding-bottom:14px}
+.zs-people-profile-copy{animation:zs-person-reveal .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes zs-person-reveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.zs-people-profile h3{font-size:clamp(29px,3.3vw,47px);line-height:1;letter-spacing:-.055em;color:#1f3fb0;margin:22px 0 8px}
+.zs-people-role{font-size:12px;font-weight:600;color:#6d6a63}
+.zs-people-bio{font-family:Newsreader,Georgia,serif;font-size:clamp(18px,1.7vw,23px);line-height:1.4;margin:20px 0}
+.zs-people-profile-copy a{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:#1f3fb0;text-decoration:underline;text-underline-offset:4px}
+.zs-people-controls{display:flex;gap:8px;justify-content:flex-end;margin-top:15px}
+.zs-people-controls button{width:44px;height:44px;border:1px solid #1f3fb063;display:grid;place-items:center;border-radius:50%;color:#1f3fb0}
+.zs-people-controls button:hover{background:#1f3fb0;color:#fff}
+@media(min-width:1000px){.zs-people-portraits{width:88%}.zs-people-profile{margin-top:-80px;margin-right:0}.zs-people-name{padding-bottom:20px}.zs-people-portrait:last-child .zs-people-name{padding-bottom:90px}}
+@media(max-width:767px){.zs-people-heading{display:block}.zs-people-heading>p{margin-top:18px}.zs-people-portraits{gap:4px}.zs-people-number{top:6px;left:6px;padding:4px;font-size:9px}.zs-people-name{font-size:10px;padding:20px 6px 8px}.zs-people-name svg{display:none}.zs-people-profile{margin:8px 0 0;width:100%}.zs-people-portrait{aspect-ratio:2/3}}
+@media(prefers-reduced-motion:reduce){.zs-people-profile-copy{animation:none}.zs-people-portrait img{transition:none}}
