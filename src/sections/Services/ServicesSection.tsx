@@ -1,5 +1,4 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import './servicesFilmstrip.css'
 
@@ -20,7 +19,6 @@ export function ServicesSection() {
   const stage = useRef<HTMLDivElement>(null)
   const rail = useRef<HTMLDivElement>(null)
   const viewport = useRef<HTMLDivElement>(null)
-  const progress = useRef<HTMLSpanElement>(null)
   const cards = useRef<(HTMLButtonElement | null)[]>([])
   const choose = useRef<(i: number) => void>(()=>{})
   const [active,setActive] = useState(0)
@@ -51,7 +49,6 @@ export function ServicesSection() {
       }
       const next=clamp(Math.round(pos),0,N-1)
       if(next!==current){current=next;setActive(next)}
-      if(progress.current)progress.current.style.transform='scaleX('+pos/(N-1)+')'
     }
     const tick=(now:number)=>{
       raf=0
@@ -136,12 +133,6 @@ export function ServicesSection() {
             <span className="zs-film-caption">{service.title}</span>
           </button>)}
         </div>
-      </div>
-      <div className="zs-film-description" aria-live="polite"><strong>{SERVICES[active].title}</strong><span>{SERVICES[active].description}</span></div>
-      <div className="zs-film-footer">
-        <span className="zs-film-hint">Scroll to explore / ← →</span>
-        <div className="zs-film-timeline"><span>{number(active)}</span><div className="zs-film-markers"><span ref={progress} className="zs-film-progress"/>{SERVICES.map((s,i)=><button key={s.title} type="button" aria-label={s.title} aria-current={active===i?'true':undefined} onClick={()=>choose.current(i)}/>)}</div><span>05</span></div>
-        <div className="zs-film-controls"><button type="button" aria-label="Previous service" disabled={active===0} onClick={()=>choose.current(active-1)}><ArrowLeft size={21}/></button><button type="button" aria-label="Next service" disabled={active===N-1} onClick={()=>choose.current(active+1)}><ArrowRight size={21}/></button></div>
       </div>
     </div>
   </section>
