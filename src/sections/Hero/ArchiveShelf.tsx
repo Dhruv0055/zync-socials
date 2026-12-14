@@ -29,7 +29,6 @@ export function ArchiveShelf(){
  const caption=projects[active]
  const chosen=open===null?null:projects[open]
  const step=(d:number)=>{target.current=Math.round(target.current)+d}
- const jump=(i:number)=>{const t=Math.round(target.current);target.current=t+mod(i-mod(t,n)+Math.floor(n/2),n)-Math.floor(n/2)}
  const reveal=(i:number,el?:HTMLElement)=>{
    lastTrigger.current=el??document.activeElement as HTMLElement
    setOpen(i)
@@ -148,8 +147,6 @@ export function ArchiveShelf(){
      </div>
      <button className="archive-arrow" type="button" onClick={()=>step(1)} aria-label="Next project">⟶</button>
    </div>
-   <div className="archive-ruler" aria-label="Project index">{projects.map((p,i)=><button key={p.slug} type="button" aria-label={'Select '+p.name} aria-current={active===i?'true':undefined} onClick={()=>jump(i)}><span className="archive-tick"/><span>{pad(i+1)}</span></button>)}</div>
-   <div className="archive-bottom"><span>Drag to explore / ← →</span><a href="#services">Discover the studio ↓</a><span>Selected work — {pad(n)} projects</span></div>
    <dialog ref={dialog} className="archive-detail" onCancel={e=>{e.preventDefault();close()}} aria-labelledby="archive-detail-title">
      {chosen&&<><div className="archive-detail-bar"><button type="button" onClick={close}>✕ &nbsp; Close project</button><span>ZYNC SOCIALS — PROJECT ARCHIVE</span></div><div className="archive-detail-grid"><div className="archive-detail-copy"><p className="archive-index">{chosen.category} / {chosen.number}</p><h2 id="archive-detail-title">{chosen.name}</h2><p className="archive-detail-credit">{chosen.relationship}</p><p className="archive-detail-objective">{chosen.objective}</p><p>{chosen.visualDirection}</p><div className="archive-detail-tags">{chosen.deliverables.map(d=><span key={d}>{d}</span>)}</div><Link onClick={close} to={'/portfolio/'+chosen.slug} className="archive-outline">View full case study ↗</Link></div><div className="archive-detail-art"><img src={chosen.coverImage} alt={chosen.name+' original campaign artwork'}/></div></div></>}
    </dialog>
