@@ -1,0 +1,134 @@
+/* Mobile-only refinement: retain all approved desktop designs and copy. */
+@media(max-width:767px){
+ .archive-site .archive-nav nav{padding-inline:14px;gap:8px}
+ .archive-wordmark{min-width:0;gap:7px}
+ .archive-menu-button{flex:0 0 44px}
+ .archive-mobile-menu{max-height:calc(100dvh - 60px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:max(20px,env(safe-area-inset-bottom))}
+ .archive-mobile-menu a{min-height:48px}
+ .archive-site #main-content [id]{scroll-margin-top:70px}
+ .archive-site .archive-hero{height:auto;min-height:min(680px,100svh);max-height:none;grid-template-rows:auto auto auto auto;padding:76px 0 24px;row-gap:16px;--tape-h:clamp(180px,66vw,300px)}
+ .archive-hero>.archive-kicker{margin-inline:16px;font-size:9px;line-height:1.4;gap:8px}
+ .archive-hero>.archive-kicker span{max-width:48%}
+ .archive-hero>.archive-kicker span:last-child{text-align:right}
+ .archive-hero>.archive-title{font-size:clamp(32px,9.5vw,48px);line-height:1.05}
+ .archive-hero>.archive-shelf{height:var(--tape-h);margin:14px 0 10px;min-height:0}
+ .archive-hero>.archive-caption{width:calc(100% - 24px);gap:5px;grid-template-columns:44px minmax(0,1fr) 44px}
+ .archive-caption h2{font-size:clamp(22px,6.4vw,32px);overflow-wrap:break-word}
+ .archive-caption .archive-category{font-size:12px;line-height:1.4}
+ .archive-caption .archive-category button{min-height:44px}
+ .archive-arrow{min-width:44px;min-height:44px}
+ .archive-detail-bar{flex-wrap:wrap;gap:8px}
+ .archive-detail-grid{min-height:0;padding:12px 18px 32px;gap:22px}
+ .archive-detail-copy h2{font-size:clamp(34px,10vw,48px)}
+ .archive-detail-copy>p:not(.archive-index){font-size:17px}
+ .archive-detail-art img{height:auto;max-height:45svh}
+ /* Native swipe strip instead of a 320svh scroll trap. */
+ #main-content #services.zs-film-services{height:auto;scroll-margin-top:60px}
+ #services .zs-film-stage{position:relative;top:auto;height:auto;overflow:visible;padding:38px 16px 28px;gap:12px}
+ #services .zs-film-intro{display:block;padding:0;margin:0}
+ #services .zs-film-subtitle{margin-top:9px;max-width:36ch}
+ #services .zs-film-window{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#1f3fb060 transparent;touch-action:pan-x pan-y;padding:8px 16px 15px;margin:0 -16px;overscroll-behavior-inline:contain}
+ #services .zs-film-rail{display:flex;gap:12px;transform:none;height:auto;width:max-content;padding-right:16px}
+ #services .zs-film-card{position:relative;flex:0 0 min(76vw,320px);width:min(76vw,320px);height:clamp(235px,69vw,320px);transform:none;scroll-snap-align:center}
+ #services .zs-film-caption{height:auto;min-height:54px;padding:10px;font-size:16px;line-height:1.2}
+ #services .zs-film-label{font-size:9px}
+ #services.zs-film-static .zs-film-rail{display:flex}
+ #main-content #work-index.zs-editorial-index{padding:36px 0 30px}
+ .zs-editorial-header h2{font-size:clamp(42px,11vw,68px)}
+ .zs-editorial-stack{height:clamp(230px,72vw,340px)}
+ .zs-editorial-list button{grid-template-columns:minmax(0,1fr) minmax(82px,30%);gap:8px;min-height:50px;padding:10px 0}
+ .zs-editorial-name{font-size:clamp(20px,5.8vw,25px)}
+ .zs-editorial-type{font-size:9px;letter-spacing:.06em}
+ .zs-editorial-project-meta{gap:8px;flex-wrap:wrap}
+ /* Readable 3-column logo grid, no fixed-height clipping. */
+ #main-content #client-work.zs-company{height:auto;scroll-margin-top:60px}
+ #client-work .zs-company-stage{position:relative;top:auto;height:auto;padding:34px 16px;overflow:visible}
+ #client-work .zs-company-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:clamp(58px,18vw,78px);height:auto;min-height:0;max-height:none;gap:8px}
+ #client-work .zs-company-logo{padding:4px;opacity:1!important;transform:none!important}
+ #client-work .zs-company-logo img{max-height:60px;width:100%;height:100%;object-fit:contain}
+ #client-work .zs-company-type{opacity:.065!important;transform:none!important}
+ #client-work .zs-company-composition{padding:8px 0}
+ #collaborations .zs-collab-heading h2{font-size:clamp(34px,9.5vw,54px);overflow-wrap:normal}
+ #collaborations .zs-collab-stage{height:auto;min-height:0}
+ #collaborations .zs-collab-track{height:auto}
+ #testimonials .zs-cl-letter-set{padding:16px}
+ #testimonials .zs-cl-paper{padding:18px 15px}
+ #testimonials .zs-cl-identity h2{font-size:clamp(18px,5.3vw,22px);overflow-wrap:anywhere}
+ #testimonials .zs-cl-letter-set .zs-cl-identity,#testimonials .zs-cl-letter-set .zs-cl-paper-wrap,#testimonials .zs-cl-panel-index{opacity:1;will-change:auto}
+ #team.zs-studio-story .zs-story-opening h2{white-space:normal;font-size:clamp(29px,8.4vw,45px)}
+ #team.zs-studio-story .zs-story-chapter{padding:30px 6% 38px;min-height:0}
+ #team.zs-studio-story .zs-story-chapter-inner{gap:16px}
+ #team.zs-studio-story .zs-story-visual{padding:6px 0}
+ #team.zs-studio-story .zs-story-picture{width:min(84%,320px);will-change:auto}
+ #team.zs-studio-story.zs-story-scrub .zs-story-chapter .zs-story-picture{transform:rotate(-2deg)}
+ #team.zs-studio-story.zs-story-scrub .zs-story-chapter-2 .zs-story-picture{transform:rotate(2deg)}
+ #team.zs-studio-story.zs-story-scrub .zs-story-picture-inner{clip-path:none}
+ #team.zs-studio-story.zs-story-scrub .zs-story-story-copy{transform:none;opacity:1;will-change:auto}
+ #team.zs-studio-story .zs-story-identity h4{font-size:clamp(26px,7.5vw,36px);overflow-wrap:break-word}
+ #team.zs-studio-story .zs-story-story-copy h3,#team.zs-studio-story #hasti-rupareliya .zs-story-story-copy h3{font-size:clamp(30px,8vw,43px);line-height:1;overflow-wrap:break-word;margin:12px 0 20px}
+ #team.zs-studio-story .zs-story-bio{font-size:16px;line-height:1.6;overflow-wrap:break-word}
+ #team.zs-studio-story .zs-story-chapter-2 .zs-story-picture-inner img[src*="-headshot."]{transform:none;object-position:50% 18%}
+ #team.zs-studio-story .zs-story-story-copy a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+ /* Swipeable tickets keep the package detail close to the selector. */
+ #packages .zs-pass-intro{padding:30px 5% 10px}
+ #packages .zs-pass-intro h2{font-size:clamp(40px,11vw,64px)}
+ #packages .zs-pass-ticket-stage{padding:18px 5% 20px}
+ #packages .zs-pass-rail{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#1f3fb060 transparent;max-width:none;gap:14px;margin:0 -5px;padding:8px 10px 16px;touch-action:pan-x pan-y}
+ #packages .zs-pass-rail>div{flex:0 0 min(78vw,330px);scroll-snap-align:center}
+ #packages .zs-pass-ticket-shell{transform:none;opacity:1;will-change:auto;filter:none}
+ #packages .zs-pass-ticket{--lift:0px;--rx:0deg;--ry:0deg}
+ #packages .zs-pass-ticket-heading{display:flex;flex-wrap:nowrap;gap:8px}
+ #packages .zs-pass-ticket-main{padding:15px}
+ #packages .zs-pass-number{font-size:clamp(50px,14vw,65px)}
+ #packages .zs-pass-name{font-size:25px}
+ #packages .zs-pass-artwork{aspect-ratio:1.7}
+ #packages .zs-pass-detail-wrap{padding:0 5% 26px}
+ #packages .zs-pass-detail{padding:20px;gap:16px}
+ #packages .zs-pass-detail figure img{max-height:290px}
+ #packages .zs-pass-cta{width:100%}
+ #contact.zs-contact-desk{padding:18px 10px 24px}
+ #contact .zs-desk-stage{padding:22px 10px;overflow:hidden}
+ #contact .zs-desk-note,#contact .zs-desk-brief{padding:24px 17px}
+ #contact.zs-contact-desk .zs-desk-note h2{font-size:clamp(34px,9.5vw,48px)}
+ #contact .zs-desk-note:after{font-size:23px;top:15px;right:15px}
+ #contact .zs-desk-fields{gap:15px}
+ #contact.zs-contact-desk .zs-desk-field :is(input,textarea,select){font-size:16px;min-height:44px}
+ #contact.zs-contact-desk .zs-desk-chip,#contact .zs-desk-packages label{min-height:44px}
+ #contact .zs-desk-send a{min-height:44px;justify-content:center;flex:1 1 145px}
+ #contact .zs-desk-review{padding:13px}
+ .archive-site footer.zs-paper-footer{--tear-height:50px;padding:65px 5% 24px}
+ .zs-paper-footer .zs-footer-hero h2{font-size:clamp(38px,10.4vw,66px)}
+ .zs-footer-star{font-size:40px;width:40px;top:0}
+ .zs-footer-links{gap:20px 12px}
+ .zs-paper-footer .zs-footer-links a{padding-block:5px}
+ .zs-footer-caption{flex-wrap:wrap;gap:10px}
+ .zs-paper-footer button.zs-footer-back{min-height:44px}
+ /* Work and Archive use one compact filter row, safe text and touch targets. */
+ #main-content.zs-film-page .zs-film-intro h1,#main-content.zs-mood-page .zs-mood-intro h1{font-size:clamp(43px,12vw,82px)}
+ #main-content.zs-film-page .zs-film-filters button,#main-content.zs-mood-page .zs-mood-filters button{min-height:40px}
+ #main-content.zs-film-page .zs-film-project-head h2{overflow-wrap:anywhere}
+ #main-content.zs-film-page .zs-film-art{height:min(84vw,58svh)}
+ #main-content.zs-film-page .zs-film-buttons button{width:44px;height:44px}
+ .zs-film-lightbox,.zs-mood-viewer{padding:16px 12px max(16px,env(safe-area-inset-bottom))}
+ .zs-film-light-photo img,.zs-mood-view-image img{max-height:62dvh;max-width:100%;height:auto;width:auto}
+ .zs-film-light-head strong,.zs-mood-view-top strong{min-width:0;overflow-wrap:anywhere;font-size:14px}
+ .zs-film-lightbox button,.zs-mood-viewer button{width:44px;height:44px}
+ .zs-mood-filterbar{gap:8px;align-items:start}
+ .zs-mood-filters{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding:4px 0 9px;scrollbar-width:thin;scrollbar-color:#1f3fb060 transparent}
+ .zs-mood-filters button{flex:none}
+ #main-content.zs-mood-page .zs-mood-print{transform:rotate(calc(var(--rot) * .55))}
+ .zs-moodboard{gap:14px;padding:14px 5px 25px}
+ .zs-mood-pause{min-height:40px}
+ .zs-project-detail{padding-inline:16px;padding-bottom:38px;min-width:0}
+ .zs-project-detail .hero-display{overflow-wrap:anywhere}
+ .zs-project-detail figure{min-width:0}
+ .zs-project-detail section[aria-label="Campaign artwork"]{margin-top:34px}
+ .zs-project-detail nav[aria-label="Project pagination"]{margin-top:32px;padding-top:16px}
+}
+@media(max-width:360px){
+ .archive-wordmark i,.archive-wordmark>span{display:none}
+ .zs-footer-star{display:none}
+ #testimonials .zs-cl-identity,#testimonials .zs-cl-letter-set:nth-child(2) .zs-cl-identity{grid-template-columns:78px minmax(0,1fr);gap:10px}
+ #testimonials .zs-cl-photo-frame{max-width:78px}
+ #contact .zs-desk-number{font-size:30px}
+}

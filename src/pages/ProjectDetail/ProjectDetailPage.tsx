@@ -38,7 +38,7 @@ export function ProjectDetailPage() {
 
   return (
     <div style={{ backgroundColor: study.palette.bg }} className="min-h-screen pt-24">
-      <main id="main-content" className="mx-auto max-w-[1440px] px-5 pb-20 md:px-12">
+      <main id="main-content" className="zs-project-detail mx-auto max-w-[1440px] px-5 pb-20 md:px-12">
         <div className="mb-8 flex items-center justify-between">
           <Link
             to="/work"

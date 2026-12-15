@@ -63,7 +63,7 @@ export function GoodCompany(){
   const schedule=()=>{if(enabled&&!raf)raf=requestAnimationFrame(tick)}
   const configure=()=>{
    cancelAnimationFrame(raf);raf=0;last=0
-   enabled=!reduce.matches&&!compact.matches
+   enabled=!reduce.matches&&!compact.matches&&!mobile.matches
    section.classList.toggle('zs-company-motion',enabled)
    pos=goal=read();paint(pos)
   }
@@ -71,6 +71,7 @@ export function GoodCompany(){
   window.addEventListener('resize',configure,{passive:true})
   reduce.addEventListener('change',configure)
   compact.addEventListener('change',configure)
+  mobile.addEventListener('change',configure)
   configure()
   return()=>{
    cancelAnimationFrame(raf)
@@ -78,6 +79,7 @@ export function GoodCompany(){
    window.removeEventListener('resize',configure)
    reduce.removeEventListener('change',configure)
    compact.removeEventListener('change',configure)
+   mobile.removeEventListener('change',configure)
    section.classList.remove('zs-company-motion')
   }
  },[])

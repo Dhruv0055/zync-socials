@@ -8,7 +8,7 @@ const groups=Array.from({length:3},(_,row)=>CREATOR_COLLABORATIONS.filter((_,i)=
 function BrandMark({brand,moving=false}:{brand:BrandCollaboration;moving?:boolean}){
  const [failed,setFailed]=useState(false)
  const visual=officialLogos[brand.name]&&!failed
-  ? <img src={officialLogos[brand.name]} alt={brand.name} style={brand.name==="MARS"?{filter:"brightness(0)"}:undefined} decoding="async" draggable={false} onError={()=>setFailed(true)}/>
+  ? <img src={officialLogos[brand.name]} alt={brand.name} style={brand.name==="MARS"?{filter:"brightness(0)"}:undefined} decoding="async" loading="lazy" draggable={false} onError={()=>setFailed(true)}/>
   : <span className="zs-collab-word">{brand.name}</span>
  return brand.portfolioUrl
   ? <a className="zs-collab-mark" href={brand.portfolioUrl} target="_blank" rel="noopener noreferrer" aria-label={brand.name+' — original campaign'} tabIndex={moving?-1:undefined}>{visual}</a>

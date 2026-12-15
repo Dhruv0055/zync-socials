@@ -1,0 +1,53 @@
+import { test, expect } from '@playwright/test'
+for (const width of [320, 390, 430]) {
+ test.describe('Current mobile layout at '+width+'px',()=>{
+  test.use({viewport:{width,height:844},isMobile:true,hasTouch:true})
+  test('homepage controls and compact sections',async({page})=>{
+   await page.goto('/')
+   await expect(page.getByRole('heading',{level:1})).toContainText('Good work.')
+   await page.getByRole('button',{name:'Open menu'}).click()
+   await expect(page.locator('#archive-menu')).toBeVisible()
+   await page.getByRole('button',{name:'Close menu'}).click()
+   await expect(page.locator('#archive-menu')).toHaveCount(0)
+   await page.locator('#services').scrollIntoViewIfNeeded()
+   const service=await page.locator('#services').boundingBox()
+   expect(service!.height).toBeLessThan(844)
+   const strip=page.locator('#services .zs-film-window')
+   expect(await strip.evaluate(el=>el.scrollWidth>el.clientWidth)).toBe(true)
+   await page.locator('#client-work').scrollIntoViewIfNeeded()
+   await expect(page.locator('#client-work .zs-company-logo')).toHaveCount(25)
+   await page.locator('#packages').scrollIntoViewIfNeeded()
+   await page.getByRole('button',{name:'Explore Growth package'}).click()
+   await expect(page.locator('#creative-pass-details')).toContainText('Growth')
+   await page.getByRole('button',{name:'Request pricing for Growth'}).click()
+   await expect(page.locator('#contact')).toBeVisible()
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true)
+  })
+  test('work and archive navigation and viewer',async({page})=>{
+   await page.goto('/work')
+   await expect(page.locator('.zs-film-project')).toHaveCount(6)
+   await expect(page.locator('.zs-film-art')).toHaveCount(23)
+   await page.locator('.zs-film-art').first().click()
+   await expect(page.getByRole('dialog')).toBeVisible()
+   await page.keyboard.press('Escape')
+   await expect(page.getByRole('dialog')).toHaveCount(0)
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true)
+   await page.goto('/archive')
+   await expect(page.locator('.zs-mood-print')).toHaveCount(61)
+   await page.getByRole('button',{name:'Flavour Trails (10)',exact:true}).click()
+   await expect(page.locator('.zs-mood-print')).toHaveCount(10)
+   await page.locator('.zs-mood-print').first().click()
+   await expect(page.getByRole('dialog')).toBeVisible()
+   await page.getByRole('button',{name:'Close artwork'}).click()
+   await expect(page.getByRole('dialog')).toHaveCount(0)
+   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true)
+  })
+  test('contact and case study fit phone width',async({page})=>{
+   for(const route of ['/contact','/portfolio/jk-shah-classes','/portfolio/the-artisans-table','/portfolio/nuno-clothing','/portfolio/hazelwolf','/portfolio/solevo','/portfolio/zync-socials']){
+    await page.goto(route)
+    await expect(page.locator('#main-content')).toBeVisible()
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route).toBe(true)
+   }
+  })
+ })
+}

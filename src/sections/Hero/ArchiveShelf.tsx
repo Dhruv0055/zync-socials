@@ -26,9 +26,10 @@ export function ArchiveShelf(){
  const [open,setOpen]=useState<number|null>(null)
  const [direction,setDirection]=useState(1)
  const reduced=useRef(false)
+ const wake=useRef<()=>void>(()=>{})
  const caption=projects[active]
  const chosen=open===null?null:projects[open]
- const step=(d:number)=>{target.current=Math.round(target.current)+d}
+ const step=(d:number)=>{target.current=Math.round(target.current)+d;wake.current()}
  const reveal=(i:number,el?:HTMLElement)=>{
    lastTrigger.current=el??document.activeElement as HTMLElement
    setOpen(i)
@@ -39,16 +40,22 @@ export function ArchiveShelf(){
    const change=()=>{reduced.current=media.matches}
    change();media.addEventListener('change',change)
    let raf=0,last=0,h=360,depth=190,w=60,uMax=450,gap=12
+   const mobile=matchMedia('(max-width:767px)')
+   let visible=true
+   const schedule=()=>{if(!raf){last=0;raf=requestAnimationFrame(tick)}}
+   wake.current=schedule
    const measure=()=>{
      if(!stage.current)return
      h=stage.current.clientHeight
      depth=h*.68;w=h*.17;gap=h*.026
      uMax=h*(window.innerWidth<768?1.05:1.55)
+     schedule()
    }
    const resize=new ResizeObserver(measure)
    if(stage.current)resize.observe(stage.current)
-   measure()
    const tick=(now:number)=>{
+     raf=0
+     if(mobile.matches&&!visible)return
      const dt=Math.min(.05,(now-(last||now))/1000);last=now
      if(reduced.current)position.current=target.current
      else position.current+=(target.current-position.current)*(1-Math.exp(-(dragging.current?.moved?18:6)*dt))
@@ -86,10 +93,13 @@ export function ArchiveShelf(){
        el.tabIndex=focused?0:-1
        el.setAttribute('aria-hidden',visible?'false':'true')
      })
-     raf=requestAnimationFrame(tick)
+     if(!mobile.matches||Math.abs(target.current-position.current)>.0005)raf=requestAnimationFrame(tick)
    }
-   raf=requestAnimationFrame(tick)
-   return()=>{cancelAnimationFrame(raf);resize.disconnect();media.removeEventListener('change',change)}
+   const observer=typeof IntersectionObserver==='undefined'?null:new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible||!mobile.matches)schedule()})
+   if(root.current)observer?.observe(root.current)
+   mobile.addEventListener('change',schedule)
+   measure();schedule()
+   return()=>{cancelAnimationFrame(raf);observer?.disconnect();resize.disconnect();media.removeEventListener('change',change);mobile.removeEventListener('change',schedule);wake.current=()=>{}}
  },[])
  useEffect(()=>{
    if(open===null)return
@@ -109,8 +119,8 @@ export function ArchiveShelf(){
    let timer=0
    const wheel=(e:WheelEvent)=>{
      if(Math.abs(e.deltaX)<Math.abs(e.deltaY)&&!e.shiftKey)return
-     e.preventDefault();target.current+=(e.deltaX||e.deltaY)*.012
-     window.clearTimeout(timer);timer=window.setTimeout(()=>{target.current=Math.round(target.current)},140)
+     e.preventDefault();target.current+=(e.deltaX||e.deltaY)*.012;wake.current()
+     window.clearTimeout(timer);timer=window.setTimeout(()=>{target.current=Math.round(target.current);wake.current()},140)
    }
    el.addEventListener('wheel',wheel,{passive:false})
    return()=>{el.removeEventListener('wheel',wheel);window.clearTimeout(timer)}
@@ -122,15 +132,15 @@ export function ArchiveShelf(){
    <div className="archive-shelf" ref={stage} role="group" aria-label="Interactive project archive. Use left and right arrow keys to browse."
       onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}}}
       onPointerDown={e=>{if(e.button!==0)return;dragging.current={x:e.clientX,t:target.current,moved:false,id:e.pointerId};suppressClick.current=false}}
-      onPointerMove={e=>{const d=dragging.current;if(!d||d.id!==e.pointerId)return;const dx=e.clientX-d.x;if(Math.abs(dx)>5&&!d.moved){d.moved=true;stage.current?.setPointerCapture(e.pointerId)}if(d.moved){target.current=d.t-dx/(Math.max(40,(stage.current?.clientHeight??350)*.196));suppressClick.current=true}}}
-      onPointerUp={()=>{if(dragging.current?.moved)target.current=Math.round(target.current);dragging.current=null}}
-      onPointerCancel={()=>{target.current=Math.round(target.current);dragging.current=null}}>
+      onPointerMove={e=>{const d=dragging.current;if(!d||d.id!==e.pointerId)return;const dx=e.clientX-d.x;if(Math.abs(dx)>5&&!d.moved){d.moved=true;stage.current?.setPointerCapture(e.pointerId)}if(d.moved){target.current=d.t-dx/(Math.max(40,(stage.current?.clientHeight??350)*.196));suppressClick.current=true;wake.current()}}}
+      onPointerUp={()=>{if(dragging.current?.moved)target.current=Math.round(target.current);dragging.current=null;wake.current()}}
+      onPointerCancel={()=>{target.current=Math.round(target.current);dragging.current=null;wake.current()}}>
       <div className="archive-floor" aria-hidden="true"/>
       <div className="archive-stage">
         {Array.from({length:count},(_,i)=>{
           const p=projects[i%n]
           return <button type="button" key={i} ref={el=>{faces.current[i]=el}} className="archive-tape" aria-label={p.name+' — '+p.category} tabIndex={-1}
-            onClick={e=>{if(suppressClick.current){suppressClick.current=false;return}const r=mod(i-position.current+count/2,count)-count/2;if(Math.abs(r)<.5&&Math.abs(target.current-position.current)<.35)reveal(i%n,e.currentTarget);else target.current=Math.round(position.current+r)}}>
+            onClick={e=>{if(suppressClick.current){suppressClick.current=false;return}const r=mod(i-position.current+count/2,count)-count/2;if(Math.abs(r)<.5&&Math.abs(target.current-position.current)<.35)reveal(i%n,e.currentTarget);else{target.current=Math.round(position.current+r);wake.current()}}}>
             <span className="archive-spine" style={{backgroundColor:p.palette.accent}}><img src={p.coverImage} alt="" draggable={false}/><span>{p.name}</span><small>ZS / {pad(i%n+1)}</small></span>
             <span className="archive-cover"><img src={p.coverImage} alt="" draggable={false}/><span className="archive-cover-mark">ZS / {pad(i%n+1)}</span></span>
           </button>

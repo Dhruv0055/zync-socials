@@ -31,7 +31,7 @@ export function ServicesSection() {
     let pos=0, goal=0, current=-1, raf=0, last=0, top=0, travel=0, W=0, baseW=0, wideW=0, baseH=0, wideH=0, gap=10
     let drag:{x:number;y:number;start:number;id:number;horizontal:boolean}|null=null
     let suppressUntil=0
-    const isStatic=()=>reduce||compact.matches
+    const isStatic=()=>reduce||compact.matches||mobile.matches
     const paint=()=>{
       const lo=Math.floor(pos), hi=Math.min(N-1,lo+1)
       const t=pos-lo, eased=t*t*(3-2*t)
@@ -85,10 +85,16 @@ export function ServicesSection() {
     const select=(i:number)=>{
       if(performance.now()<suppressUntil)return
       goal=clamp(Math.round(i),0,N-1)
+      if(mobile.matches){
+        const card=cards.current[goal]
+        if(card)windowEl.scrollTo({left:card.offsetLeft-(windowEl.clientWidth-card.offsetWidth)/2,behavior:reduce?'auto':'smooth'})
+      }
       if(!isStatic()&&travel>0)window.scrollTo({top:top+travel*goal/(N-1),behavior:'auto'})
       schedule()
     }
     choose.current=select
+    const nativeScroll=()=>{if(!mobile.matches)return;const center=windowEl.getBoundingClientRect().left+windowEl.clientWidth/2;let nearest=0,distance=Infinity;cards.current.forEach((card,i)=>{if(!card)return;const r=card.getBoundingClientRect();const d=Math.abs(r.left+r.width/2-center);if(d<distance){distance=d;nearest=i}});if(nearest!==current){current=nearest;pos=goal=nearest;setActive(nearest)}}
+    windowEl.addEventListener('scroll',nativeScroll,{passive:true})
     const down=(e:PointerEvent)=>{if(e.button===0&&!isStatic())drag={x:e.clientX,y:e.clientY,start:goal,id:e.pointerId,horizontal:false}}
     const move=(e:PointerEvent)=>{
       if(!drag||e.pointerId!==drag.id)return
@@ -114,6 +120,7 @@ export function ServicesSection() {
     return ()=>{
       cancelAnimationFrame(raf);observer.disconnect()
       window.removeEventListener('scroll',readScroll);window.removeEventListener('resize',measure)
+      windowEl.removeEventListener('scroll',nativeScroll)
       windowEl.removeEventListener('pointerdown',down);windowEl.removeEventListener('pointermove',move)
       window.removeEventListener('pointerup',end);windowEl.removeEventListener('pointercancel',end)
     }
