@@ -84,3 +84,7 @@
  #team.zs-studio-story .zs-story-opening h2{font-size:clamp(21px,6.5vw,42px);letter-spacing:-.045em}
  #team.zs-studio-story .zs-story-opening>p:last-child{max-width:40ch}
 }
+
+/* New editorial portraits are full images, not the old screenshot with black strip. */
+#team.zs-studio-story .zs-story-chapter-2 .zs-story-picture-inner img[src*="/assets/team-portraits/"]{object-position:center 30%;transform:translate3d(0,var(--image-y,0px),0) scale(var(--photo-scale,1.07))}
+@media(prefers-reduced-motion:reduce){#team.zs-studio-story .zs-story-chapter-2 .zs-story-picture-inner img[src*="/assets/team-portraits/"]{transform:none}}

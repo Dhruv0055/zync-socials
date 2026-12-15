@@ -1,3 +1,5 @@
+import { TEAM_PORTRAITS } from './teamPortraits'
+
 export interface TeamMember {
   id: string
   name: string
@@ -29,7 +31,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
       'Shoot coordination',
     ],
     accentColor: '#2347D9',
-    portraitUrl: '/assets/canva/team-hasti.jpg',
+    portraitUrl: TEAM_PORTRAITS['hasti-rupareliya'] || '/assets/canva/team-hasti.jpg',
   },
   {
     id: 'mridul-khandelia',
@@ -48,7 +50,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
       'Coordination',
     ],
     accentColor: '#171717',
-    portraitUrl: '/assets/canva/team-mridul.jpg',
+    portraitUrl: TEAM_PORTRAITS['mridul-khandelia'] || '/assets/canva/team-mridul.jpg',
   },
   {
     id: 'parishi-mehta',

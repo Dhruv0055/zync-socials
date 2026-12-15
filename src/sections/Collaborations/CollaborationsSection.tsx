@@ -68,6 +68,6 @@ export function CollaborationsSection(){
     <div className="zs-collab-static" data-testid="collaborations-static-grid">{CREATOR_COLLABORATIONS.map(brand=><BrandMark key={brand.name} brand={brand}/>)}</div>
    </div>
   </div>
-  <div className="zs-collab-tools"><details className="zs-collab-browse"><summary>Browse all {CREATOR_COLLABORATIONS.length} collaborations</summary><div className="zs-collab-browse-list">{CREATOR_COLLABORATIONS.map(brand=>brand.portfolioUrl?<a key={brand.name} href={brand.portfolioUrl} target="_blank" rel="noopener noreferrer">{brand.name}</a>:<span key={brand.name}>{brand.name}</span>)}</div></details><button className="zs-collab-pause" type="button" aria-pressed={paused} onClick={()=>setPaused(p=>!p)}>{paused?"Resume motion":"Pause motion"}</button></div>
+  <button className="zs-collab-keyboard-pause" type="button" aria-pressed={paused} onClick={()=>setPaused(p=>!p)}>{paused?"Resume motion":"Pause motion"}</button>
  </section>
 }

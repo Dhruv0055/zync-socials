@@ -320,3 +320,35 @@ const priorityResults = await Promise.all(priorityAssets.map(async ({slug,urls})
  return [slug,'/assets/client-logos/'+slug+'.webp']
 }))
 await writeFile(new URL('../src/data/priorityLogoAssets.ts',import.meta.url),'// Generated during build from original public brand assets.\nexport const PRIORITY_LOGOS: Record<string,string> = '+JSON.stringify(Object.fromEntries(priorityResults),null,2)+'\n')
+
+// Source-labeled public editorial portraits; preserve original Canva portraits if
+// a source is unavailable or too small to use in the team section.
+const teamPortraitSources = [
+  {
+    "id": "hasti-rupareliya",
+    "url": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/929815940_18118104407173218_1840540734041958619_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=-KKA5Sq8_NUQ7kNvwFC4X_O&_nc_oc=Adpx1F-wgy3NZG_khHgx6Nx2oLoVjBuX1wy--WBANbFCnWtHfSL0HSC2HLZM1CxZmzo&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_gid=GuRAklxLQJRwHyH3b-eBZA&_nc_ss=7bb8c&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWjg95DpI8hFvFYqzm9fxzHJyiij94jqUPKaClXY8ijHg&oe=6B268B5D",
+    "source": "https://www.instagram.com/p/DgNivrjiFls/",
+    "fallback": "/assets/canva/team-hasti.jpg"
+  },
+  {
+    "id": "mridul-khandelia",
+    "url": "https://scontent-mia5-2.cdninstagram.com/v/t51.82787-15/926452278_18403858321204442_4665546138038821022_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=bf3JBi8YrVIQ7kNvwFyl2gN&_nc_oc=AdrDGoPVGwutvG5t2TLBG_atTkCMeIWawiqhRA7h7G8uRsINXUZ0Gxfi9AKMutXRHJY&_nc_zt=23&_nc_ht=scontent-mia5-2.cdninstagram.com&_nc_gid=HM3nsHWhumph126qK6S1ww&_nc_ss=7bb8c&_nc_ct=FQQ1Ciw8FQoVDgAAAA&oh=00_AQW-R91IbcXrSJFBTgYCUgF7om-yh1_lkwmcD1n5kX2pfQ&oe=6B26AF88",
+    "source": "https://www.instagram.com/p/DgIWs1PiC8h/",
+    "fallback": "/assets/canva/team-mridul.jpg"
+  }
+]
+const portraitDir = new URL('../public/assets/team-portraits/',import.meta.url)
+await mkdir(portraitDir,{recursive:true})
+const teamPortraitResults=await Promise.all(teamPortraitSources.map(async ({id,url,source,fallback})=>{
+ try{
+  const response=await fetch(url,{signal:AbortSignal.timeout(15000),headers:{'User-Agent':'Mozilla/5.0','Accept':'image/jpeg,image/webp,image/png,image/*;q=0.8'}})
+  if(!response.ok)throw Error('HTTP '+response.status)
+  const bytes=Buffer.from(await response.arrayBuffer()),ext=imageExt(bytes)
+  if(!ext||bytes.length<12000||bytes.length>5000000)throw Error('Invalid or thumbnail-sized portrait')
+  const file=id+'-editorial.'+ext
+  await writeFile(new URL(file,portraitDir),bytes)
+  console.log('Team portrait downloaded: '+id+' ('+bytes.length+' bytes) from '+source)
+  return [id,'/assets/team-portraits/'+file]
+ }catch(e){console.warn('Team portrait retained original: '+id+' '+e.message);return [id,fallback]}
+}))
+await writeFile(new URL('../src/data/teamPortraits.ts',import.meta.url),'// Generated from the team members’ public editorial posts.\nexport const TEAM_PORTRAITS: Record<string,string> = '+JSON.stringify(Object.fromEntries(teamPortraitResults),null,2)+'\n')
