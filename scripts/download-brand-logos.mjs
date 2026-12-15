@@ -326,8 +326,8 @@ await writeFile(new URL('../src/data/priorityLogoAssets.ts',import.meta.url),'//
 const teamPortraitSources = [
   {
     "id": "hasti-rupareliya",
-    "url": "https://www.talentrack.in/uploads/portfolio_actual_image/503/519/optim_503519_6450266c51f3d.jpg",
-    "source": "https://www.talentrack.in/talent/talentportfolio/uid/02a49dd48651657038ef32e756518904",
+    "url": "https://scontent-dfw5-1.cdninstagram.com/v/t51.82787-15/938664199_18118458212173218_3875424582448316930_n.jpg?stp=dst-jpegr_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjAxNzYzNDgzMzgyOTMwOA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNDA5Ni5oZHIucmVndWxhcl9waG90by5DMy5EeCJ9&_nc_ohc=32EE1a_-s4QQ7kNvwHpDnro&_nc_oc=AdoyXGPfDX0FGt560LvVpJWjH7oqBnJyYN-W543kN4krv_Jl7hljkF1wWXRG3hKnPZY&_nc_zt=23&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_gid=cD9n5V9db9iQQ7n-KJuXVQ&_nc_ss=7b389&_nc_ct=FQQlFBUKLDwVCBUCJQIAAAA&oh=00_AQUjz5BcXudjCYs0VFI8-pTcTze3Pq9IOB38AEHR35nE5g&oe=6B2697D1",
+    "source": "https://www.instagram.com/p/DgYIl25CCYh/",
     "fallback": "/assets/canva/team-hasti.jpg"
   },
   {
@@ -345,7 +345,7 @@ const teamPortraitResults=await Promise.all(teamPortraitSources.map(async ({id,u
   if(!response.ok)throw Error('HTTP '+response.status)
   const bytes=Buffer.from(await response.arrayBuffer()),ext=imageExt(bytes)
   if(!ext||bytes.length<12000||bytes.length>5000000)throw Error('Invalid or thumbnail-sized portrait')
-  const file=id+'-headshot.'+ext
+  const file=id+(id==='hasti-rupareliya'?'-recent-headshot.':'-headshot.')+ext
   await writeFile(new URL(file,portraitDir),bytes)
   console.log('Team portrait downloaded: '+id+' ('+bytes.length+' bytes) from '+source)
   return [id,'/assets/team-portraits/'+file]
