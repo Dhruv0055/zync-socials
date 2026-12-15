@@ -1,10 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
 import { CLIENT_LOGOS } from '../../data/clientLogos'
 import './goodCompany.css'
+import { prepareCompanyLogo } from './prepareCompanyLogo'
 
 function Logo({logo}:{logo:typeof CLIENT_LOGOS[number]}){
  const [fallback,setFallback]=useState(0)
- return <div className="zs-company-logo">{fallback>=2?<span>{logo.name}</span>:<img loading="lazy" decoding="async" alt={logo.name} src={fallback===0?logo.src:'/assets/client-logos/'+logo.slug+(logo.slug==='aigiri'?'.png':'.webp')} onError={()=>setFallback(v=>v+1)} draggable={false}/>}</div>
+ const [cleaned,setCleaned]=useState<string|null>(null)
+ const cleanFailed=useRef(false)
+ const source=fallback===0?logo.src:'/assets/client-logos/'+logo.slug+(logo.slug==='aigiri'?'.png':'.webp')
+ return <div className="zs-company-logo">{fallback>=2?<span>{logo.name}</span>:<img loading="lazy" decoding="async" alt={logo.name} src={cleaned||source} onLoad={event=>{
+   if(cleaned||cleanFailed.current)return
+   const result=prepareCompanyLogo(event.currentTarget)
+   if(result)setCleaned(result)
+ }} onError={()=>{
+   if(cleaned){cleanFailed.current=true;setCleaned(null);return}
+   setFallback(v=>v+1)
+ }} draggable={false}/>}</div>
 }
 const clamp=(x:number)=>Math.max(0,Math.min(1,x))
 const smooth=(x:number)=>{const t=clamp(x);return t*t*(3-2*t)}
