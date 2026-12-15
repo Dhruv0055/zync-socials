@@ -19,12 +19,30 @@ const number=(n:number)=>String(n).padStart(2,'0')
 
 function FilmReel({project,onOpen}:{project:CanvaCaseStudy;onOpen:(viewer:ViewerState,trigger:HTMLButtonElement)=>void}){
  const images=imagesFor(project)
+ const article=useRef<HTMLElement>(null)
  const strip=useRef<HTMLDivElement>(null)
  const drag=useRef<{id:number;x:number;left:number;moved:boolean}|null>(null)
  const suppressClick=useRef(0)
  const reduced=useReducedMotion()
  const [position,setPosition]=useState({index:0,ratio:0,portion:1,atStart:true,atEnd:true})
  const [dragging,setDragging]=useState(false)
+ // Enhance the already-visible content only once it enters the viewport.
+ // No initial opacity:0 or clipping state can strand the gallery offscreen.
+ useEffect(()=>{
+  const node=article.current
+  if(!node||reduced||window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return
+  const observer=new IntersectionObserver(entries=>{
+   for(const entry of entries){
+    if(entry.isIntersecting){
+     entry.target.classList.add('zs-film-entered')
+     observer.unobserve(entry.target)
+    }
+   }
+  },{threshold:0,rootMargin:'0px 0px -5% 0px'})
+  const targets=node.querySelectorAll('.zs-film-project-head,.zs-film-reel')
+  targets.forEach(target=>observer.observe(target))
+  return()=>observer.disconnect()
+ },[project.slug,reduced])
  const frameStarts=(node:HTMLDivElement)=>{
   const frames=Array.from(node.querySelectorAll<HTMLElement>('.zs-film-frame'))
   const first=frames[0]?.getBoundingClientRect().left??0
@@ -76,7 +94,7 @@ function FilmReel({project,onOpen}:{project:CanvaCaseStudy;onOpen:(viewer:Viewer
   if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId)
   setDragging(false)
  }
- return <article className="zs-film-project" id={'work-'+project.slug} data-tone={Number(project.number)%2===0?'paper':'blue'}>
+ return <article ref={article} className="zs-film-project" id={'work-'+project.slug} data-tone={Number(project.number)%2===0?'paper':'blue'}>
   <header className="zs-film-project-head">
    <div><p className="zs-film-kicker">{project.number} / {project.category}</p><h2><Link to={'/portfolio/'+project.slug}>{project.name}</Link></h2><p className="zs-film-services">{project.deliverables.slice(0,3).join(' · ')}</p></div>
    <Link className="zs-film-case" to={'/portfolio/'+project.slug} aria-label={'View '+project.name+' case study'}><span>View case study</span><i><ArrowUpRight size={19} aria-hidden="true"/></i></Link>
@@ -140,7 +158,7 @@ export function WorkPage(){
  return <>
   <main id="main-content" className="zs-work-page zs-film-page">
    <header className="zs-film-intro">
-    <div><p className="zs-film-kicker">Zync Socials / Portfolio</p><motion.h1 initial={reduced?false:{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{duration:.65}}>Work in <em>motion.</em></motion.h1></div>
+    <div><p className="zs-film-kicker">Zync Socials / Portfolio</p><motion.h1 initial={reduced?false:{opacity:.7,y:24}} animate={{opacity:1,y:0}} transition={{duration:.85,ease:[.2,.8,.2,1]}}>Work in <em>motion.</em></motion.h1></div>
     <div><p className="zs-film-description">Explore the campaigns, brand identities and creative stories behind our work.</p><span className="zs-film-count">{projects.length} projects / {artworkCount} original visuals</span></div>
    </header>
    <section className="zs-film-content" id="work-gallery" aria-label="Portfolio projects">
