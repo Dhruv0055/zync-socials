@@ -56,7 +56,7 @@ export function EditorialProjectIndex(){
           </div>
         </div>
       </div>
-      <Link to="/archive" className="zs-editorial-archive">Explore the creative archive <ArrowUpRight size={18} aria-hidden="true"/></Link>
+      <Link to="/work" className="zs-editorial-archive">Explore all work <ArrowUpRight size={18} aria-hidden="true"/></Link>
     </div>
   </section>
 }

@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/work",
+      "destination": "/route-pages/work.html"
+    },
+    {
       "source": "/archive",
       "destination": "/route-pages/archive.html"
     },

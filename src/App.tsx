@@ -4,6 +4,8 @@ import { MotionConfig } from 'motion/react'
 import { Navbar } from './components/navigation/Navbar'
 import { HomePage } from './pages/Home/HomePage'
 
+const WorkPage = lazy(() => import('./pages/Work/WorkPage').then(m => ({ default: m.WorkPage })))
+
 const ProjectDetailPage = lazy(() =>
   import('./pages/ProjectDetail/ProjectDetailPage').then((m) => ({
     default: m.ProjectDetailPage,
@@ -47,6 +49,8 @@ export function App() {
           <Suspense fallback={<RouteFallback />}>
             <Routes>
               <Route path="/" element={<HomePage />} />
+              <Route path="/work" element={<WorkPage />} />
+              <Route path="/portfolio" element={<Navigate to="/work" replace />} />
               <Route path="/portfolio/:slug" element={<ProjectDetailPage />} />
               <Route path="/archive" element={<CreativeArchivePage />} />
               <Route path="/contact" element={<ContactPage />} />

@@ -41,11 +41,11 @@ export function ProjectDetailPage() {
       <main id="main-content" className="mx-auto max-w-[1440px] px-5 pb-20 md:px-12">
         <div className="mb-8 flex items-center justify-between">
           <Link
-            to="/#selected-portfolio"
+            to="/work"
             className="inline-flex items-center gap-2 underline underline-offset-4 py-2 text-xs font-semibold text-[#171717] transition-colors hover:border-[#2347D9] hover:text-[#2347D9]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            Back to Selected Portfolio
+            Back to all work
           </Link>
 
         </div>

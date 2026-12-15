@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import './paperTearFooter.css'
 
 const navigation = [
-  ['Portfolio','/#selected-portfolio'], ['Studio','/#team'], ['Services','/#services'],
+  ['Portfolio','/work'], ['Studio','/#team'], ['Services','/#services'],
   ['Creative Archive','/archive'], ['Start a Project','/contact'],
 ]
 const projects = [
