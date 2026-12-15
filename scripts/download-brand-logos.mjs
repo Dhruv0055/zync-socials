@@ -326,14 +326,14 @@ await writeFile(new URL('../src/data/priorityLogoAssets.ts',import.meta.url),'//
 const teamPortraitSources = [
   {
     "id": "hasti-rupareliya",
-    "url": "https://scontent-iad6-1.cdninstagram.com/v/t51.82787-15/929815940_18118104407173218_1840540734041958619_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=-KKA5Sq8_NUQ7kNvwFC4X_O&_nc_oc=Adpx1F-wgy3NZG_khHgx6Nx2oLoVjBuX1wy--WBANbFCnWtHfSL0HSC2HLZM1CxZmzo&_nc_zt=23&_nc_ht=scontent-iad6-1.cdninstagram.com&_nc_gid=GuRAklxLQJRwHyH3b-eBZA&_nc_ss=7bb8c&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWjg95DpI8hFvFYqzm9fxzHJyiij94jqUPKaClXY8ijHg&oe=6B268B5D",
-    "source": "https://www.instagram.com/p/DgNivrjiFls/",
+    "url": "https://www.talentrack.in/uploads/portfolio_actual_image/503/519/optim_503519_6450266c51f3d.jpg",
+    "source": "https://www.talentrack.in/talent/talentportfolio/uid/02a49dd48651657038ef32e756518904",
     "fallback": "/assets/canva/team-hasti.jpg"
   },
   {
     "id": "mridul-khandelia",
-    "url": "https://scontent-mia5-2.cdninstagram.com/v/t51.82787-15/926452278_18403858321204442_4665546138038821022_n.jpg?stp=dst-jpg_e35_s640x640_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=bf3JBi8YrVIQ7kNvwFyl2gN&_nc_oc=AdrDGoPVGwutvG5t2TLBG_atTkCMeIWawiqhRA7h7G8uRsINXUZ0Gxfi9AKMutXRHJY&_nc_zt=23&_nc_ht=scontent-mia5-2.cdninstagram.com&_nc_gid=HM3nsHWhumph126qK6S1ww&_nc_ss=7bb8c&_nc_ct=FQQ1Ciw8FQoVDgAAAA&oh=00_AQW-R91IbcXrSJFBTgYCUgF7om-yh1_lkwmcD1n5kX2pfQ&oe=6B26AF88",
-    "source": "https://www.instagram.com/p/DgIWs1PiC8h/",
+    "url": "https://media.canva.com/v2/image-resize/format:JPG/height:1280/quality:92/uri:ifs%3A%2F%2FM%2Fec4cf086-80bf-449a-9bb3-f0e67c060a43/watermark:F/width:853?csig=AAAAAAAAAAAAAAAAAAAAAIYS3S9KFT6w7S5RbZQeOQC-niewbvm0BtJrR6hg3n69&exp=1797330042&osig=AAAAAAAAAAAAAAAAAAAAANjjobr0IolIqyJECac9Kl6WfWUcp72F1eMnei995pek&signer=media-rpc&token=AAIAAU0AJGVjNGNmMDg2LTgwYmYtNDQ5YS05YmIzLWYwZTY3YzA2MGE0MwAAAAABonk3_JBwn5jsDJQ28hQl8Z4sYiu7yHigFdTDQFJT7lOj-NB53A&x-canva-quality=screen_3x",
+    "source": "https://canva.link/cruzkhandelia",
     "fallback": "/assets/canva/team-mridul.jpg"
   }
 ]
@@ -345,7 +345,7 @@ const teamPortraitResults=await Promise.all(teamPortraitSources.map(async ({id,u
   if(!response.ok)throw Error('HTTP '+response.status)
   const bytes=Buffer.from(await response.arrayBuffer()),ext=imageExt(bytes)
   if(!ext||bytes.length<12000||bytes.length>5000000)throw Error('Invalid or thumbnail-sized portrait')
-  const file=id+'-editorial.'+ext
+  const file=id+'-headshot.'+ext
   await writeFile(new URL(file,portraitDir),bytes)
   console.log('Team portrait downloaded: '+id+' ('+bytes.length+' bytes) from '+source)
   return [id,'/assets/team-portraits/'+file]

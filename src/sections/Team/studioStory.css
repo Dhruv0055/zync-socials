@@ -88,3 +88,8 @@
 /* New editorial portraits are full images, not the old screenshot with black strip. */
 #team.zs-studio-story .zs-story-chapter-2 .zs-story-picture-inner img[src*="/assets/team-portraits/"]{object-position:center 30%;transform:translate3d(0,var(--image-y,0px),0) scale(var(--photo-scale,1.07))}
 @media(prefers-reduced-motion:reduce){#team.zs-studio-story .zs-story-chapter-2 .zs-story-picture-inner img[src*="/assets/team-portraits/"]{transform:none}}
+
+/* Face-forward portraits: preserve their original portrait framing, with only gentle parallax. */
+#team.zs-studio-story .zs-story-picture-inner img[src*="-headshot."]{object-position:50% 18%;transform:translate3d(0,calc(var(--image-y,0px) * .25),0) scale(1.015)}
+#team.zs-studio-story .zs-story-chapter-2 .zs-story-picture-inner img[src*="-headshot."]{object-position:50% 16%;transform:translate3d(0,calc(var(--image-y,0px) * .25),0) scale(1.015)}
+@media(prefers-reduced-motion:reduce){#team.zs-studio-story .zs-story-picture-inner img[src*="-headshot."],#team.zs-studio-story .zs-story-chapter-2 .zs-story-picture-inner img[src*="-headshot."]{transform:none}}
