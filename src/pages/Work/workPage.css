@@ -51,3 +51,25 @@
 .zs-film-light-photo{min-height:0;display:grid;place-items:center}.zs-film-light-photo img{display:block;max-width:100%;max-height:73vh;object-fit:contain}.zs-film-light-bottom p{font-size:13px;line-height:1.4;margin:0}.zs-film-light-bottom a{color:inherit;font-size:12px;text-decoration:underline}.zs-film-light-bottom .zs-film-buttons{flex:none}.zs-film-lightbox :focus-visible{outline:2px solid #f7f3eb;outline-offset:4px}
 @media(max-width:767px){#main-content.zs-film-page{--film-gutter:5%;padding-top:60px}.zs-film-intro{display:block;padding-top:25px;padding-bottom:28px}.zs-film-intro h1{font-size:clamp(55px,13vw,92px);margin-bottom:22px}.zs-film-description{font-size:16px}.zs-film-filters{top:60px;padding-top:10px;padding-bottom:10px;gap:5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.zs-film-filters::-webkit-scrollbar{display:none}.zs-film-filters button{font-size:11px;padding:7px 10px;flex:none}.zs-film-project{padding:26px 0 14px}.zs-film-project-head{margin-bottom:14px;gap:10px;align-items:start}.zs-film-project-head h2{font-size:clamp(26px,7vw,40px)}.zs-film-services{font-size:11px}.zs-film-case{padding:7px 0}.zs-film-case>span{display:none}.zs-film-case i{width:34px;height:34px}.zs-film-strip{gap:10px}.zs-film-frame,.zs-film-frame:first-child{flex-basis:73vw}.zs-film-art{height:83.95vw;max-height:530px}.zs-film-expand{opacity:1;transform:none}.zs-film-light-bottom,.zs-film-end{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.zs-film-page *,.zs-film-lightbox *{animation:none!important;transition:none!important}.zs-film-reel{clip-path:none!important}.zs-film-project-head,.zs-film-intro h1{opacity:1!important;transform:none!important}}
+
+/* Keep portfolio copy readable and artwork visible even if a viewport animation
+   fails to start. Motion is decorative, never a prerequisite for viewing work. */
+#main-content.zs-film-page .zs-film-intro{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;padding-top:clamp(34px,5vw,76px);padding-bottom:clamp(28px,3vw,48px)}
+#main-content.zs-film-page .zs-film-intro>div{min-width:0}
+#main-content.zs-film-page .zs-film-intro h1{font-size:clamp(56px,8.8vw,136px);line-height:.91;letter-spacing:-.06em}
+#main-content.zs-film-page .zs-film-intro .zs-film-description{display:block;width:100%;max-width:33ch;min-width:0;font-size:clamp(17px,1.55vw,23px);font-weight:400;line-height:1.48;letter-spacing:-.015em;text-transform:none;white-space:normal;word-break:normal;overflow-wrap:normal;color:#34342f;margin:0 0 16px}
+#main-content.zs-film-page .zs-film-count{display:block;font-size:12px;line-height:1.5;letter-spacing:0;text-transform:none;color:#625d55}
+#main-content.zs-film-page .zs-film-project-head{opacity:1;visibility:visible;transform:none}
+#main-content.zs-film-page .zs-film-reel{opacity:1;visibility:visible;clip-path:none;transform:none}
+#main-content.zs-film-page .zs-film-art img{opacity:1;visibility:visible;object-fit:contain}
+@supports(animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  #main-content.zs-film-page .zs-film-frame{animation:zs-film-settle linear both;animation-timeline:view();animation-range:entry 0% entry 65%}
+ }
+}
+@keyframes zs-film-settle{from{translate:0 12px}to{translate:0 0}}
+@media(max-width:767px){
+ #main-content.zs-film-page .zs-film-intro{display:block;padding:28px var(--film-gutter) 24px}
+ #main-content.zs-film-page .zs-film-intro h1{font-size:clamp(50px,12.6vw,92px);margin-bottom:20px}
+ #main-content.zs-film-page .zs-film-intro .zs-film-description{font-size:17px;max-width:36ch}
+}

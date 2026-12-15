@@ -77,11 +77,11 @@ function FilmReel({project,onOpen}:{project:CanvaCaseStudy;onOpen:(viewer:Viewer
   setDragging(false)
  }
  return <article className="zs-film-project" id={'work-'+project.slug} data-tone={Number(project.number)%2===0?'paper':'blue'}>
-  <motion.header className="zs-film-project-head" initial={reduced?false:{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.65,ease:[.2,.8,.2,1]}}>
+  <header className="zs-film-project-head">
    <div><p className="zs-film-kicker">{project.number} / {project.category}</p><h2><Link to={'/portfolio/'+project.slug}>{project.name}</Link></h2><p className="zs-film-services">{project.deliverables.slice(0,3).join(' · ')}</p></div>
    <Link className="zs-film-case" to={'/portfolio/'+project.slug} aria-label={'View '+project.name+' case study'}><span>View case study</span><i><ArrowUpRight size={19} aria-hidden="true"/></i></Link>
-  </motion.header>
-  <motion.div className="zs-film-reel" initial={reduced?false:{clipPath:'inset(0 100% 0 0)'}} whileInView={{clipPath:'inset(0 0% 0 0)'}} viewport={{once:true,amount:.08}} transition={{duration:.9,ease:[.18,.8,.2,1]}}>
+  </header>
+  <div className="zs-film-reel">
    <div ref={strip} className={'zs-film-strip'+(dragging?' is-dragging':'')} tabIndex={0} role="region" aria-label={project.name+' campaign artwork. Scroll horizontally to browse.'} onScroll={refresh}
     onKeyDown={e=>{if(e.target===e.currentTarget&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}}}
     onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerEnd} onPointerCancel={pointerEnd} onLostPointerCapture={pointerEnd}
@@ -90,12 +90,12 @@ function FilmReel({project,onOpen}:{project:CanvaCaseStudy;onOpen:(viewer:Viewer
     {images.map((image,index)=><figure key={image.url} className="zs-film-frame">
      <div className="zs-film-frame-meta"><span>ZYNC / {project.number}</span><span>FRAME {number(index+1)}</span></div>
      <button className="zs-film-art" type="button" aria-label={'Enlarge '+project.name+' — '+image.caption} onClick={e=>onOpen({project,images,index},e.currentTarget)}>
-      <img src={image.url} alt={project.name+' — '+image.caption} loading="lazy" decoding="async" draggable={false}/><span className="zs-film-expand" aria-hidden="true"><ArrowUpRight size={18}/></span>
+      <img src={image.url} alt={project.name+' — '+image.caption} loading={project.number==='01'?'eager':'lazy'} decoding="async" draggable={false}/><span className="zs-film-expand" aria-hidden="true"><ArrowUpRight size={18}/></span>
      </button>
      <figcaption>{image.caption}</figcaption>
     </figure>)}
    </div>
-  </motion.div>
+  </div>
   <div className="zs-film-controls">
    <div className="zs-film-status"><span className="zs-film-position">{number(position.index+1)} / {number(images.length)}</span><span className="zs-film-track" aria-hidden="true"><i style={{width:position.portion*100+'%',transform:'translateX('+(position.ratio*(1-position.portion)/position.portion*100)+'%)'}}/></span></div>
    <div className="zs-film-buttons"><button type="button" onClick={()=>step(-1)} disabled={position.atStart} aria-label={'Previous '+project.name+' artwork'}><ArrowLeft size={19}/></button><button type="button" onClick={()=>step(1)} disabled={position.atEnd} aria-label={'Next '+project.name+' artwork'}><ArrowRight size={19}/></button></div>
@@ -141,7 +141,7 @@ export function WorkPage(){
   <main id="main-content" className="zs-work-page zs-film-page">
    <header className="zs-film-intro">
     <div><p className="zs-film-kicker">Zync Socials / Portfolio</p><motion.h1 initial={reduced?false:{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{duration:.65}}>Work in <em>motion.</em></motion.h1></div>
-    <div><p className="zs-film-description">A collection of ideas, stories and campaigns. Explore each brand, frame by frame.</p><span className="zs-film-count">{projects.length} projects / {artworkCount} original visuals</span></div>
+    <div><p className="zs-film-description">Explore the campaigns, brand identities and creative stories behind our work.</p><span className="zs-film-count">{projects.length} projects / {artworkCount} original visuals</span></div>
    </header>
    <section className="zs-film-content" id="work-gallery" aria-label="Portfolio projects">
     <nav className="zs-film-filters" aria-label="Filter by brand">
