@@ -40,6 +40,18 @@
     "/work": {
       "title": "Our Work — Portfolio & Campaigns | Zync Socials",
       "description": "Explore all six original Zync Socials portfolio projects, including brand identities, social content, fashion campaigns and creative direction."
+    },
+    "/privacy": {
+      "title": "Privacy policy | Zync Socials",
+      "description": "Draft information for review by Zync Socials."
+    },
+    "/terms": {
+      "title": "Terms | Zync Socials",
+      "description": "Draft information for review by Zync Socials."
+    },
+    "/refunds": {
+      "title": "Cancellations and refunds | Zync Socials",
+      "description": "Draft information for review by Zync Socials."
     }
   }
 }

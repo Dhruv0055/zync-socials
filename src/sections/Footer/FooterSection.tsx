@@ -79,7 +79,7 @@ export function FooterSection() {
             <span className="zs-footer-line"><em style={indexStyle('--line',1)}>some noise.</em></span>
           </h2>
           <Link to="/contact" className="zs-footer-cta">Start a project ↗</Link>
-          <span className="zs-footer-star" aria-hidden="true">✳</span>
+          
         </div>
         <div className="zs-footer-links" data-footer-reveal>
           <div style={indexStyle('--i',0)}>
@@ -104,6 +104,7 @@ export function FooterSection() {
         <div className="zs-footer-word" data-footer-reveal role="img" aria-label="Zync Socials">
           {[...'zync socials.'].map((char,i)=><span key={i} aria-hidden="true" style={indexStyle('--letter',i)} className={'zs-footer-char'+(char===' '?' zs-footer-space':'')}>{char===' '?'\u00a0':char}</span>)}
         </div>
+        <nav className="zs-footer-policies" aria-label="Draft policies"><Link to="/privacy">Privacy policy</Link><Link to="/terms">Terms</Link><Link to="/refunds">Cancellations &amp; refunds</Link></nav>
         <div className="zs-footer-caption">
           <span>© {new Date().getFullYear()} Zync Socials. All rights reserved.</span>
           <button type="button" className="zs-footer-back" onClick={()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}>Back to top ↑</button>

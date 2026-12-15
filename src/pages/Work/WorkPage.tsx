@@ -11,7 +11,7 @@ type ViewerState = { project: CanvaCaseStudy; images: Artwork[]; index: number }
 const projects=CANVA_CASE_STUDIES
 const imagesFor=(project:CanvaCaseStudy)=>{
  const images=[...project.galleryImages]
- if(!images.some(i=>i.url===project.coverImage))images.unshift({url:project.coverImage,caption:project.name+' — cover artwork'})
+ if(!images.some(i=>i.url===project.coverImage))images.unshift({url:project.coverImage,caption:project.name+' / cover artwork'})
  return images.filter((image,index)=>images.findIndex(i=>i.url===image.url)===index)
 }
 const artworkCount=projects.reduce((sum,p)=>sum+imagesFor(p).length,0)
@@ -179,7 +179,7 @@ export function WorkPage(){
   <main id="main-content" className="zs-work-page zs-film-page">
    <header className="zs-film-intro">
     <div><p className="zs-film-kicker">Zync Socials / Portfolio</p><motion.h1 initial={reduced?false:{opacity:.7,y:24}} animate={{opacity:1,y:0}} transition={{duration:.85,ease:[.2,.8,.2,1]}}>Work in <em>motion.</em></motion.h1></div>
-    <div><p className="zs-film-description">Explore the campaigns, brand identities and creative stories behind our work.</p><span className="zs-film-count">{projects.length} projects / {artworkCount} original visuals</span></div>
+    <div><p className="zs-film-description">Explore our branding, social media campaigns and creative direction.</p><span className="zs-film-count">{projects.length} projects / {artworkCount} original visuals</span></div>
    </header>
    <section className="zs-film-content" id="work-gallery" aria-label="Portfolio projects">
     <nav className="zs-film-filters" aria-label="Filter by brand">

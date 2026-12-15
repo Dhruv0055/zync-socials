@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Check, Mail, MessageCircle } from 'lucide-react'
+
 import { PACKAGES } from '../../data/packages'
 import './creativeDesk.css'
 
@@ -117,7 +117,7 @@ export function ContactSection({ preselectedPackage, onClearPackage }: ContactSe
             <span className="zs-desk-label">06 / Contact us</span>
             <h2 id="contact-heading">Got a project <em>in mind?</em></h2>
             <svg className="zs-desk-ink" viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 Q100 -1 236 6 M24 15 Q120 4 202 12" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" fill="none"/></svg>
-            <p>Tell us about your brand and what you want to create.</p>
+            <p>Share your brand, project goals and timeline.</p>
             <address className="zs-desk-address">
               <strong>Zync Socials — Surat, Gujarat, India</strong>
               <a href="mailto:zyncsocials@gmail.com">zyncsocials@gmail.com</a>
@@ -130,7 +130,7 @@ export function ContactSection({ preselectedPackage, onClearPackage }: ContactSe
             <fieldset className="zs-desk-group">
               <legend className="zs-desk-label">What can we help you with?</legend>
               <div className="zs-desk-stickers">
-                {SERVICE_OPTIONS.map(service => <button key={service} type="button" aria-pressed={selectedServices.includes(service)} onClick={() => toggleService(service)} className="zs-desk-chip">{selectedServices.includes(service) && <Check size={13} aria-hidden="true"/>}{service}</button>)}
+                {SERVICE_OPTIONS.map(service => <button key={service} type="button" aria-pressed={selectedServices.includes(service)} onClick={() => toggleService(service)} className="zs-desk-chip">{selectedServices.includes(service) && }{service}</button>)}
               </div>
             </fieldset>
             <fieldset className="zs-desk-group">
@@ -174,14 +174,14 @@ export function ContactSection({ preselectedPackage, onClearPackage }: ContactSe
                 {errors.details && <p className="zs-desk-error" id="desk-details-error">{errors.details}</p>}
               </div>
             </div>
-            <button type="submit" className="zs-desk-submit">Preview enquiry ↗</button>
-            <p className="zs-desk-hint">Review your details, then choose email or WhatsApp. Nothing is sent automatically.</p>
+            <button type="submit" className="zs-desk-submit">Review enquiry</button>
+            <p className="zs-desk-hint">Review your details, then choose email or WhatsApp. Nothing is sent automatically. <a href="/privacy">Privacy information</a>.</p>
             {readyToSend && <div className="zs-desk-review" role="status">
               <strong>Review your enquiry before sending:</strong>
               <pre>{buildSummaryText()}</pre>
               <div className="zs-desk-send">
-                <a href={mailtoHref}><Mail size={16} aria-hidden="true"/>Send via Email</a>
-                <a href={whatsappHref} target="_blank" rel="noreferrer"><MessageCircle size={16} aria-hidden="true"/>Send via WhatsApp</a>
+                <a href={mailtoHref}>Send via Email</a>
+                <a href={whatsappHref} target="_blank" rel="noreferrer">Send via WhatsApp</a>
               </div>
             </div>}
           </form>

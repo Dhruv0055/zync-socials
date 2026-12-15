@@ -31,8 +31,8 @@ export function EditorialProjectIndex(){
   return <section ref={root} id="work-index" className={'zs-editorial-index'+(visible?' is-visible':'')} aria-labelledby="zs-editorial-title">
     <div className="zs-editorial-inner">
       <header className="zs-editorial-header">
-        <div><p className="archive-label">Selected work —</p><h2 id="zs-editorial-title">Projects<br/><span>that move.</span></h2></div>
-        <p>A closer look at the campaigns, brands and stories we've brought to life.</p>
+        <div><p className="archive-label">Selected work</p><h2 id="zs-editorial-title">Projects<br/><span>that move.</span></h2></div>
+        <p>Explore selected campaigns and brand identities from our portfolio.</p>
       </header>
       <div className="zs-editorial-body">
         <div className="zs-editorial-list" role="group" aria-label="Select a project">

@@ -118,7 +118,7 @@ export function CreativeArchivePage(){
  return <>
   <main id="main-content" className="zs-mood-page">
    <div className="zs-mood-top"><Link to="/work"><ArrowLeft size={14} aria-hidden="true"/> Back to work</Link><a href="https://www.cosmos.so/zyncsocials" target="_blank" rel="noreferrer">View @zyncsocials on Cosmos <ExternalLink size={14} aria-hidden="true"/></a></div>
-   <header className="zs-mood-intro"><div><span className="zs-mood-kicker">Zync Socials / Creative Archive</span><h1>Moodboard <em>Archive.</em></h1></div><div><p>A collection of ideas, brand kits and visual inspiration from our Cosmos archive.</p><span className="zs-mood-count">{activeItems.length} visuals</span></div></header>
+   <header className="zs-mood-intro"><div><span className="zs-mood-kicker">Zync Socials / Creative Archive</span><h1>Moodboard <em>Archive.</em></h1></div><div><p>Brand kits, visual studies and saved inspiration from our Cosmos collection.</p><span className="zs-mood-count">{activeItems.length} visuals</span></div></header>
    <div className="zs-mood-filterbar"><nav className="zs-mood-filters" aria-label="Filter archive collections">{filters.map(([key,label])=><button type="button" key={key} aria-pressed={filter===key} onClick={()=>setFilter(key)}>{label} ({totalFor(key)})</button>)}</nav><button type="button" className="zs-mood-pause" aria-pressed={paused} onClick={()=>setPaused(v=>!v)}>{paused?'Resume motion':'Pause motion'}</button></div>
    <p className="zs-mood-credit">Brandkit uploads, public profile elements and separately credited inspiration. Select any image to see its source.</p>
    <span className="sr-only" role="status">{activeItems.length} visuals shown</span>

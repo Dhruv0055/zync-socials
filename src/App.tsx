@@ -24,9 +24,11 @@ const ContactPage = lazy(() =>
   })),
 )
 
+const PolicyPage = lazy(() => import('./pages/Policies/PolicyPage').then(m=>({default:m.PolicyPage})))
+
 function RouteFallback() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-white text-sm font-semibold text-[#2347D9]">
+    <div className="flex min-h-screen items-center justify-center bg-[#ece8e0] text-sm font-semibold text-[#2347D9]">
       Loading…
     </div>
   )
@@ -54,6 +56,9 @@ export function App() {
               <Route path="/portfolio/:slug" element={<ProjectDetailPage />} />
               <Route path="/archive" element={<CreativeArchivePage />} />
               <Route path="/contact" element={<ContactPage />} />
+              <Route path="/privacy" element={<PolicyPage kind="privacy"/>} />
+              <Route path="/terms" element={<PolicyPage kind="terms"/>} />
+              <Route path="/refunds" element={<PolicyPage kind="refunds"/>} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>

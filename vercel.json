@@ -1,6 +1,18 @@
 {
   "rewrites": [
     {
+      "source": "/refunds",
+      "destination": "/route-pages/refunds.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/route-pages/terms.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/route-pages/privacy.html"
+    },
+    {
       "source": "/work",
       "destination": "/route-pages/work.html"
     },

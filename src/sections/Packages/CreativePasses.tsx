@@ -66,7 +66,7 @@ export function CreativePasses({onRequestPricing}:{onRequestPricing:(plan:Social
  return <section id="packages" ref={root} className="zs-creative-passes" aria-labelledby="creative-passes-title">
   <div className="zs-pass-intro">
    <div><span className="zs-pass-label">05 / Monthly creative partnerships</span><h2 id="creative-passes-title">Your creative <em>pass.</em></h2></div>
-   <p>Pick your ticket. Find the right monthly creative partnership for your brand.</p>
+   <p>Choose a monthly package based on the content and support your brand needs.</p>
   </div>
   <div className="zs-pass-ticket-stage" aria-label="Choose your creative package">
    <div className="zs-pass-rail">
@@ -78,7 +78,7 @@ export function CreativePasses({onRequestPricing}:{onRequestPricing:(plan:Social
         <span className="zs-pass-ticket-heading"><span className="zs-pass-name">{p.name}</span><span><span className="zs-pass-number">{p.postsCount}</span><span className="zs-pass-unit">posts / month</span></span></span>
         <span className="zs-pass-artwork"><img src={artwork[p.id]} alt={p.name+' — original campaign example'} loading="lazy" decoding="async"/></span>
        </span>
-       <span key={active===i?'stub-'+stamp:'stub'} className="zs-pass-ticket-stub"><span className="zs-pass-barcode" aria-hidden="true"/><span className="zs-pass-stub-action">{active===i?'Selected ✓':'Explore ↗'}</span></span>
+       <span key={active===i?'stub-'+stamp:'stub'} className="zs-pass-ticket-stub"><span className="zs-pass-barcode" aria-hidden="true"/><span className="zs-pass-stub-action">{active===i?'Selected':'Explore package'}</span></span>
        <span key={active===i?'stamp-'+stamp:'stamp'} className="zs-pass-stamp" aria-hidden="true">PASS SELECTED</span>
       </button>
      </div>

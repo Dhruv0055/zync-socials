@@ -130,7 +130,7 @@ export function ServicesSection() {
     <div ref={stage} className="zs-film-stage">
       <div className="zs-film-intro">
         <div><p>Professional Expertise</p><h2 id="services-heading" className="section-display">Skills &amp; Services</h2></div>
-        <p className="zs-film-subtitle">Building internet-first brands &amp; digital experiences</p>
+        <p className="zs-film-subtitle">Brand identity, social media content and creative direction.</p>
       </div>
       <div ref={viewport} className="zs-film-window" onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();choose.current(active+(e.key==='ArrowLeft'?-1:1))}}}>
         <div ref={rail} className="zs-film-rail">
