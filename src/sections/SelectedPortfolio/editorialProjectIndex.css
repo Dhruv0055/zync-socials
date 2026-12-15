@@ -1,7 +1,7 @@
 #main-content #work-index.zs-editorial-index{background:var(--archive-paper,#ECE8E0);color:var(--archive-ink,#141414);scroll-margin-top:76px;padding:clamp(56px,7vw,104px) 0}
 .zs-editorial-inner{max-width:1440px;margin:auto;padding:0 clamp(20px,5vw,76px)}
 .zs-editorial-header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);align-items:end;gap:30px;margin-bottom:clamp(25px,4vw,58px)}
-.zs-editorial-header h2{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:clamp(48px,7.5vw,112px);line-height:.94;letter-spacing:-.068em;font-weight:650;margin:16px 0 0}
+.zs-editorial-header h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(48px,7.5vw,112px);line-height:.94;letter-spacing:-.068em;font-weight:650;margin:16px 0 0}
 .zs-editorial-header h2 span{color:var(--archive-blue,#1F3FB0)}
 .zs-editorial-header>p{font-size:clamp(16px,1.75vw,24px);line-height:1.4;max-width:28ch;justify-self:end;margin:0 0 5px}
 .zs-editorial-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(22px,4vw,64px);align-items:center}

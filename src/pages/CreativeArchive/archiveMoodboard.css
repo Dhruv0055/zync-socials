@@ -1,5 +1,5 @@
 /* Approved Floating Moodboard V2; all rules isolated to /archive. */
-#main-content.zs-mood-page{--mood-blue:#1f3fb0;--mood-paper:#ece8e0;--mood-sheet:#faf6ee;max-width:1700px;margin:0 auto;padding:96px 4% 55px;color:var(--mood-blue);font-family:"Inter Tight",Inter,Arial,sans-serif;overflow:clip}
+#main-content.zs-mood-page{--mood-blue:#1f3fb0;--mood-paper:#ece8e0;--mood-sheet:#faf6ee;max-width:1700px;margin:0 auto;padding:96px 4% 55px;color:var(--mood-blue);font-family:"Bricolage Grotesque",Arial,sans-serif;overflow:clip}
 .zs-mood-top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:30px}
 .zs-mood-top a{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#1f3fb0;text-decoration:none}
 .zs-mood-top a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -34,7 +34,7 @@
 }
 @keyframes zs-mood-land{from{translate:var(--entry-x,20px) 42px;scale:.94;opacity:.68}to{translate:0 0;scale:1;opacity:1}}
 @keyframes zs-mood-drift{0%,100%{translate:0 0}50%{translate:2px calc(-1 * var(--float-height,6px))}}
-.zs-mood-viewer{position:fixed;inset:0;border:0;background:#171717;color:#f8f4eb;width:100%;height:100%;max-width:none;max-height:none;padding:clamp(18px,3vw,44px);margin:0;overflow:auto;font-family:"Inter Tight",Inter,Arial,sans-serif}
+.zs-mood-viewer{position:fixed;inset:0;border:0;background:#171717;color:#f8f4eb;width:100%;height:100%;max-width:none;max-height:none;padding:clamp(18px,3vw,44px);margin:0;overflow:auto;font-family:"Bricolage Grotesque",Arial,sans-serif}
 .zs-mood-viewer::backdrop{background:#171717d9}
 .zs-mood-view-inner{max-width:1300px;min-height:100%;margin:auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px}
 .zs-mood-view-top,.zs-mood-view-bottom{display:flex;justify-content:space-between;align-items:center;gap:14px}

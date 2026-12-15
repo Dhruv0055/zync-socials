@@ -1,6 +1,6 @@
 :root{--archive-paper:#ECE8E0;--archive-sheet:#F3F0EA;--archive-ink:#141414;--archive-muted:#6D6A63;--archive-blue:#1F3FB0;--archive-rule:rgba(31,63,176,.35)}
-.archive-site{background:var(--archive-paper);color:var(--archive-ink);font-family:"Inter Tight",Inter,system-ui,sans-serif}
-.archive-site .section-display,.archive-site .hero-display{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.055em;color:var(--archive-blue)}
+.archive-site{background:var(--archive-paper);color:var(--archive-ink);font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.archive-site .section-display,.archive-site .hero-display{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:600;letter-spacing:-.055em;color:var(--archive-blue)}
 .archive-site #main-content>section:not(.archive-hero),.archive-site #main-content #contact{background:transparent}
 .archive-site #main-content>section:not(.archive-hero){border-top:1px solid var(--archive-rule)}
 .archive-site .archive-label,.archive-index,.archive-kicker,.archive-bottom,.archive-ruler,.archive-detail-bar{font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--archive-blue)}
@@ -54,7 +54,7 @@
 .archive-detail-copy{max-width:560px}
 .archive-detail-copy h2{font-size:clamp(44px,6vw,92px);line-height:.94;letter-spacing:-.06em;color:var(--archive-blue);font-weight:600;margin:16px 0}
 .archive-detail-copy>p:not(.archive-index){font-family:Newsreader,Georgia,serif;font-size:20px;line-height:1.45;margin:16px 0}
-.archive-detail-copy .archive-detail-credit{font-family:"Inter Tight",Inter,sans-serif!important;font-size:12px!important;color:var(--archive-muted)}
+.archive-detail-copy .archive-detail-credit{font-family:"Bricolage Grotesque",sans-serif!important;font-size:12px!important;color:var(--archive-muted)}
 .archive-detail-tags{display:flex;flex-wrap:wrap;gap:10px 16px;margin:25px 0;color:var(--archive-blue);font-size:12px}
 .archive-detail-art{display:grid;place-items:center}
 .archive-detail-art img{max-height:77svh;width:100%;object-fit:contain;animation:archive-ink 1.4s cubic-bezier(.2,.8,.2,1) both}
