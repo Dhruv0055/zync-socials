@@ -130,7 +130,7 @@ export function ContactSection({ preselectedPackage, onClearPackage }: ContactSe
             <fieldset className="zs-desk-group">
               <legend className="zs-desk-label">What can we help you with?</legend>
               <div className="zs-desk-stickers">
-                {SERVICE_OPTIONS.map(service => <button key={service} type="button" aria-pressed={selectedServices.includes(service)} onClick={() => toggleService(service)} className="zs-desk-chip">{selectedServices.includes(service) && }{service}</button>)}
+                {SERVICE_OPTIONS.map(service => <button key={service} type="button" aria-pressed={selectedServices.includes(service)} onClick={() => toggleService(service)} className="zs-desk-chip">{service}</button>)}
               </div>
             </fieldset>
             <fieldset className="zs-desk-group">
