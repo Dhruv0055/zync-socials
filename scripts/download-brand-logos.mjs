@@ -290,9 +290,9 @@ const priorityAssets = [
   {
     "slug": "nimbu-mirch",
     "urls": [
-      "https://storage.googleapis.com/storing-brand-logos/logos/nimbumirchi.in",
+      "https://scontent-lax3-1.cdninstagram.com/v/t51.2885-19/283477878_559071182407304_6677496458236983918_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=GHaH5RCIRjvnePwBAG76JF6mO6tcbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy43NTAuQzMifQ%3D%3D&_nc_ohc=HqSdUroGx5sQ7kNvwHCLxuv&_nc_oc=Adr9nGX9gZgGoqOI0XQEuOsGKhH3nhXs7FDqgtsDlgTclXZmGt17eI__LmWmh0nzP7o&_nc_zt=24&_nc_ht=scontent-lax3-1.cdninstagram.com&_nc_ss=7bb8c&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQU3ERughVVcZSRO77UbVSy5g8OBYh9qBQC7cO4ToSvgjw&oe=6B26AB8C",
       "https://scontent-phl2-1.cdninstagram.com/v/t51.2885-19/283477878_559071182407304_6677496458236983918_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=GHaH5RCIRjvnePwBAG76JF6mO6tcbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy43NTAuQzMifQ%3D%3D&_nc_ohc=HqSdUroGx5sQ7kNvwGs7fUl&_nc_oc=Adqk5Qo6dXlwLjrdV1EjL53vSkDF_ZQiZJZuHXcBZ747Wz5qv1LKfzZPz7F7AHTqbOo&_nc_zt=24&_nc_ht=scontent-phl2-1.cdninstagram.com&_nc_ss=7bb8c&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQUttD2yRAjk6eq1fggjszq4p-XfdR-BcVaIbwp5bi1iGg&oe=6B26AB8C"
-    ]
+]
   }
 ]
 const priorityDir = new URL('../public/assets/official-logos/priority/', import.meta.url)
@@ -311,7 +311,7 @@ const priorityResults = await Promise.all(priorityAssets.map(async ({slug,urls})
    if(!response.ok) throw Error('HTTP '+response.status)
    const bytes=Buffer.from(await response.arrayBuffer()), ext=imageExt(bytes)
    if(!ext || bytes.length<300 || bytes.length>5000000) throw Error('Invalid image asset')
-   const file=slug+'.'+ext
+   const file=slug+(slug==='nimbu-mirch'?'-official-profile':'')+'.'+ext
    await writeFile(new URL(file,priorityDir),bytes)
    console.log('Priority logo downloaded: '+slug+' ('+bytes.length+' bytes; '+ext+')')
    return [slug,'/assets/official-logos/priority/'+file]
