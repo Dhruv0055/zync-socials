@@ -26,22 +26,42 @@ function FilmReel({project,onOpen}:{project:CanvaCaseStudy;onOpen:(viewer:Viewer
  const reduced=useReducedMotion()
  const [position,setPosition]=useState({index:0,ratio:0,portion:1,atStart:true,atEnd:true})
  const [dragging,setDragging]=useState(false)
- // Enhance the already-visible content only once it enters the viewport.
- // No initial opacity:0 or clipping state can strand the gallery offscreen.
+ // Start each entrance only when a substantial part of the element is
+ // actually visible, excluding the fixed navigation and sticky filter bar.
+ // Keep all artwork visible before the trigger and after the animation.
  useEffect(()=>{
   const node=article.current
-  if(!node||reduced||window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return
-  const observer=new IntersectionObserver(entries=>{
-   for(const entry of entries){
-    if(entry.isIntersecting){
-     entry.target.classList.add('zs-film-entered')
-     observer.unobserve(entry.target)
+  if(!node||reduced||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  const pending=new Set(Array.from(node.querySelectorAll<HTMLElement>('.zs-film-project-head,.zs-film-reel')))
+  let raf=0
+  const check=()=>{
+   raf=0
+   const vh=window.innerHeight
+   const navBottom=document.querySelector('.archive-nav')?.getBoundingClientRect().bottom??0
+   const filter=document.querySelector('.zs-film-filters')?.getBoundingClientRect()
+   const visibleTop=Math.max(0,navBottom,filter&&filter.top<=navBottom+2?filter.bottom:0)
+   const available=Math.max(1,vh-visibleTop)
+   const triggerLine=visibleTop+available*.68
+   for(const target of pending){
+    const box=target.getBoundingClientRect()
+    const visible=Math.max(0,Math.min(box.bottom,vh)-Math.max(box.top,visibleTop))
+    const required=Math.min(box.height*.4,available*.34)
+    if(box.height>0&&box.top<=triggerLine&&visible>=required){
+     target.classList.add('zs-film-entered')
+     pending.delete(target)
     }
    }
-  },{threshold:0,rootMargin:'0px 0px -5% 0px'})
-  const targets=node.querySelectorAll('.zs-film-project-head,.zs-film-reel')
-  targets.forEach(target=>observer.observe(target))
-  return()=>observer.disconnect()
+   if(!pending.size)stopListening()
+  }
+  const schedule=()=>{if(!raf&&pending.size)raf=requestAnimationFrame(check)}
+  const stopListening=()=>{
+   window.removeEventListener('scroll',schedule)
+   window.removeEventListener('resize',schedule)
+  }
+  window.addEventListener('scroll',schedule,{passive:true})
+  window.addEventListener('resize',schedule,{passive:true})
+  schedule()
+  return()=>{stopListening();cancelAnimationFrame(raf)}
  },[project.slug,reduced])
  const frameStarts=(node:HTMLDivElement)=>{
   const frames=Array.from(node.querySelectorAll<HTMLElement>('.zs-film-frame'))
