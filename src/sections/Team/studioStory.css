@@ -93,3 +93,26 @@
 #team.zs-studio-story .zs-story-picture-inner img[src*="-headshot."]{object-position:50% 18%;transform:translate3d(0,calc(var(--image-y,0px) * .25),0) scale(1.015)}
 #team.zs-studio-story .zs-story-chapter-2 .zs-story-picture-inner img[src*="-headshot."]{object-position:50% 16%;transform:translate3d(0,calc(var(--image-y,0px) * .25),0) scale(1.015)}
 @media(prefers-reduced-motion:reduce){#team.zs-studio-story .zs-story-picture-inner img[src*="-headshot."],#team.zs-studio-story .zs-story-chapter-2 .zs-story-picture-inner img[src*="-headshot."]{transform:none}}
+
+/* Original Hasti portrait: source has substantial space above her head. Crop
+   toward the lower portion, then gently tighten the composition around her face.
+   Keep the moving paper frame but reveal from below so her face is not masked. */
+#team.zs-studio-story #hasti-rupareliya .zs-story-picture-inner img{
+ object-fit:cover;
+ object-position:50% 100%;
+ transform-origin:45% 55%;
+ transform:scale(1.30);
+ will-change:auto;
+}
+#team.zs-studio-story.zs-story-scrub #hasti-rupareliya .zs-story-picture-inner{
+ clip-path:inset(0 0 var(--mask,0%) 0);
+}
+@media(max-width:767px){
+ #team.zs-studio-story #hasti-rupareliya .zs-story-picture-inner img{
+  transform-origin:45% 50%;
+  transform:scale(1.19);
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #team.zs-studio-story #hasti-rupareliya .zs-story-picture-inner{clip-path:none}
+}

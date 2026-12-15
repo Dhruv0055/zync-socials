@@ -325,12 +325,6 @@ await writeFile(new URL('../src/data/priorityLogoAssets.ts',import.meta.url),'//
 // a source is unavailable or too small to use in the team section.
 const teamPortraitSources = [
   {
-    "id": "hasti-rupareliya",
-    "url": "https://scontent-sjc3-1.cdninstagram.com/v/t51.82787-15/958103804_18119512847173218_4194503579560793754_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MTM0MTAzNTI0MzA5OTkwOA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMzAyNC5zZHIucmVndWxhcl9waG90by5DMy5BUyJ9&_nc_ohc=cA4maLS1a_4Q7kNvwEogpQD&_nc_oc=Ado_RQSbcWwBk_RPXH-ug5Iwmo-eSo2etkNurJhBPfwH4_2sHTEdws8zPXyuBcwZ_BM&_nc_zt=23&_nc_ht=scontent-sjc3-1.cdninstagram.com&_nc_gid=oyfBc1UgZT3nUF1Xuq76jg&_nc_ss=79789&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQWX_2rNudQ-7yZpV1ef_Qh6roVhdhVbwDV_N7w7s1Y7rA&oe=6B269BB1",
-    "source": "https://www.instagram.com/p/Dg5QgZEiM3x/?img_index=6",
-    "fallback": "/assets/canva/team-hasti.jpg"
-  },
-  {
     "id": "mridul-khandelia",
     "url": "https://media.canva.com/v2/image-resize/format:JPG/height:1280/quality:92/uri:ifs%3A%2F%2FM%2Fec4cf086-80bf-449a-9bb3-f0e67c060a43/watermark:F/width:853?csig=AAAAAAAAAAAAAAAAAAAAAIYS3S9KFT6w7S5RbZQeOQC-niewbvm0BtJrR6hg3n69&exp=1797330042&osig=AAAAAAAAAAAAAAAAAAAAANjjobr0IolIqyJECac9Kl6WfWUcp72F1eMnei995pek&signer=media-rpc&token=AAIAAU0AJGVjNGNmMDg2LTgwYmYtNDQ5YS05YmIzLWYwZTY3YzA2MGE0MwAAAAABonk3_JBwn5jsDJQ28hQl8Z4sYiu7yHigFdTDQFJT7lOj-NB53A&x-canva-quality=screen_3x",
     "source": "https://canva.link/cruzkhandelia",
@@ -345,7 +339,7 @@ const teamPortraitResults=await Promise.all(teamPortraitSources.map(async ({id,u
   if(!response.ok)throw Error('HTTP '+response.status)
   const bytes=Buffer.from(await response.arrayBuffer()),ext=imageExt(bytes)
   if(!ext||bytes.length<12000||bytes.length>5000000)throw Error('Invalid or thumbnail-sized portrait')
-  const file=id+(id==='hasti-rupareliya'?'-dec13-headshot.':'-headshot.')+ext
+  const file=id+'-headshot.'+ext
   await writeFile(new URL(file,portraitDir),bytes)
   console.log('Team portrait downloaded: '+id+' ('+bytes.length+' bytes) from '+source)
   return [id,'/assets/team-portraits/'+file]

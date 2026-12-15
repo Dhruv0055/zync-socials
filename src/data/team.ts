@@ -31,7 +31,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
       'Shoot coordination',
     ],
     accentColor: '#2347D9',
-    portraitUrl: TEAM_PORTRAITS['hasti-rupareliya'] || '/assets/canva/team-hasti.jpg',
+    portraitUrl: '/assets/canva/team-hasti.jpg',
   },
   {
     id: 'mridul-khandelia',
