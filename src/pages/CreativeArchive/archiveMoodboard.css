@@ -1,0 +1,64 @@
+/* Approved Floating Moodboard V2; all rules isolated to /archive. */
+#main-content.zs-mood-page{--mood-blue:#1f3fb0;--mood-paper:#ece8e0;--mood-sheet:#faf6ee;max-width:1700px;margin:0 auto;padding:96px 4% 55px;color:var(--mood-blue);font-family:"Inter Tight",Inter,Arial,sans-serif;overflow:clip}
+.zs-mood-top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:30px}
+.zs-mood-top a{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#1f3fb0;text-decoration:none}
+.zs-mood-top a:hover{text-decoration:underline;text-underline-offset:4px}
+#main-content.zs-mood-page .zs-mood-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.56fr);align-items:center;gap:clamp(22px,5vw,80px);margin:0 0 26px}
+.zs-mood-intro>div{min-width:0}
+.zs-mood-kicker{font-size:10px;letter-spacing:.15em;font-weight:700;text-transform:uppercase}
+#main-content.zs-mood-page .zs-mood-intro h1{font-size:clamp(49px,8vw,117px);line-height:.89;letter-spacing:-.065em;font-weight:600;color:var(--mood-blue);margin:12px 0 0}
+.zs-mood-intro h1 em{display:block;font-family:Newsreader,Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.05em}
+#main-content.zs-mood-page .zs-mood-intro p{display:block;width:100%;max-width:35ch;min-width:0;line-height:1.5;font-size:clamp(16px,1.4vw,21px);font-weight:400;color:#494641;margin:0 0 12px;text-transform:none;letter-spacing:normal;white-space:normal;overflow-wrap:normal}
+.zs-mood-count{font-size:12px;color:#625d55}
+.zs-mood-filterbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 9px}
+.zs-mood-filters{display:flex;flex-wrap:wrap;gap:8px}
+#main-content.zs-mood-page .zs-mood-filters button{border:1px solid #1f3fb038;background:transparent;border-radius:30px;padding:9px 13px;font-size:12px;font-weight:600;color:var(--mood-blue);cursor:pointer;white-space:nowrap}
+#main-content.zs-mood-page .zs-mood-filters button:hover,#main-content.zs-mood-page .zs-mood-filters button[aria-pressed=true]{background:var(--mood-blue);color:white;border-color:var(--mood-blue)}
+#main-content.zs-mood-page .zs-mood-pause{background:transparent;border:0;color:var(--mood-blue);font-size:11px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px}
+#main-content.zs-mood-page .zs-mood-credit{font-size:12px;line-height:1.5;color:#625d55;max-width:none;margin:0 0 14px;letter-spacing:normal;text-transform:none}
+.zs-moodboard{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;gap:14px;padding:30px 20px 45px;background:radial-gradient(ellipse at 80% 15%,#a6b9ee42,transparent 40%),radial-gradient(ellipse at 15% 70%,#d9c9a650,transparent 40%);isolation:isolate}
+#main-content.zs-mood-page .zs-mood-print{display:block;width:100%;min-width:0;grid-column:span 3;position:relative;border:0;padding:7px;background:var(--mood-sheet);box-shadow:4px 9px 25px #30291b24;cursor:zoom-in;transform:translate3d(var(--px,0px),var(--py,0px),0) rotate(var(--rot));transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s;transform-origin:center}
+#main-content.zs-mood-page .zs-mood-print:nth-child(5n+1){grid-column:span 4}
+#main-content.zs-mood-page .zs-mood-print:nth-child(5n+2){grid-column:span 2;margin-top:55px}
+#main-content.zs-mood-page .zs-mood-print:nth-child(5n+3){margin-top:-16px}
+.zs-mood-print img{display:block;width:100%;height:auto;max-height:340px;min-height:65px;object-fit:contain;background:#faf6ee;user-select:none;-webkit-user-drag:none}
+.zs-mood-print img.zs-mood-image-error{aspect-ratio:4/3;background:#e3ded3}
+.zs-mood-print:before{content:"";position:absolute;top:0;left:37%;width:26%;height:13px;background:#b0bde58c;z-index:2;transform:rotate(-5deg);pointer-events:none}
+#main-content.zs-mood-page .zs-mood-print:hover,#main-content.zs-mood-page .zs-mood-print:focus-visible{transform:translate3d(var(--px,0px),calc(var(--py,0px) - 12px),0) rotate(0deg) scale(1.035);z-index:5;box-shadow:9px 20px 38px #30291b36}
+.zs-mood-page :is(a,button):focus-visible{outline:2px solid #1f3fb0;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+ .zs-moodboard .zs-mood-print.has-entered{animation:zs-mood-land .95s cubic-bezier(.16,1,.3,1) var(--enter-delay,0ms) both,zs-mood-drift var(--float-time,6s) ease-in-out calc(.95s + var(--enter-delay,0ms)) infinite;animation-play-state:running,paused}
+ .zs-moodboard:not(.is-paused) .zs-mood-print.has-entered.in-view{animation-play-state:running,running}
+ .zs-moodboard .zs-mood-print.has-entered:is(:hover,:focus-visible){animation-play-state:running,paused}
+ .zs-moodboard.is-paused .zs-mood-print{animation:none!important}
+}
+@keyframes zs-mood-land{from{translate:var(--entry-x,20px) 42px;scale:.94;opacity:.68}to{translate:0 0;scale:1;opacity:1}}
+@keyframes zs-mood-drift{0%,100%{translate:0 0}50%{translate:2px calc(-1 * var(--float-height,6px))}}
+.zs-mood-viewer{position:fixed;inset:0;border:0;background:#171717;color:#f8f4eb;width:100%;height:100%;max-width:none;max-height:none;padding:clamp(18px,3vw,44px);margin:0;overflow:auto;font-family:"Inter Tight",Inter,Arial,sans-serif}
+.zs-mood-viewer::backdrop{background:#171717d9}
+.zs-mood-view-inner{max-width:1300px;min-height:100%;margin:auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px}
+.zs-mood-view-top,.zs-mood-view-bottom{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.zs-mood-view-image{display:grid;place-items:center;min-height:0}.zs-mood-view-image img{display:block;max-width:100%;max-height:73vh;object-fit:contain}
+.zs-mood-view-controls{display:flex;gap:8px}
+.zs-mood-viewer button{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;border:1px solid #f8f4eb80;background:transparent;color:inherit;cursor:pointer}
+.zs-mood-viewer button:disabled{opacity:.3;cursor:default}.zs-mood-viewer button:hover:not(:disabled){background:#f8f4eb;color:#171717}
+.zs-mood-viewer p{font-size:12px;line-height:1.4;margin:6px 0}
+.zs-mood-viewer a{display:inline-flex;align-items:center;gap:5px;color:inherit;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.zs-mood-viewer :focus-visible{outline:2px solid #f8f4eb;outline-offset:4px}
+@media(max-width:800px){
+ #main-content.zs-mood-page{padding:80px 4% 35px}
+ .zs-mood-top{margin-bottom:24px}
+ #main-content.zs-mood-page .zs-mood-intro{display:block}
+ #main-content.zs-mood-page .zs-mood-intro h1{font-size:clamp(44px,12vw,85px);margin-bottom:18px}
+ #main-content.zs-mood-page .zs-mood-intro p{font-size:16px}
+ #main-content.zs-mood-page .zs-mood-filters button{font-size:11px;padding:8px 11px}
+ .zs-moodboard{grid-template-columns:repeat(2,minmax(0,1fr));padding:18px 7px 28px;gap:12px}
+ #main-content.zs-mood-page .zs-mood-print:nth-child(n){grid-column:span 1;margin-top:0;padding:5px;--entry-x:0px!important;--float-height:4px!important}
+ .zs-mood-print img{max-height:52vw}
+ #main-content.zs-mood-page .zs-mood-print:hover{transform:rotate(var(--rot))}
+ .zs-mood-view-bottom{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+ .zs-mood-pause{display:none!important}
+ #main-content.zs-mood-page .zs-mood-print{animation:none!important;transition:none!important;transform:rotate(var(--rot))}
+}
