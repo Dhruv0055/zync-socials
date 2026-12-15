@@ -5,12 +5,12 @@ import { CANVA_CASE_STUDIES } from '../../data/canvaPortfolio'
 import './editorialProjectIndex.css'
 
 const featured = [
-  { slug:'jk-shah-classes', title:'JK Shah Classes', type:'Marketing campaign', image:'/assets/canva/jkshah-mothers-day.jpg' },
-  { slug:'the-artisans-table', title:'The Artisans Table', type:'Social media content', image:'/assets/canva/artisans-sharing.jpg' },
-  { slug:'nuno-clothing', title:'Nuno Clothing', type:'Fashion & visual design', image:'/assets/canva/nuno-saree.png' },
-  { slug:'zync-socials', title:'Zync Socials', type:'Brand identity', image:'/assets/canva/zync-mockup-icecream.png' },
-  { slug:'hazelwolf', title:'Hazelwolf', type:'Creative direction', image:'/assets/canva/hazelwolf-patience.png' },
-  { slug:'solevo', title:'Solevo', type:'Product & visual identity', image:'/assets/canva/solevo-bag-collections.png' },
+  { slug:'jk-shah-classes', title:'JK Shah Classes', type:'Marketing campaign', image:'/assets/canva/jkshah-gta.png' },
+  { slug:'the-artisans-table', title:'The Artisans Table', type:'Social media content', image:'/assets/canva/artisans-pairs.jpg' },
+  { slug:'nuno-clothing', title:'Nuno Clothing', type:'Fashion & visual design', image:'/assets/canva/nuno-shanaya.png' },
+  { slug:'zync-socials', title:'Zync Socials', type:'Brand identity', image:'/assets/canva/zync-strategy.png' },
+  { slug:'hazelwolf', title:'Hazelwolf', type:'Creative direction', image:'/assets/canva/hazelwolf-grid.png' },
+  { slug:'solevo', title:'Solevo', type:'Product & visual identity', image:'/assets/canva/solevo-treats.jpg' },
 ] as const
 
 export function EditorialProjectIndex(){
