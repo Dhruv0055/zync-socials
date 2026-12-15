@@ -256,3 +256,67 @@ await Promise.all(assets.map(async ({name,url,file})=>{
   console.log('Brand logo downloaded: '+name+' ('+bytes.length+' bytes)')
  }catch(e){console.warn('Brand logo unavailable: '+name+' '+e.message)}
 }))
+
+// First five client marks: original public brand assets, no synthetic redraws.
+// Save the actual detected encoding; keep the portfolio fallback when retrieval fails.
+const priorityAssets = [
+  {
+    "slug": "thalaivaa",
+    "urls": [
+      "https://www.thalaivaa.in/logo.png",
+      "https://www.thalaivaa.in/logo-header.png",
+      "https://b.zmtcdn.com/data/brand_creatives/logos/1690c0117942b056a68dbd858c78acac_1775736633.png"
+    ]
+  },
+  {
+    "slug": "nuno-clothing",
+    "urls": [
+      "https://scontent-dfw5-1.cdninstagram.com/v/t51.2885-19/343022676_768337728249604_6224214299950353188_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=GFQcchQEH1yRzLoCACSLcrLt2WBWbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy41MDAuQzMifQ%3D%3D&_nc_ohc=pQZGCchV_rsQ7kNvwH8Z7xs&_nc_oc=AdrLS_yJjSTYD9-hrdwaqqgBx31r3WyCJKbNLC-tesgLwxsDrdjsSPJ_tyUjyGQO83Y&_nc_zt=24&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_ss=7b789&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQViX7x7aZXQHnJftvZLoLIiTKPwmrESictKLbeN1iQcKg&oe=6B2695B3"
+    ]
+  },
+  {
+    "slug": "yellow-monogram",
+    "urls": [
+      "https://media.licdn.com/dms/image/v2/C4E0BAQEqKrfUf4b5kw/company-logo_200_200/company-logo_200_200/0/1646817068979/upluup_logo?e=2147483647&v=beta&t=7XFzfCGF8bzljshoMQtk0w2LphvEk7hkHTUWMe3nvOo",
+      "https://scontent-dfw5-1.cdninstagram.com/v/t51.2885-19/120373395_1411278712402975_7416898627177710242_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GJPALAcf9FTujAMFAKKCAkgBHu5mbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=sLEQmf5fN8QQ7kNvwGTmP2C&_nc_oc=AdqCwAPLUFaoOMKIMM4ferL7sV4b_uB7scS3UQQeKtrY5YAUYqq96xARfIcfG8Siyhg&_nc_zt=24&_nc_ht=scontent-dfw5-1.cdninstagram.com&_nc_ss=7bb8c&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQW9CJKZIAGdbY-MQGaZJ6zEwPLMhiqaXaqVSVQDPbkPQA&oe=6B269E0E"
+    ]
+  },
+  {
+    "slug": "pizza-and-friends",
+    "urls": [
+      "https://b.zmtcdn.com/data/brand_creatives/logos/92cb82f107f4ed39c19e8b811710bcdd1746015325.png"
+    ]
+  },
+  {
+    "slug": "nimbu-mirch",
+    "urls": [
+      "https://storage.googleapis.com/storing-brand-logos/logos/nimbumirchi.in",
+      "https://scontent-phl2-1.cdninstagram.com/v/t51.2885-19/283477878_559071182407304_6677496458236983918_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=GHaH5RCIRjvnePwBAG76JF6mO6tcbkULAAAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy43NTAuQzMifQ%3D%3D&_nc_ohc=HqSdUroGx5sQ7kNvwGs7fUl&_nc_oc=Adqk5Qo6dXlwLjrdV1EjL53vSkDF_ZQiZJZuHXcBZ747Wz5qv1LKfzZPz7F7AHTqbOo&_nc_zt=24&_nc_ht=scontent-phl2-1.cdninstagram.com&_nc_ss=7bb8c&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQUttD2yRAjk6eq1fggjszq4p-XfdR-BcVaIbwp5bi1iGg&oe=6B26AB8C"
+    ]
+  }
+]
+const priorityDir = new URL('../public/assets/official-logos/priority/', import.meta.url)
+await mkdir(priorityDir, { recursive: true })
+function imageExt(b) {
+ if(b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))) return 'png'
+ if(b[0]===255 && b[1]===216 && b[2]===255) return 'jpg'
+ if(b.toString('ascii',0,4)==='RIFF' && b.toString('ascii',8,12)==='WEBP') return 'webp'
+ if(b.toString('ascii',4,8)==='ftyp' && /avif|avis/.test(b.toString('ascii',8,40))) return 'avif'
+ return null
+}
+const priorityResults = await Promise.all(priorityAssets.map(async ({slug,urls})=>{
+ for(const url of urls) {
+  try {
+   const response=await fetch(url,{signal:AbortSignal.timeout(15000),headers:{'User-Agent':'Mozilla/5.0','Accept':'image/png,image/jpeg,image/webp,image/avif,image/*;q=0.8'}})
+   if(!response.ok) throw Error('HTTP '+response.status)
+   const bytes=Buffer.from(await response.arrayBuffer()), ext=imageExt(bytes)
+   if(!ext || bytes.length<300 || bytes.length>5000000) throw Error('Invalid image asset')
+   const file=slug+'.'+ext
+   await writeFile(new URL(file,priorityDir),bytes)
+   console.log('Priority logo downloaded: '+slug+' ('+bytes.length+' bytes; '+ext+')')
+   return [slug,'/assets/official-logos/priority/'+file]
+  } catch(e){console.warn('Priority logo unavailable: '+slug+' '+e.message)}
+ }
+ return [slug,'/assets/client-logos/'+slug+'.webp']
+}))
+await writeFile(new URL('../src/data/priorityLogoAssets.ts',import.meta.url),'// Generated during build from original public brand assets.\nexport const PRIORITY_LOGOS: Record<string,string> = '+JSON.stringify(Object.fromEntries(priorityResults),null,2)+'\n')

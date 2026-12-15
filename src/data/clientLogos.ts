@@ -1,11 +1,13 @@
+import { PRIORITY_LOGOS } from './priorityLogoAssets'
+
 // Marks shown in the two Client & Collaborations pages of the supplied portfolio.
 export const CLIENT_LOGOS = [
-  { slug: "thalaivaa", name: "Thalaivaa", src: "/assets/client-logos/thalaivaa.webp" },
+  { slug: "thalaivaa", name: "Thalaivaa", src: PRIORITY_LOGOS["thalaivaa"] || "/assets/client-logos/thalaivaa.webp" },
   { slug: "auro-university", name: "AURO University", src: "/assets/official-logos/auro-university.png" },
-  { slug: "nuno-clothing", name: "Nuno Clothing", src: "/assets/client-logos/nuno-clothing.webp" },
-  { slug: "yellow-monogram", name: "Yellow monogram from the client portfolio", src: "/assets/client-logos/yellow-monogram.webp" },
-  { slug: "pizza-and-friends", name: "Pizza & Friends", src: "/assets/client-logos/pizza-and-friends.webp" },
-  { slug: "nimbu-mirch", name: "Nimbu Mirch", src: "/assets/client-logos/nimbu-mirch.webp" },
+  { slug: "nuno-clothing", name: "Nuno Clothing", src: PRIORITY_LOGOS["nuno-clothing"] || "/assets/client-logos/nuno-clothing.webp" },
+  { slug: "yellow-monogram", name: "Upluup", src: PRIORITY_LOGOS["yellow-monogram"] || "/assets/client-logos/yellow-monogram.webp" },
+  { slug: "pizza-and-friends", name: "Pizza & Friends", src: PRIORITY_LOGOS["pizza-and-friends"] || "/assets/client-logos/pizza-and-friends.webp" },
+  { slug: "nimbu-mirch", name: "Nimbu Mirch", src: PRIORITY_LOGOS["nimbu-mirch"] || "/assets/client-logos/nimbu-mirch.webp" },
   { slug: "jk-shah-classes", name: "J.K. Shah Classes", src: "/assets/official-logos/jk-shah-classes.png" },
   { slug: "nimaaya", name: "Nimaaya", src: "/assets/client-logos/nimaaya.webp" },
   { slug: "genversez", name: "Genverse Z", src: "/assets/client-logos/genversez.webp" },
